@@ -1897,84 +1897,140 @@ body {
 }
 
 /* ==========================================================================
-   SLIDE 10 — NORTH-SOUTH DIVIDE & SMILE CURVE
+   SLIDE 09 — NORTH-SOUTH DIVIDE (50/50 SPLIT BACKDROP & FULL-WIDTH SHOWCASE)
    ========================================================================== */
-.value-stage-btns {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 7px;
-  margin-bottom: 14px;
+.slide--divide {
+  position: relative;
 }
 
-.stage-btn {
-  min-height: 52px;
-  padding: 9px 9px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-light);
-  background: var(--bg-light);
+.divide-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.divide-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Soft daylight frosted veil keeping both halves vivid & aligned under the 2 columns */
+.divide-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(251, 251, 253, 0.72) 0%,
+    rgba(251, 251, 253, 0.34) 44%,
+    rgba(245, 245, 247, 0.56) 100%
+  );
+}
+
+.divide-header-glass {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius-md);
+  padding: 18px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.divide-showcase {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow-float);
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+}
+
+.divide-showcase-title {
+  font-family: 'Plus Jakarta Sans', var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
   color: var(--ink-dark);
-  cursor: pointer;
-  text-align: left;
-  transition: transform var(--dur-micro) var(--ease-fluid),
-              background-color var(--dur-micro) var(--ease-fluid),
-              border-color var(--dur-micro) var(--ease-fluid);
-}
-
-.stage-btn:hover {
-  background: #FFFFFF;
-  border-color: var(--border-light-strong);
-}
-
-.stage-btn:active {
-  transform: scale(0.96);
-}
-
-.stage-btn.is-active {
-  background: #FDF7EB;
-  color: var(--ink-dark);
-  border-color: var(--gold-bright);
-  box-shadow: 0 2px 10px rgba(194, 120, 3, 0.14);
-}
-
-.stage-btn small {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--ink-tertiary);
-}
-
-.stage-btn.is-active small {
-  color: var(--gold);
-  font-weight: 700;
-}
-
-.stage-btn strong {
-  font-size: 0.77rem;
-  font-weight: 600;
-  display: block;
-  margin-top: 2px;
-  letter-spacing: -0.01em;
 }
 
 .divide-compare {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 18px;
 }
 
 .divide-box {
-  border-radius: var(--radius-sm);
-  padding: 15px;
+  border-radius: 16px;
+  padding: 22px 24px;
+  backdrop-filter: blur(12px);
 }
 
 .divide-box--south {
-  background: rgba(201, 38, 28, 0.055);
-  border: 1px solid rgba(201, 38, 28, 0.18);
+  background: rgba(255, 245, 244, 0.90);
+  border: 1.5px solid rgba(201, 38, 28, 0.28);
 }
 
 .divide-box--north {
-  background: rgba(21, 122, 59, 0.06);
-  border: 1px solid rgba(21, 122, 59, 0.18);
+  background: rgba(242, 252, 246, 0.90);
+  border: 1.5px solid rgba(21, 122, 59, 0.28);
+}
+
+.divide-box-label {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.divide-box-label--south {
+  color: var(--crimson);
+}
+
+.divide-box-label--north {
+  color: var(--emerald);
+}
+
+.divide-bullets {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 1.04rem;
+  line-height: 1.48;
+  color: #2C2C2E;
+}
+
+.divide-bullets strong {
+  color: var(--ink-dark);
+  font-weight: 700;
+}
+
+.divide-concept-box {
+  padding: 18px 22px;
+  background: rgba(255, 252, 245, 0.94);
+}
+
+.divide-concept-box h4 {
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+}
+
+.divide-concept-box p {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #2C2C2E;
 }
 
 /* ==========================================================================

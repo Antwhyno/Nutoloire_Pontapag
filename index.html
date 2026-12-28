@@ -7,7 +7,7 @@
   <meta name="description" content="Interactive single-page presentation exploring how a jar of Nutella illustrates globalization through FAOSTAT raw-material datasets, maritime flows, hubs, and North-South inequalities." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -602,66 +602,55 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 10 — NORTH-SOUTH DIVIDE: PLACES OF PRODUCTION VS. POWER
+         SLIDE 09 — NORTH-SOUTH DIVIDE: PLACES OF PRODUCTION VS. POWER
          ==================================================================== -->
-    <section class="slide slide--light" id="slide-10" data-part="ineq" data-title="09 · North–South Divide & Value Capture">
+    <section class="slide slide--light slide--divide" id="slide-10" data-part="ineq" data-title="09 · North–South Divide & Value Capture">
+      <div class="divide-bg" aria-hidden="true">
+        <img src="images/north-south-divide-bg.jpg" alt="Split backdrop comparing tropical cocoa and palm oil harvest on the left with European corporate headquarters on the right" />
+        <div class="divide-scrim"></div>
+      </div>
+
       <div class="slide-inner">
-        <div class="slide-header">
+        <div class="slide-header divide-header-glass">
           <div class="eyebrow eyebrow--crimson">Part II · Territorial &amp; Economic Inequalities</div>
           <h2 class="slide-title">The <em>North–South Divide</em>: Production vs. Power</h2>
           <p class="slide-subtitle">
-            Globalization connects the planet, but it does not distribute wealth or decision-making power equally. Click each stage of the value chain to inspect where a €4.00 jar’s value goes.
+            Globalization connects the planet, but wealth, manufacturing value, and decision-making power remain sharply divided between the Global South and the Global North.
           </p>
         </div>
 
-        <div class="grid-2">
-          <div class="card">
-            <h3 class="card-title">Interactive Global Value Chain (“Smile Curve”)</h3>
-            <p style="margin:0 0 12px 0; font-size:0.82rem; color:var(--ink-muted);">
-              Click a stage below to compare value capture and geographic location along the chain.
-            </p>
+        <div class="card divide-showcase">
+          <h3 class="divide-showcase-title">Asymmetric Roles in One Product</h3>
 
-            <div class="value-stage-btns" id="valueStageBtns"></div>
+          <div class="divide-compare divide-compare--large">
+            <div class="divide-box divide-box--south">
+              <div class="divide-box-label divide-box-label--south">
+                Places of Production (Global South)
+              </div>
+              <ul class="divide-bullets">
+                <li>Export <strong>low-margin raw materials</strong> (cocoa, palm oil, nuts).</li>
+                <li>High exposure to <strong>commodity price swings</strong> &amp; climate shocks.</li>
+                <li>Cocoa growers often earn only <strong>~6%</strong> of final chocolate retail value.</li>
+              </ul>
+            </div>
 
-            <svg id="smileCurveSvg" viewBox="0 0 640 190" style="width:100%; height:auto; display:block;" aria-label="Global value chain smile curve"></svg>
-
-            <div id="valueStageDetail" style="margin-top:10px; padding:12px 14px; border-radius:10px; background:var(--surface-tint); border:1px solid var(--border-light); font-size:0.84rem;"></div>
+            <div class="divide-box divide-box--north">
+              <div class="divide-box-label divide-box-label--north">
+                Places of Power (Global North)
+              </div>
+              <ul class="divide-bullets">
+                <li>Control <strong>strategy, R&amp;D, recipes, brand equity</strong> (Alba &amp; Luxembourg).</li>
+                <li>Capture <strong>~70–80%+ of added value</strong> via manufacturing, marketing &amp; retail.</li>
+                <li>Set quality, pricing, and certification rules globally.</li>
+              </ul>
+            </div>
           </div>
 
-          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-            <div>
-              <h3 class="card-title">Asymmetric Roles in One Product</h3>
-              <div class="divide-compare" style="margin-top:12px;">
-                <div class="divide-box divide-box--south">
-                  <div style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; color:var(--crimson); text-transform:uppercase; margin-bottom:6px;">
-                    Places of Production (Global South)
-                  </div>
-                  <ul class="pole-list" style="font-size:0.8rem;">
-                    <li>Export <strong>low-margin raw materials</strong> (cocoa, palm oil, nuts).</li>
-                    <li>High exposure to <strong>commodity price swings</strong> &amp; climate shocks.</li>
-                    <li>Cocoa growers often earn only <strong>~6%</strong> of final chocolate retail value.</li>
-                  </ul>
-                </div>
-
-                <div class="divide-box divide-box--north">
-                  <div style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; color:var(--emerald); text-transform:uppercase; margin-bottom:6px;">
-                    Places of Power (Global North)
-                  </div>
-                  <ul class="pole-list" style="font-size:0.8rem;">
-                    <li>Control <strong>strategy, R&amp;D, recipes, brand equity</strong> (Alba &amp; Luxembourg).</li>
-                    <li>Capture <strong>~70–80%+ of added value</strong> via manufacturing, marketing &amp; retail.</li>
-                    <li>Set quality, pricing, and certification rules globally.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="ferrero-match-box" style="padding:14px 18px;">
-              <h4>Key Geographic Concept</h4>
-              <p>
-                This mirrors the classic <strong>Center–Periphery model</strong>: raw resources flow from Southern peripheries to Northern decision-making cores, while profits and corporate control remain anchored in the North.
-              </p>
-            </div>
+          <div class="ferrero-match-box divide-concept-box">
+            <h4>Key Geographic Concept</h4>
+            <p>
+              This mirrors the classic <strong>Center–Periphery model</strong>: raw resources flow from Southern peripheries to Northern decision-making cores, while profits and corporate control remain anchored in the North.
+            </p>
           </div>
         </div>
       </div>
