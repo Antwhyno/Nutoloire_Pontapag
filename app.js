@@ -1035,22 +1035,150 @@
     '250': { commodity: 'Hazelnuts', tier: 'secondary', fill: '#FDE047', hubId: 'villers', name: 'France' }
   };
 
+  // Multi-waypoint real maritime shipping corridors (staying over oceans & chokepoints!)
   const MAP_FLOWS = [
-    { from: 'malaysia', to: 'villers', via: [54, 16], layer: 'raw', color: '#15803D', label: 'Palm Oil via Malacca & Suez' },
-    { from: 'malaysia', to: 'australia', via: [128, -18], layer: 'raw', color: '#15803D', label: 'Palm Oil to Oceania' },
-    { from: 'ivorycoast', to: 'villers', via: [-14, 30], layer: 'raw', color: '#7A3E20', label: 'Cocoa via Atlantic Corridor' },
-    { from: 'ivorycoast', to: 'canada', via: [-44, 24], layer: 'raw', color: '#7A3E20', label: 'Cocoa to North America' },
-    { from: 'turkiye', to: 'alba', via: [22, 41], layer: 'raw', color: '#D97706', label: 'Hazelnuts from Black Sea' },
-    { from: 'turkiye', to: 'villers', via: [19, 47], layer: 'raw', color: '#D97706', label: 'Hazelnuts to Normandy' },
-    { from: 'chile', to: 'alba', via: [-34, 12], layer: 'raw', color: '#D97706', label: 'Counter-season Hazelnuts' },
-    { from: 'usa', to: 'canada', via: [-102, 46], layer: 'raw', color: '#D97706', label: 'US Hazelnuts to Brantford' },
-    { from: 'alba', to: 'villers', via: [4, 47], layer: 'power', color: '#DC2626', label: 'R&D & HQ Directives' },
-    { from: 'alba', to: 'canada', via: [-35, 50], layer: 'power', color: '#DC2626', label: 'Global Command & Trade' },
-    { from: 'alba', to: 'brazil-raw', via: [-22, 14], layer: 'power', color: '#DC2626', label: 'Global Command & Trade' },
-    { from: 'canada', to: 'market-na', via: [-77, 42], layer: 'market', color: '#2563EB', label: 'North America Retail Supply' },
-    { from: 'villers', to: 'market-eu', via: [2.5, 48.5], layer: 'market', color: '#2563EB', label: 'European Retail Supply' },
-    { from: 'australia', to: 'market-apac', via: [148, 2], layer: 'market', color: '#2563EB', label: 'Asia-Pacific Distribution' }
+    {
+      layer: 'raw',
+      color: '#15803D',
+      label: 'Palm Oil: Malaysia/Indonesia → Malacca → Suez → Gibraltar → Le Havre',
+      waypoints: [
+        [103.5, 1.3], [96.0, 6.0], [80.0, 4.5], [58.0, 12.0],
+        [43.4, 12.6], [38.0, 20.5], [32.6, 30.2], [20.0, 35.2],
+        [6.0, 37.5], [-5.6, 36.0], [-10.5, 42.5], [-5.2, 48.8], [0.9, 49.5]
+      ]
+    },
+    {
+      layer: 'raw',
+      color: '#15803D',
+      label: 'Palm Oil: Malaysia/Indonesia → Timor Sea → Coral Sea → Sydney/Lithgow',
+      waypoints: [
+        [103.5, 1.3], [115.0, -8.5], [131.0, -9.5], [144.5, -10.5],
+        [154.5, -23.0], [150.8, -33.6]
+      ]
+    },
+    {
+      layer: 'raw',
+      color: '#7A3E20',
+      label: 'Cocoa: Abidjan → West African Atlantic → English Channel → Le Havre',
+      waypoints: [
+        [-4.0, 5.2], [-15.5, 7.5], [-19.2, 16.5], [-15.5, 29.0],
+        [-11.2, 40.5], [-5.8, 48.5], [0.9, 49.5]
+      ]
+    },
+    {
+      layer: 'raw',
+      color: '#7A3E20',
+      label: 'Cocoa: Abidjan → Mid-Atlantic → US East Coast → Brantford',
+      waypoints: [
+        [-4.0, 5.2], [-20.0, 8.5], [-46.0, 21.5], [-68.0, 35.5],
+        [-74.0, 40.7], [-80.2, 43.1]
+      ]
+    },
+    {
+      layer: 'raw',
+      color: '#D97706',
+      label: 'Hazelnuts: Black Sea → Bosphorus → Mediterranean → Genoa/Alba',
+      waypoints: [
+        [37.8, 41.3], [29.0, 41.1], [24.8, 37.8], [16.5, 37.2],
+        [10.2, 42.4], [8.2, 44.6]
+      ]
+    },
+    {
+      layer: 'raw',
+      color: '#D97706',
+      label: 'Hazelnuts: Alba / Northern Italy → European Rail Corridor → Villers-Écalles',
+      waypoints: [
+        [8.0, 44.7], [4.5, 47.4], [0.9, 49.5]
+      ]
+    },
+    {
+      layer: 'raw',
+      color: '#D97706',
+      label: 'Counter-Season Hazelnuts: Valparaíso → Panama Canal → Gibraltar → Genoa/Alba',
+      waypoints: [
+        [-71.6, -33.0], [-78.5, -16.0], [-82.0, -1.0], [-79.8, 9.1],
+        [-67.0, 17.5], [-40.0, 29.5], [-5.6, 36.0], [5.5, 40.5], [8.0, 44.7]
+      ]
+    },
+    {
+      layer: 'raw',
+      color: '#D97706',
+      label: 'US Hazelnuts: Oregon → North American Corridor → Brantford',
+      waypoints: [
+        [-122.8, 44.5], [-102.0, 45.2], [-80.2, 43.1]
+      ]
+    },
+    {
+      layer: 'power',
+      color: '#DC2626',
+      label: 'HQ & Trade Corridor: Europe → North Atlantic → North America',
+      waypoints: [
+        [8.0, 44.7], [-5.6, 36.0], [-24.0, 39.5], [-48.0, 41.0],
+        [-71.0, 41.0], [-80.2, 43.1]
+      ]
+    },
+    {
+      layer: 'power',
+      color: '#DC2626',
+      label: 'HQ & Trade Corridor: Europe → Gibraltar → South Atlantic → Brazil (Santos)',
+      waypoints: [
+        [8.0, 44.7], [-5.6, 36.0], [-18.5, 21.0], [-28.5, 2.0],
+        [-38.5, -16.0], [-46.5, -22.5]
+      ]
+    },
+    {
+      layer: 'market',
+      color: '#2563EB',
+      label: 'North America Distribution: Brantford → US East Coast Market',
+      waypoints: [
+        [-80.2, 43.1], [-74.0, 40.7]
+      ]
+    },
+    {
+      layer: 'market',
+      color: '#2563EB',
+      label: 'European Distribution: Villers-Écalles → Western Europe Market',
+      waypoints: [
+        [0.9, 49.5], [4.5, 47.4]
+      ]
+    },
+    {
+      layer: 'market',
+      color: '#2563EB',
+      label: 'Asia-Pacific Maritime Route: Sydney/Lithgow → Western Pacific → Tokyo',
+      waypoints: [
+        [150.8, -33.6], [156.5, -18.0], [151.5, 4.0], [144.0, 22.0], [139.7, 35.7]
+      ]
+    }
   ];
+
+  const MARITIME_CHOKEPOINTS = [
+    { name: 'Panama Canal', lon: -79.8, lat: 9.1, dx: -8, dy: 14, anchor: 'end' },
+    { name: 'Gibraltar', lon: -5.6, lat: 36.0, dx: -10, dy: 12, anchor: 'end' },
+    { name: 'Suez Canal', lon: 32.6, lat: 30.2, dx: 9, dy: -6, anchor: 'start' },
+    { name: 'Malacca Strait', lon: 100.5, lat: 3.5, dx: -10, dy: -8, anchor: 'end' }
+  ];
+
+  // Smooth Catmull-Rom spline converted to SVG cubic Bezier commands
+  function pointsToSmoothPath(pts) {
+    if (pts.length < 2) return '';
+    if (pts.length === 2) {
+      return `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} L ${pts[1][0].toFixed(1)} ${pts[1][1].toFixed(1)}`;
+    }
+    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return d;
+  }
 
   function initWorldFlowMap() {
     const svg = document.getElementById('worldFlowMap');
@@ -1149,26 +1277,52 @@
     svg.appendChild(secSourcingGroup);
     svg.appendChild(priSourcingGroup);
 
-    // Flow arcs
+    // Flow routes along real maritime shipping corridors
     const hubById = Object.fromEntries(MAP_HUBS.map((h) => [h.id, h]));
     const flowGroup = document.createElementNS(svgNS, 'g');
     MAP_FLOWS.forEach((f) => {
-      const a = hubById[f.from];
-      const b = hubById[f.to];
-      if (!a || !b) return;
-      const [x1, y1] = project(a.lon, a.lat);
-      const [x2, y2] = project(b.lon, b.lat);
-      const [cx, cy] = project(f.via[0], f.via[1]);
+      if (!f.waypoints || f.waypoints.length < 2) return;
+      const projectedPts = f.waypoints.map(([lon, lat]) => project(lon, lat));
+      const d = pointsToSmoothPath(projectedPts);
 
       const path = document.createElementNS(svgNS, 'path');
-      path.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+      path.setAttribute('d', d);
       path.setAttribute('class', 'map-arc');
       path.setAttribute('stroke', f.color);
-      path.setAttribute('stroke-width', f.layer === 'power' ? '1.9' : '2.1');
+      path.setAttribute('stroke-width', f.layer === 'power' ? '1.8' : '2.2');
       path.dataset.layer = f.layer;
       flowGroup.appendChild(path);
     });
     svg.appendChild(flowGroup);
+
+    // Subtle labels for major maritime chokepoints (Panama, Gibraltar, Suez, Malacca)
+    const chokeGroup = document.createElementNS(svgNS, 'g');
+    MARITIME_CHOKEPOINTS.forEach((cp) => {
+      const [cx, cy] = project(cp.lon, cp.lat);
+      const dot = document.createElementNS(svgNS, 'circle');
+      dot.setAttribute('cx', cx.toFixed(1));
+      dot.setAttribute('cy', cy.toFixed(1));
+      dot.setAttribute('r', '2.6');
+      dot.setAttribute('fill', '#0F4C81');
+      dot.setAttribute('stroke', '#FFFFFF');
+      dot.setAttribute('stroke-width', '1');
+      chokeGroup.appendChild(dot);
+
+      const txt = document.createElementNS(svgNS, 'text');
+      txt.setAttribute('x', (cx + cp.dx).toFixed(1));
+      txt.setAttribute('y', (cy + cp.dy).toFixed(1));
+      txt.setAttribute('text-anchor', cp.anchor);
+      txt.setAttribute('fill', '#0F4C81');
+      txt.setAttribute('stroke', 'rgba(255,255,255,0.88)');
+      txt.setAttribute('stroke-width', '2.5');
+      txt.setAttribute('paint-order', 'stroke');
+      txt.setAttribute('font-size', '7.8');
+      txt.setAttribute('font-weight', '700');
+      txt.setAttribute('font-family', 'JetBrains Mono, monospace');
+      txt.textContent = cp.name;
+      chokeGroup.appendChild(txt);
+    });
+    svg.appendChild(chokeGroup);
 
     // Activity Symbol Badges for Transformation (factory), HQ/R&D (power), Commercialization (market)
     // Raw material zones are shown directly via colored countries above (no symbols on production!)
