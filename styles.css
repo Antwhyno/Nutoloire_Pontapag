@@ -1591,9 +1591,12 @@ body {
   background: linear-gradient(180deg, #B8D8F3 0%, #A6CBEB 100%);
   border: 1px solid rgba(29, 29, 31, 0.14);
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 10px 10px 8px 10px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .map-svg {
@@ -1605,7 +1608,69 @@ body {
 .map-land {
   fill: #FAFBFD;
   stroke: #7D91A6;
-  stroke-width: 0.75;
+  stroke-width: 0.7;
+  transition: opacity 200ms var(--ease-fluid), filter 160ms var(--ease-fluid);
+}
+
+.map-land--sourcing {
+  fill: var(--sourcing-fill);
+  cursor: pointer;
+}
+
+.map-land--sourcing:hover {
+  filter: brightness(0.92);
+}
+
+.map-land--primary {
+  stroke: #DC2626;
+  stroke-width: 1.55;
+}
+
+.map-land--secondary {
+  stroke: #EA580C;
+  stroke-width: 1.35;
+}
+
+.map-land.is-dim {
+  opacity: 0.28;
+}
+
+.filter-svg-icon {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.legend-tri-swatch {
+  display: inline-flex;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.legend-tri-swatch i {
+  width: 6px;
+  height: 12px;
+  display: block;
+}
+
+.flow-map-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(29, 29, 31, 0.08);
+}
+
+.flow-legend-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .map-graticule {

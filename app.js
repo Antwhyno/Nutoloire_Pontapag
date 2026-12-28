@@ -966,28 +966,90 @@
     {
       id: 'alba',
       name: 'Alba, Italy & Luxembourg',
-      role: 'Decision HQ · R&D & Financial Core',
+      role: 'HQ & R&D · Decision Core',
       layer: 'power',
       lon: 8.0,
       lat: 44.7,
-      color: '#E04848',
+      color: '#DC2626',
       metric: 'Global Command Center · 160+ Markets',
       desc: 'Birthplace of Nutella (1964) and R&D core in Alba; Ferrero International S.A. financial holding in Luxembourg. Controls strategy, branding, and profits.'
+    },
+    {
+      id: 'market-eu',
+      name: 'Western Europe Market',
+      role: 'Commercialization · #1 Consumer Region',
+      layer: 'market',
+      lon: 4.5,
+      lat: 47.4,
+      color: '#2563EB',
+      metric: 'France, Germany & Italy = Core Retail Sales',
+      desc: 'Europe accounts for the majority of global Nutella consumption, supplied directly from nearby factories like Villers-Écalles, Alba, and Stadtallendorf.'
+    },
+    {
+      id: 'market-na',
+      name: 'North America Market',
+      role: 'Commercialization · Major Growth Hub',
+      layer: 'market',
+      lon: -74.0,
+      lat: 40.7,
+      color: '#2563EB',
+      metric: 'US & Canada Mass Retail Distribution',
+      desc: 'Major high-purchasing-power retail market served regionally by the Brantford plant in Ontario to minimize long-distance glass jar transport.'
+    },
+    {
+      id: 'market-apac',
+      name: 'Asia-Pacific Market',
+      role: 'Commercialization · Expanding Market',
+      layer: 'market',
+      lon: 139.7,
+      lat: 35.7,
+      color: '#2563EB',
+      metric: 'Growing Urban Consumer Demand',
+      desc: 'Fast-growing distribution network across East Asia and Oceania, connecting global retail chains with regional plants and maritime hubs.'
     }
   ];
 
+  // Ferrero sourcing countries colored directly on Slide 7 map (matching Slides 3–5)
+  const FLOW_MAP_SOURCING = {
+    // Palm Oil (Green — Primary / Secondary)
+    '360': { commodity: 'Palm Oil', tier: 'primary', fill: '#15803D', hubId: 'malaysia', name: 'Indonesia' },
+    '458': { commodity: 'Palm Oil', tier: 'primary', fill: '#15803D', hubId: 'malaysia', name: 'Malaysia' },
+    '598': { commodity: 'Palm Oil', tier: 'secondary', fill: '#86EFAC', hubId: 'malaysia', name: 'Papua New Guinea' },
+    '170': { commodity: 'Palm Oil', tier: 'secondary', fill: '#86EFAC', hubId: 'malaysia', name: 'Colombia' },
+    '320': { commodity: 'Palm Oil', tier: 'secondary', fill: '#86EFAC', hubId: 'malaysia', name: 'Guatemala' },
+    '340': { commodity: 'Palm Oil', tier: 'secondary', fill: '#86EFAC', hubId: 'malaysia', name: 'Honduras' },
+    // Cocoa Beans (Brown — Primary / Secondary)
+    '384': { commodity: 'Cocoa Beans', tier: 'primary', fill: '#7A3E20', hubId: 'ivorycoast', name: "Côte d'Ivoire" },
+    '288': { commodity: 'Cocoa Beans', tier: 'primary', fill: '#7A3E20', hubId: 'ivorycoast', name: 'Ghana' },
+    '218': { commodity: 'Cocoa Beans', tier: 'secondary', fill: '#DDA16F', hubId: 'ivorycoast', name: 'Ecuador' },
+    '566': { commodity: 'Cocoa Beans', tier: 'secondary', fill: '#DDA16F', hubId: 'ivorycoast', name: 'Nigeria' },
+    '120': { commodity: 'Cocoa Beans', tier: 'secondary', fill: '#DDA16F', hubId: 'ivorycoast', name: 'Cameroon' },
+    '076': { commodity: 'Cocoa & Palm Oil', tier: 'secondary', fill: '#DDA16F', hubId: 'brazil-raw', name: 'Brazil' },
+    // Hazelnuts (Gold/Amber — Primary / Secondary)
+    '792': { commodity: 'Hazelnuts', tier: 'primary', fill: '#D97706', hubId: 'turkiye', name: 'Türkiye' },
+    '380': { commodity: 'Hazelnuts', tier: 'primary', fill: '#D97706', hubId: 'alba', name: 'Italy' },
+    '840': { commodity: 'Hazelnuts', tier: 'primary', fill: '#D97706', hubId: 'usa', name: 'United States' },
+    '152': { commodity: 'Hazelnuts', tier: 'primary', fill: '#D97706', hubId: 'chile', name: 'Chile' },
+    '268': { commodity: 'Hazelnuts', tier: 'secondary', fill: '#FDE047', hubId: 'turkiye', name: 'Georgia' },
+    '031': { commodity: 'Hazelnuts', tier: 'secondary', fill: '#FDE047', hubId: 'turkiye', name: 'Azerbaijan' },
+    '250': { commodity: 'Hazelnuts', tier: 'secondary', fill: '#FDE047', hubId: 'villers', name: 'France' }
+  };
+
   const MAP_FLOWS = [
-    { from: 'malaysia', to: 'villers', via: [54, 16], layer: 'raw', color: '#34A46F', label: 'Palm Oil via Malacca & Suez' },
-    { from: 'malaysia', to: 'australia', via: [128, -18], layer: 'raw', color: '#34A46F', label: 'Palm Oil to Oceania' },
-    { from: 'ivorycoast', to: 'villers', via: [-14, 30], layer: 'raw', color: '#C9764C', label: 'Cocoa via Atlantic Corridor' },
-    { from: 'ivorycoast', to: 'canada', via: [-44, 24], layer: 'raw', color: '#C9764C', label: 'Cocoa to North America' },
-    { from: 'turkiye', to: 'alba', via: [22, 41], layer: 'raw', color: '#E5A94C', label: 'Hazelnuts from Black Sea' },
-    { from: 'turkiye', to: 'villers', via: [19, 47], layer: 'raw', color: '#E5A94C', label: 'Hazelnuts to Normandy' },
-    { from: 'chile', to: 'alba', via: [-34, 12], layer: 'raw', color: '#E5A94C', label: 'Counter-season Hazelnuts' },
-    { from: 'usa', to: 'canada', via: [-102, 46], layer: 'raw', color: '#E5A94C', label: 'US Hazelnuts to Brantford' },
-    { from: 'alba', to: 'villers', via: [4, 47], layer: 'power', color: '#E04848', label: 'R&D & HQ Directives' },
-    { from: 'alba', to: 'canada', via: [-35, 50], layer: 'power', color: '#E04848', label: 'Global Command & Trade' },
-    { from: 'alba', to: 'brazil-raw', via: [-22, 14], layer: 'power', color: '#E04848', label: 'Global Command & Trade' }
+    { from: 'malaysia', to: 'villers', via: [54, 16], layer: 'raw', color: '#15803D', label: 'Palm Oil via Malacca & Suez' },
+    { from: 'malaysia', to: 'australia', via: [128, -18], layer: 'raw', color: '#15803D', label: 'Palm Oil to Oceania' },
+    { from: 'ivorycoast', to: 'villers', via: [-14, 30], layer: 'raw', color: '#7A3E20', label: 'Cocoa via Atlantic Corridor' },
+    { from: 'ivorycoast', to: 'canada', via: [-44, 24], layer: 'raw', color: '#7A3E20', label: 'Cocoa to North America' },
+    { from: 'turkiye', to: 'alba', via: [22, 41], layer: 'raw', color: '#D97706', label: 'Hazelnuts from Black Sea' },
+    { from: 'turkiye', to: 'villers', via: [19, 47], layer: 'raw', color: '#D97706', label: 'Hazelnuts to Normandy' },
+    { from: 'chile', to: 'alba', via: [-34, 12], layer: 'raw', color: '#D97706', label: 'Counter-season Hazelnuts' },
+    { from: 'usa', to: 'canada', via: [-102, 46], layer: 'raw', color: '#D97706', label: 'US Hazelnuts to Brantford' },
+    { from: 'alba', to: 'villers', via: [4, 47], layer: 'power', color: '#DC2626', label: 'R&D & HQ Directives' },
+    { from: 'alba', to: 'canada', via: [-35, 50], layer: 'power', color: '#DC2626', label: 'Global Command & Trade' },
+    { from: 'alba', to: 'brazil-raw', via: [-22, 14], layer: 'power', color: '#DC2626', label: 'Global Command & Trade' },
+    { from: 'canada', to: 'market-na', via: [-77, 42], layer: 'market', color: '#2563EB', label: 'North America Retail Supply' },
+    { from: 'villers', to: 'market-eu', via: [2.5, 48.5], layer: 'market', color: '#2563EB', label: 'European Retail Supply' },
+    { from: 'australia', to: 'market-apac', via: [148, 2], layer: 'market', color: '#2563EB', label: 'Asia-Pacific Distribution' }
   ];
 
   function initWorldFlowMap() {
@@ -1039,17 +1101,40 @@
     eqTxt.textContent = 'EQUATOR (TROPICAL EXTRACTION BELT)';
     svg.appendChild(eqTxt);
 
-    // Realistic Natural Earth country borders (flat projection)
+    // Realistic Natural Earth country borders — colored for Ferrero sourcing zones
     const landGroup = document.createElementNS(svgNS, 'g');
+    const secSourcingGroup = document.createElementNS(svgNS, 'g');
+    const priSourcingGroup = document.createElementNS(svgNS, 'g');
     if (flowProjection) {
       const pathGen = window.d3.geoPath(flowProjection);
       getWorldFeatures().forEach((feat) => {
         const dStr = pathGen(feat);
         if (!dStr) return;
+        const id = String(feat.id).padStart(3, '0');
+        const src = FLOW_MAP_SOURCING[id];
         const el = document.createElementNS(svgNS, 'path');
         el.setAttribute('d', dStr);
-        el.setAttribute('class', 'map-land');
-        landGroup.appendChild(el);
+
+        if (src) {
+          el.style.setProperty('--sourcing-fill', src.fill);
+          el.style.fill = src.fill;
+          el.setAttribute('class', `map-land map-land--sourcing map-land--${src.tier}`);
+          el.dataset.sourcing = 'true';
+          el.addEventListener('click', () => selectHub(src.hubId));
+          el.addEventListener('mouseenter', (e) => {
+            const tierLabel = src.tier === 'primary'
+              ? '<div style="color:#DC2626; font-weight:700; margin-top:3px;">Primary Ferrero sourcing</div>'
+              : '<div style="color:#EA580C; font-weight:700; margin-top:3px;">Secondary Ferrero sourcing</div>';
+            showTooltip(e, `<strong>${src.name}</strong>Raw Material: <b>${src.commodity}</b>${tierLabel}`);
+          });
+          el.addEventListener('mousemove', moveTooltip);
+          el.addEventListener('mouseleave', hideTooltip);
+          if (src.tier === 'primary') priSourcingGroup.appendChild(el);
+          else secSourcingGroup.appendChild(el);
+        } else {
+          el.setAttribute('class', 'map-land');
+          landGroup.appendChild(el);
+        }
       });
     } else {
       WORLD_POLYGONS.forEach((poly) => {
@@ -1061,6 +1146,8 @@
       });
     }
     svg.appendChild(landGroup);
+    svg.appendChild(secSourcingGroup);
+    svg.appendChild(priSourcingGroup);
 
     // Flow arcs
     const hubById = Object.fromEntries(MAP_HUBS.map((h) => [h.id, h]));
@@ -1077,72 +1164,95 @@
       path.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
       path.setAttribute('class', 'map-arc');
       path.setAttribute('stroke', f.color);
-      path.setAttribute('stroke-width', f.layer === 'power' ? '1.8' : '2.2');
+      path.setAttribute('stroke-width', f.layer === 'power' ? '1.9' : '2.1');
       path.dataset.layer = f.layer;
       flowGroup.appendChild(path);
     });
     svg.appendChild(flowGroup);
 
-    // Nodes
+    // Activity Symbol Badges for Transformation (factory), HQ/R&D (power), Commercialization (market)
+    // Raw material zones are shown directly via colored countries above (no symbols on production!)
     const nodeGroup = document.createElementNS(svgNS, 'g');
-    MAP_HUBS.forEach((h) => {
+    MAP_HUBS.filter((h) => h.layer !== 'raw').forEach((h) => {
       const [x, y] = project(h.lon, h.lat);
       const g = document.createElementNS(svgNS, 'g');
       g.setAttribute('class', 'map-node');
       g.dataset.id = h.id;
       g.dataset.layer = h.layer;
 
-      if (h.id === 'villers' || h.id === 'alba' || h.id === 'malaysia' || h.id === 'ivorycoast' || h.id === 'turkiye') {
-        const pulse = document.createElementNS(svgNS, 'circle');
-        pulse.setAttribute('cx', x.toFixed(1));
-        pulse.setAttribute('cy', y.toFixed(1));
-        pulse.setAttribute('r', '7');
-        pulse.setAttribute('fill', 'none');
-        pulse.setAttribute('stroke', h.color);
-        pulse.setAttribute('stroke-width', '1.6');
-        pulse.setAttribute('class', 'map-node-pulse');
-        g.appendChild(pulse);
-      }
+      const badgeColor = h.layer === 'factory' ? '#D97706' : h.layer === 'power' ? '#DC2626' : '#2563EB';
+      const r = h.id === 'villers' || h.layer === 'power' ? 10 : 8.8;
 
+      // Medallion background circle
       const core = document.createElementNS(svgNS, 'circle');
       core.setAttribute('cx', x.toFixed(1));
       core.setAttribute('cy', y.toFixed(1));
-      core.setAttribute('r', h.layer === 'power' || h.id === 'villers' ? '6.5' : '5.5');
-      core.setAttribute('fill', h.color);
+      core.setAttribute('r', String(r));
+      core.setAttribute('fill', badgeColor);
       core.setAttribute('stroke', '#FFFFFF');
       core.setAttribute('stroke-width', '2');
       core.setAttribute('class', 'node-core');
       g.appendChild(core);
 
+      // Activity Vector Icon inside medallion
+      const iconG = document.createElementNS(svgNS, 'g');
+      const s = r / 10;
+      iconG.setAttribute('transform', `translate(${(x - 10 * s).toFixed(1)}, ${(y - 10 * s).toFixed(1)}) scale(${s.toFixed(3)})`);
+      const iconPath = document.createElementNS(svgNS, 'path');
+      if (h.layer === 'factory') {
+        iconPath.setAttribute('d', 'M4.5 14.5V9.5L8.2 11.4V9.5L11.8 11.4V6.5H14.5V14.5H4.5Z');
+        iconPath.setAttribute('fill', '#FFFFFF');
+      } else if (h.layer === 'power') {
+        iconPath.setAttribute('d', 'M10 4.6L11.55 8.1L15.3 8.45L12.45 10.95L13.3 14.65L10 12.7L6.7 14.65L7.55 10.95L4.7 8.45L8.45 8.1L10 4.6Z');
+        iconPath.setAttribute('fill', '#FFFFFF');
+      } else {
+        iconPath.setAttribute('d', 'M6 8.2H14L14.6 14.8H5.4L6 8.2ZM8 8.2V7.2C8 6.1 8.9 5.2 10 5.2C11.1 5.2 12 6.1 12 7.2V8.2');
+        iconPath.setAttribute('fill', 'none');
+        iconPath.setAttribute('stroke', '#FFFFFF');
+        iconPath.setAttribute('stroke-width', '1.6');
+        iconPath.setAttribute('stroke-linejoin', 'round');
+      }
+      iconG.appendChild(iconPath);
+      g.appendChild(iconG);
+
+      // Crisp non-overlapping label
       const label = document.createElementNS(svgNS, 'text');
       let dx = 0;
-      let dy = -10;
+      let dy = -13;
       let anchor = 'middle';
       if (h.id === 'villers') {
-        dx = -11;
+        dx = -13;
         dy = -4;
         anchor = 'end';
       } else if (h.id === 'stadtallendorf') {
-        dx = 10;
+        dx = 12;
         dy = -9;
         anchor = 'start';
       } else if (h.id === 'alba') {
-        dx = 0;
-        dy = 17;
-        anchor = 'middle';
-      } else if (h.id === 'turkiye') {
-        dx = 10;
-        dy = 4;
+        dx = 12;
+        dy = 15;
         anchor = 'start';
+      } else if (h.id === 'market-eu') {
+        dx = -12;
+        dy = 15;
+        anchor = 'end';
+      } else if (h.id === 'market-na') {
+        dx = 12;
+        dy = 12;
+        anchor = 'start';
+      } else if (h.id === 'canada') {
+        dx = -10;
+        dy = -11;
+        anchor = 'end';
       }
       label.setAttribute('x', (x + dx).toFixed(1));
       label.setAttribute('y', (y + dy).toFixed(1));
       label.setAttribute('text-anchor', anchor);
       label.setAttribute('fill', '#1D1D1F');
-      label.setAttribute('stroke', 'rgba(255, 255, 255, 0.92)');
-      label.setAttribute('stroke-width', '3');
+      label.setAttribute('stroke', 'rgba(255, 255, 255, 0.94)');
+      label.setAttribute('stroke-width', '3.2');
       label.setAttribute('paint-order', 'stroke');
-      label.setAttribute('font-size', '9.8');
+      label.setAttribute('font-size', '9.5');
       label.setAttribute('font-weight', '700');
       label.setAttribute('font-family', 'Inter, -apple-system, sans-serif');
       label.textContent = h.name.split(',')[0].split(' (')[0];
@@ -1160,10 +1270,11 @@
     svg.appendChild(nodeGroup);
 
     // Quick list in inspector
-    const featuredIds = ['villers', 'alba', 'malaysia', 'ivorycoast', 'turkiye', 'chile'];
+    const featuredIds = ['villers', 'alba', 'market-eu', 'malaysia', 'ivorycoast', 'turkiye'];
     quickList.innerHTML = '';
     featuredIds.forEach((id) => {
       const h = hubById[id];
+      if (!h) return;
       const btn = document.createElement('button');
       btn.className = 'inspector-chip';
       btn.dataset.id = id;
@@ -1180,14 +1291,15 @@
       if (!h) return;
       document.getElementById('inspRole').textContent = h.role;
       document.getElementById('inspRole').style.background = `${h.color}1F`;
-      document.getElementById('inspRole').style.color = h.layer === 'factory' ? '#9A5B00' : h.layer === 'raw' ? '#15803D' : '#D92D20';
+      document.getElementById('inspRole').style.color =
+        h.layer === 'factory' ? '#9A5B00' : h.layer === 'raw' ? '#15803D' : h.layer === 'market' ? '#1D4ED8' : '#DC2626';
       document.getElementById('inspTitle').textContent = h.name;
       document.getElementById('inspDesc').textContent = h.desc;
       document.getElementById('inspMetric').textContent = h.metric;
       quickList.querySelectorAll('.inspector-chip').forEach((c) => c.classList.toggle('is-active', c.dataset.id === id));
     }
 
-    // Layer filtering
+    // Layer filtering (including colored sourcing countries + activity symbol nodes)
     filters.querySelectorAll('.map-filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         filters.querySelectorAll('.map-filter-btn').forEach((b) => b.classList.remove('is-active'));
@@ -1196,6 +1308,9 @@
 
         svg.querySelectorAll('.map-node').forEach((n) => {
           n.classList.toggle('is-dim', layer !== 'all' && n.dataset.layer !== layer);
+        });
+        svg.querySelectorAll('.map-land--sourcing').forEach((c) => {
+          c.classList.toggle('is-dim', layer !== 'all' && layer !== 'raw');
         });
         svg.querySelectorAll('.map-arc').forEach((a) => {
           const match = layer === 'all' || a.dataset.layer === layer || (layer === 'factory' && a.dataset.layer === 'raw');
