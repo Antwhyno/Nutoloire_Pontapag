@@ -999,12 +999,14 @@
     const svgNS = 'http://www.w3.org/2000/svg';
     svg.innerHTML = '';
 
-    // Realistic flat rectangular equirectangular projection for Slide 8
+    // Realistic flat rectangular equirectangular projection zoomed onto active hubs
+    // (crops Alaska, Pacific islands east of Australia, and excess southern ocean)
     if (window.d3 && window.WORLD_ATLAS_110M && window.topojson) {
       flowProjection = window.d3
         .geoEquirectangular()
-        .scale(158)
-        .translate([500, 264]);
+        .scale(188)
+        .center([11, 17])
+        .translate([500, 198]);
     }
 
     // Subtle ocean graticule
