@@ -1760,6 +1760,272 @@
   }
 
   /* ------------------------------------------------------------------------
+     7. SLIDE 14 — BONUS 3D NUTÔLOIRE CAROUSEL (THREE.JS + GLTFLOADER)
+     ------------------------------------------------------------------------ */
+  const BONUS_JARS = [
+    {
+      name: 'Klasik',
+      file: 'images/nutoloire_klasik.glb',
+      caption: '<strong>Klasik</strong> — Smooth palm-oil-free chocolate-hazelnut spread made in Auvergne-Rhône-Alpes.'
+    },
+    {
+      name: 'Nutôloire 42',
+      file: 'images/nutoloire_42.glb',
+      caption: '<strong>Nutôloire 42</strong> — Signature Loire recipe with 42% roasted hazelnuts, Forez caramel & 0% palm oil.'
+    },
+    {
+      name: 'Kicrousty',
+      file: 'images/kicrousty.glb',
+      caption: '<strong>Kicrousty</strong> — Crunchy artisanal hazelnut-chocolate spread crafted locally in Civens (Loire 42).'
+    }
+  ];
+
+  function initBonus3DShowcase() {
+    const shell = document.getElementById('nutoloire3dShell');
+    const canvas = document.getElementById('nutoloire3dCanvas');
+    const fallback = document.getElementById('nutoloire3dFallback');
+    const tabs = Array.from(document.querySelectorAll('#bonusJarTabs .bonus-jar-tab'));
+    const captionEl = document.getElementById('bonusJarCaption');
+    const prevBtn = document.getElementById('bonusPrevJar');
+    const nextBtn = document.getElementById('bonusNextJar');
+    if (!shell || !canvas || !window.THREE || !window.THREE.GLTFLoader) {
+      if (fallback) fallback.hidden = false;
+      return;
+    }
+
+    const THREE = window.THREE;
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    } catch (_) {
+      if (fallback) fallback.hidden = false;
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.96;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(0, 0.55, 9.4);
+    camera.lookAt(0, 0, 0);
+
+    // Balanced warm studio lighting so chocolate tones stay deep and rich
+    const ambient = new THREE.AmbientLight(0xfff6e8, 0.72);
+    scene.add(ambient);
+
+    const hemi = new THREE.HemisphereLight(0xfff9f0, 0xd96b27, 0.68);
+    scene.add(hemi);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+    keyLight.position.set(4, 7, 7);
+    scene.add(keyLight);
+
+    const rimWarm = new THREE.DirectionalLight(0xffd27d, 0.85);
+    rimWarm.position.set(-6, 3, -4);
+    scene.add(rimWarm);
+
+    const fillCool = new THREE.DirectionalLight(0xffe8d6, 0.42);
+    fillCool.position.set(-4, -2, 5);
+    scene.add(fillCool);
+
+    // Floating subtle golden sparkle particles orbiting in background
+    const particleGeo = new THREE.BufferGeometry();
+    const pCount = 55;
+    const pPos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+      pPos[i * 3] = (Math.random() - 0.5) * 11;
+      pPos[i * 3 + 1] = (Math.random() - 0.5) * 5.2;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1.5;
+    }
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0xffe484,
+      size: 0.09,
+      transparent: true,
+      opacity: 0.78
+    });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    const carouselGroup = new THREE.Group();
+    scene.add(carouselGroup);
+
+    const orbitRadius = 2.12;
+    const jarSlots = BONUS_JARS.map((_, idx) => {
+      const slot = new THREE.Group();
+      const angle = (idx * Math.PI * 2) / BONUS_JARS.length;
+      slot.position.set(Math.sin(angle) * orbitRadius, 0, Math.cos(angle) * orbitRadius);
+      carouselGroup.add(slot);
+      return slot;
+    });
+
+    const loader = new THREE.GLTFLoader();
+    let loadedCount = 0;
+    let failedCount = 0;
+
+    BONUS_JARS.forEach((jar, idx) => {
+      loader.load(
+        jar.file,
+        (gltf) => {
+          const root = gltf.scene;
+          // Normalize model bounding box so every jar is centered & consistently sized
+          const box = new THREE.Box3().setFromObject(root);
+          const size = new THREE.Vector3();
+          const center = new THREE.Vector3();
+          box.getSize(size);
+          box.getCenter(center);
+
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const targetHeight = 2.45;
+          const scaleFactor = targetHeight / maxDim;
+
+          root.scale.setScalar(scaleFactor);
+          root.position.set(-center.x * scaleFactor, -center.y * scaleFactor, -center.z * scaleFactor);
+
+          const wrapper = new THREE.Group();
+          wrapper.add(root);
+          jarSlots[idx].add(wrapper);
+          jarSlots[idx].userData.spinTarget = wrapper;
+          loadedCount++;
+        },
+        undefined,
+        () => {
+          failedCount++;
+          if (failedCount === BONUS_JARS.length && fallback) {
+            fallback.hidden = false;
+          }
+        }
+      );
+    });
+
+    let activeIdx = 0;
+    let currentOrbitAngle = 0;
+    let targetOrbitAngle = 0;
+    let dragOffsetY = 0;
+    let dragOffsetX = 0;
+    let isDragging = false;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+    let autoTimer = null;
+
+    function selectJar(idx) {
+      const n = BONUS_JARS.length;
+      const next = ((idx % n) + n) % n;
+      // Shortest angular step
+      let diff = next - activeIdx;
+      if (diff > n / 2) diff -= n;
+      if (diff < -n / 2) diff += n;
+      activeIdx = next;
+      targetOrbitAngle -= (diff * Math.PI * 2) / n;
+
+      tabs.forEach((t, i) => t.classList.toggle('is-active', i === activeIdx));
+      if (captionEl) captionEl.innerHTML = BONUS_JARS[activeIdx].caption;
+    }
+
+    function resetAutoAdvance() {
+      if (autoTimer) clearInterval(autoTimer);
+      autoTimer = setInterval(() => {
+        if (!isDragging) selectJar(activeIdx + 1);
+      }, 4800);
+    }
+
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        selectJar(parseInt(t.dataset.jarIdx, 10));
+        resetAutoAdvance();
+      });
+    });
+
+    prevBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectJar(activeIdx - 1);
+      resetAutoAdvance();
+    });
+
+    nextBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectJar(activeIdx + 1);
+      resetAutoAdvance();
+    });
+
+    // Pointer drag-to-spin on 3D canvas
+    shell.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      isDragging = true;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastPointerX;
+      const dy = e.clientY - lastPointerY;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+      dragOffsetY += dx * 0.012;
+      dragOffsetX = Math.max(-0.45, Math.min(0.45, dragOffsetX + dy * 0.008));
+    });
+
+    window.addEventListener('pointerup', () => {
+      isDragging = false;
+    });
+
+    function resize() {
+      const rect = shell.getBoundingClientRect();
+      const w = Math.max(300, rect.width);
+      const h = Math.max(260, rect.height);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    resetAutoAdvance();
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Smooth spring-like carousel gliding
+      currentOrbitAngle += (targetOrbitAngle - currentOrbitAngle) * 0.075;
+      carouselGroup.rotation.y = currentOrbitAngle;
+
+      // Gently return vertical tilt toward 0 when not dragging
+      if (!isDragging) {
+        dragOffsetX *= 0.94;
+      }
+
+      // Continuous self-spinning + levitation + foreground scale emphasis
+      jarSlots.forEach((slot, i) => {
+        const isFront = i === activeIdx;
+        const targetScale = isFront ? 1.18 : 0.78;
+        const nextScale = slot.scale.x + (targetScale - slot.scale.x) * 0.08;
+        slot.scale.setScalar(nextScale);
+
+        slot.position.y = Math.sin(t * 1.8 + i * 2.1) * 0.12 + (isFront ? 0.08 : -0.1);
+
+        const spinObj = slot.userData.spinTarget;
+        if (spinObj) {
+          spinObj.rotation.y = t * (isFront ? 0.78 : 0.45) + (isFront ? dragOffsetY : 0);
+          spinObj.rotation.x = isFront ? dragOffsetX : 0;
+        }
+      });
+
+      particles.rotation.y = t * 0.08;
+      particles.position.y = Math.sin(t * 0.6) * 0.15;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  }
+
+  /* ------------------------------------------------------------------------
      BOOTSTRAP
      ------------------------------------------------------------------------ */
   async function init() {
@@ -1767,6 +2033,7 @@
     initSlideshowObserver();
     initJarAnatomy();
     initSmileCurve();
+    initBonus3DShowcase();
 
     const datasets = await window.loadAllNutellaDatasets();
 

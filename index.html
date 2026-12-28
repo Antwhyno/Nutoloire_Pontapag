@@ -29,10 +29,11 @@
       <button class="hud-part-btn" data-part="env" data-goto="10">III · Environment</button>
       <button class="hud-part-btn" data-part="conclusion" data-goto="11">Conclusion</button>
       <button class="hud-part-btn" data-part="sources" data-goto="12">Sources</button>
+      <button class="hud-part-btn hud-part-btn--bonus" data-part="bonus" data-goto="13">Bonus · 3D</button>
     </nav>
 
     <div class="hud-right-meta">
-      <span class="hud-counter" id="slideCounter">01 / 13</span>
+      <span class="hud-counter" id="slideCounter">01 / 14</span>
       <button class="hud-icon-btn" id="fullscreenBtn" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen">⛶</button>
     </div>
     <div class="hud-progress" id="progressBar" aria-hidden="true"></div>
@@ -960,12 +961,117 @@
         </div>
       </div>
     </section>
+
+    <!-- ====================================================================
+         SLIDE 14 — BONUS FINALE: LOCAL FRENCH ALTERNATIVE (NUTÔLOIRE 3D)
+         ==================================================================== -->
+    <section class="slide slide--bonus" id="slide-15" data-part="bonus" data-title="14 · Bonus: Local Alternative (3D)">
+      <!-- Animated vibrant artisan background layers -->
+      <div class="bonus-bg-mesh" aria-hidden="true"></div>
+      <div class="bonus-orb bonus-orb--1" aria-hidden="true"></div>
+      <div class="bonus-orb bonus-orb--2" aria-hidden="true"></div>
+      <div class="bonus-orb bonus-orb--3" aria-hidden="true"></div>
+
+      <!-- Kinetic Marquee Ribbon Top -->
+      <div class="bonus-marquee bonus-marquee--top" aria-hidden="true">
+        <div class="bonus-marquee-track">
+          <span>MADE IN LOIRE (42) · CIVENS, FRANCE</span>
+          <span>0% PALM OIL</span>
+          <span>SHORT SUPPLY CHAIN</span>
+          <span>CHARLES CHOCOLARTISAN</span>
+          <span>UP TO 42% HAZELNUTS</span>
+          <span>MADE IN LOIRE (42) · CIVENS, FRANCE</span>
+          <span>0% PALM OIL</span>
+          <span>SHORT SUPPLY CHAIN</span>
+          <span>CHARLES CHOCOLARTISAN</span>
+          <span>UP TO 42% HAZELNUTS</span>
+        </div>
+      </div>
+
+      <div class="slide-inner bonus-grid">
+        <div class="bonus-copy">
+          <div class="bonus-pill">Bonus Finale · Local French Alternative</div>
+          <h2 class="bonus-title">Nutôloire:<br /><em>Crafted in the Loire</em></h2>
+          <p class="bonus-lead">
+            Made in <strong>Civens (Loire 42, Auvergne-Rhône-Alpes)</strong> by <strong>Charles Chocolartisan</strong>, Nutôloire proves a chocolate-hazelnut spread can slash long-distance shipping and eliminate palm oil by relying on regional French know-how.
+          </p>
+
+          <div class="bonus-stats-grid">
+            <div class="bonus-stat-card">
+              <strong>0%</strong>
+              <span>Palm oil — no tropical shipping from Southeast Asia</span>
+            </div>
+            <div class="bonus-stat-card">
+              <strong>42%</strong>
+              <span>Hazelnuts in Nutôloire 42 (vs. 13% in Nutella)</span>
+            </div>
+            <div class="bonus-stat-card">
+              <strong>Loire 42</strong>
+              <span>Artisanal local production &amp; regional French milk</span>
+            </div>
+          </div>
+
+          <div class="bonus-brand-strip">
+            <img src="images/Nutoloire.png" alt="Nutoloire Klasik jar by Charles Chocolartisan" class="bonus-thumb" />
+            <img src="images/Klasik.png" alt="Klasik label detail made in Auvergne-Rhone-Alpes without palm oil" class="bonus-thumb" />
+            <div class="bonus-brand-meta">
+              <div class="bonus-brand-name">Charles Chocolartisan · Civens (42)</div>
+              <p>Short circuit production, sunflower oil &amp; cocoa/shea fats instead of palm oil, Forez caramel, and local artisanal jobs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bonus-stage-col">
+          <div class="bonus-3d-shell" id="nutoloire3dShell">
+            <div class="bonus-3d-pedestal" aria-hidden="true"></div>
+            <canvas id="nutoloire3dCanvas" aria-label="Interactive 3D spinning carousel of Nutoloire jars"></canvas>
+
+            <!-- Graceful 3D CSS fallback if opened strictly offline via file:// without WebGL GLB fetch -->
+            <div class="bonus-3d-fallback" id="nutoloire3dFallback" hidden>
+              <img src="images/Nutoloire.png" alt="Nutoloire 3D Showcase" />
+            </div>
+
+            <button type="button" class="bonus-arrow bonus-arrow--prev" id="bonusPrevJar" aria-label="Previous 3D jar">←</button>
+            <button type="button" class="bonus-arrow bonus-arrow--next" id="bonusNextJar" aria-label="Next 3D jar">→</button>
+
+            <div class="bonus-drag-hint">Drag to rotate in 3D · Auto-spinning showcase</div>
+          </div>
+
+          <div class="bonus-jar-bar">
+            <div class="bonus-jar-tabs" id="bonusJarTabs">
+              <button type="button" class="bonus-jar-tab is-active" data-jar-idx="0">Klasik</button>
+              <button type="button" class="bonus-jar-tab" data-jar-idx="1">Nutôloire 42</button>
+              <button type="button" class="bonus-jar-tab" data-jar-idx="2">Kicrousty</button>
+            </div>
+            <div class="bonus-jar-caption" id="bonusJarCaption">
+              <strong>Klasik</strong> — Smooth palm-oil-free chocolate-hazelnut spread made in Auvergne-Rhône-Alpes.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kinetic Marquee Ribbon Bottom -->
+      <div class="bonus-marquee bonus-marquee--bottom" aria-hidden="true">
+        <div class="bonus-marquee-track bonus-marquee-track--reverse">
+          <span>LESS TRANSPORT · LOWER CO₂</span>
+          <span>ZERO DEFORESTATION PALM OIL</span>
+          <span>ARTISANAL FRENCH CRAFTSMANSHIP</span>
+          <span>THINK GLOBAL · EAT LOCAL</span>
+          <span>LESS TRANSPORT · LOWER CO₂</span>
+          <span>ZERO DEFORESTATION PALM OIL</span>
+          <span>ARTISANAL FRENCH CRAFTSMANSHIP</span>
+          <span>THINK GLOBAL · EAT LOCAL</span>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="lib/d3-array.min.js"></script>
   <script src="lib/d3-geo.min.js"></script>
   <script src="lib/topojson-client.min.js"></script>
   <script src="lib/world-110m.js"></script>
+  <script src="lib/three.min.js"></script>
+  <script src="lib/GLTFLoader.js"></script>
   <script src="data/csv_data.js"></script>
   <script src="app.js"></script>
 </body>
