@@ -513,44 +513,49 @@ body {
 .slide--hero {
   padding: 80px 68px 88px;
   justify-content: flex-end;
-  background: var(--bg-pearl);
+  background: linear-gradient(180deg, #FBFBFD 0%, #F5F5F7 100%);
 }
 
 .hero-bg {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 58%;
   z-index: 0;
+  overflow: hidden;
 }
 
 .hero-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 68% 45%;
-  filter: brightness(1.06) saturate(1.05);
+  object-position: center 44%;
+  filter: brightness(1.06) saturate(1.06);
 }
 
-/* Luminous white-pearl Apple gradient veil: crisp dark text left, vivid jar right */
+/* Soft Apple left-edge feathered blend: luminous white left, vivid jar on the right */
 .hero-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    95deg,
-    rgba(251, 251, 253, 0.97) 0%,
-    rgba(251, 251, 253, 0.93) 44%,
-    rgba(248, 246, 242, 0.62) 66%,
-    rgba(248, 246, 242, 0.20) 100%
+    90deg,
+    #FBFBFD 0%,
+    rgba(251, 251, 253, 0.88) 18%,
+    rgba(251, 251, 253, 0.22) 44%,
+    rgba(251, 251, 253, 0.0) 72%
   ),
   linear-gradient(
     180deg,
-    rgba(251, 251, 253, 0.72) 0%,
-    rgba(251, 251, 253, 0.08) 32%,
-    rgba(245, 245, 247, 0.90) 100%
+    rgba(251, 251, 253, 0.58) 0%,
+    rgba(251, 251, 253, 0.0) 24%,
+    rgba(245, 245, 247, 0.0) 76%,
+    rgba(245, 245, 247, 0.86) 100%
   );
 }
 
 .hero-content {
-  max-width: 720px;
+  max-width: 640px;
   margin-bottom: 22px;
 }
 
@@ -1901,6 +1906,10 @@ body {
 }
 
 @media (max-width: 720px) {
+  .hero-bg {
+    width: 100%;
+    opacity: 0.35;
+  }
   .hud-top {
     left: 12px;
     right: 12px;
