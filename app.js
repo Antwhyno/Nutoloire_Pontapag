@@ -1,0 +1,1217 @@
+/* ==========================================================================
+   NUTELLA & GLOBALIZATION — INTERACTIVE SLIDESHOW ENGINE
+   - Scroll-snap navigation, keyboard shortcuts, slide dots, fullscreen
+   - Slide 02: Interactive Jar Composition SVG Donut
+   - Slides 03–06: Live FAOSTAT CSV Charts (Bar / Donut / Searchable Table)
+   - Slide 08: Interactive World Map of Flows & Hubs (accurate lon/lat proj)
+   - Slide 10: Interactive Global Value Chain Smile Curve
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const deck = document.getElementById('deck');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const slideCounter = document.getElementById('slideCounter');
+  const progressBar = document.getElementById('progressBar');
+  const slideDotsContainer = document.getElementById('slideDots');
+  const partButtons = Array.from(document.querySelectorAll('.hud-part-btn'));
+  const prevBtn = document.getElementById('prevSlideBtn');
+  const nextBtn = document.getElementById('nextSlideBtn');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+  const tooltip = document.getElementById('chartTooltip');
+
+  let currentSlideIdx = 0;
+
+  /* ------------------------------------------------------------------------
+     1. SLIDESHOW NAVIGATION (Scroll-Snap + Dots + Keyboard + Fullscreen)
+     ------------------------------------------------------------------------ */
+  function buildSlideDots() {
+    slideDotsContainer.innerHTML = '';
+    slides.forEach((slide, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'slide-dot' + (idx === 0 ? ' is-active' : '');
+      btn.setAttribute('data-label', slide.dataset.title || `Slide ${idx + 1}`);
+      btn.setAttribute('aria-label', `Go to ${slide.dataset.title || `Slide ${idx + 1}`}`);
+      btn.addEventListener('click', () => goToSlide(idx));
+      slideDotsContainer.appendChild(btn);
+    });
+  }
+
+  function goToSlide(idx) {
+    const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+    slides[clamped].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function updateHud(idx) {
+    currentSlideIdx = idx;
+    const total = slides.length;
+    slideCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    progressBar.style.width = `${((idx + 1) / total) * 100}%`;
+
+    const dots = slideDotsContainer.querySelectorAll('.slide-dot');
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+
+    const activePart = slides[idx].dataset.part;
+    partButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.part === activePart));
+
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === total - 1;
+  }
+
+  function initSlideshowObserver() {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            const idx = slides.indexOf(entry.target);
+            if (idx !== -1) updateHud(idx);
+          }
+        });
+      },
+      { root: deck, threshold: [0.55] }
+    );
+    slides.forEach((s) => observer.observe(s));
+  }
+
+  document.querySelectorAll('[data-goto]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      goToSlide(parseInt(el.dataset.goto, 10));
+    });
+  });
+
+  prevBtn.addEventListener('click', () => goToSlide(currentSlideIdx - 1));
+  nextBtn.addEventListener('click', () => goToSlide(currentSlideIdx + 1));
+
+  fullscreenBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      goToSlide(currentSlideIdx + 1);
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      goToSlide(currentSlideIdx - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      goToSlide(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      goToSlide(slides.length - 1);
+    } else if (e.key.toLowerCase() === 'f') {
+      fullscreenBtn.click();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     TOOLTIP HELPER
+     ------------------------------------------------------------------------ */
+  function showTooltip(evt, html) {
+    tooltip.innerHTML = html;
+    tooltip.classList.add('is-visible');
+    tooltip.setAttribute('aria-hidden', 'false');
+    moveTooltip(evt);
+  }
+
+  function moveTooltip(evt) {
+    const pad = 14;
+    const w = tooltip.offsetWidth || 200;
+    const h = tooltip.offsetHeight || 80;
+    let x = evt.clientX + pad;
+    let y = evt.clientY - h / 2;
+    if (x + w > window.innerWidth - 12) x = evt.clientX - w - pad;
+    if (y < 12) y = 12;
+    if (y + h > window.innerHeight - 12) y = window.innerHeight - h - 12;
+    tooltip.style.left = `${x}px`;
+    tooltip.style.top = `${y}px`;
+  }
+
+  function hideTooltip() {
+    tooltip.classList.remove('is-visible');
+    tooltip.setAttribute('aria-hidden', 'true');
+  }
+
+  function fmtTonnes(val) {
+    if (val >= 1e6) return `${(val / 1e6).toFixed(2)}M t`;
+    if (val >= 1e3) return `${(val / 1e3).toFixed(1)}k t`;
+    return `${Math.round(val).toLocaleString('en-US')} t`;
+  }
+
+  function fmtFullTonnes(val) {
+    return `${Math.round(val).toLocaleString('en-US')} t`;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. SLIDE 02 — INTERACTIVE JAR ANATOMY DONUT
+     ------------------------------------------------------------------------ */
+  const JAR_INGREDIENTS = [
+    { name: 'Sugar', pct: 55.9, color: '#E2C9A6', origin: 'Europe (France/beet) & Brazil (cane)' },
+    { name: 'Palm Oil', pct: 18.0, color: '#1B6B46', origin: 'Malaysia & Indonesia (~85%+), PNG, LatAm' },
+    { name: 'Hazelnuts', pct: 13.0, color: '#C88A32', origin: 'Türkiye, Italy, USA & Chile' },
+    { name: 'Skimmed Milk Powder', pct: 8.7, color: '#8AA7B8', origin: 'Europe (France, Germany, Belgium, Italy)' },
+    { name: 'Fat-Reduced Cocoa', pct: 7.4, color: '#6E351A', origin: 'Côte d’Ivoire & Ghana (West Africa), Ecuador' },
+    { name: 'Lecithin & Vanillin', pct: 0.9, color: '#C62828', origin: 'Soy (Brazil/USA/Italy) · Vanillin (France/China)' }
+  ];
+
+  function initJarAnatomy() {
+    const svg = document.getElementById('jarDonutSvg');
+    const list = document.getElementById('jarIngredientList');
+    const center = document.getElementById('jarDonutCenter');
+    if (!svg || !list) return;
+
+    const total = JAR_INGREDIENTS.reduce((s, x) => s + x.pct, 0);
+    const r = 74;
+    const circ = 2 * Math.PI * r;
+    let offset = 0;
+
+    svg.innerHTML = '';
+    list.innerHTML = '';
+
+    JAR_INGREDIENTS.forEach((item, idx) => {
+      const segLen = (item.pct / total) * circ;
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', '100');
+      circle.setAttribute('cy', '100');
+      circle.setAttribute('r', String(r));
+      circle.setAttribute('fill', 'none');
+      circle.setAttribute('stroke', item.color);
+      circle.setAttribute('stroke-width', '28');
+      circle.setAttribute('stroke-dasharray', `${Math.max(1, segLen - 1.5)} ${circ}`);
+      circle.setAttribute('stroke-dashoffset', String(-offset));
+      circle.setAttribute('transform', 'rotate(-90 100 100)');
+      circle.style.cursor = 'pointer';
+      circle.style.transition = 'stroke-width 0.2s ease, opacity 0.2s ease';
+      circle.dataset.idx = idx;
+      svg.appendChild(circle);
+      offset += segLen;
+
+      const row = document.createElement('div');
+      row.className = 'ingredient-row';
+      row.innerHTML = `
+        <span class="ingredient-swatch" style="background:${item.color};"></span>
+        <div>
+          <span class="ingredient-name">${item.name}</span>
+          <span class="ingredient-origin">${item.origin}</span>
+        </div>
+        <span class="ingredient-pct">${item.pct === 0.9 ? '<1%' : item.pct.toFixed(1) + '%'}</span>
+      `;
+      list.appendChild(row);
+
+      const activate = () => {
+        list.querySelectorAll('.ingredient-row').forEach((rEl, i) => rEl.classList.toggle('is-active', i === idx));
+        svg.querySelectorAll('circle').forEach((cEl, i) => {
+          cEl.setAttribute('stroke-width', i === idx ? '34' : '26');
+          cEl.style.opacity = i === idx ? '1' : '0.45';
+        });
+        center.innerHTML = `<strong>${item.pct === 0.9 ? '<1%' : item.pct.toFixed(1) + '%'}</strong><span>${item.name}</span>`;
+      };
+
+      row.addEventListener('click', activate);
+      row.addEventListener('mouseenter', activate);
+      circle.addEventListener('click', activate);
+      circle.addEventListener('mouseenter', activate);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. SLIDES 03–06 — FAOSTAT CSV CHARTS ENGINE
+     ------------------------------------------------------------------------ */
+  const COMMODITY_CONFIG = {
+    palmOil: {
+      title: 'Palm Oil',
+      year: '2023',
+      color: '#1B6B46',
+      colorSoft: '#599E7D',
+      ferreroColor: '#C62828',
+      ferreroSecColor: '#C88A32',
+      topNHighlight: 2,
+      cardClass: 'concentration-card--palm',
+      gotoSlide: 3,
+      ferreroSummary: 'Malaysia & Indonesia'
+    },
+    cocoa: {
+      title: 'Cocoa Beans',
+      year: '2024',
+      color: '#7A3E20',
+      colorSoft: '#B37352',
+      ferreroColor: '#C62828',
+      ferreroSecColor: '#C88A32',
+      topNHighlight: 4,
+      cardClass: 'concentration-card--cocoa',
+      gotoSlide: 4,
+      ferreroSummary: 'Côte d’Ivoire & Ghana'
+    },
+    hazelnuts: {
+      title: 'Hazelnuts (in shell)',
+      year: '2024',
+      color: '#B87924',
+      colorSoft: '#D7A85C',
+      ferreroColor: '#C62828',
+      ferreroSecColor: '#1B6B46',
+      topNHighlight: 5,
+      cardClass: 'concentration-card--hazel',
+      gotoSlide: 5,
+      ferreroSummary: 'Türkiye, Italy, USA & Chile'
+    }
+  };
+
+  function renderOverviewCards(datasets) {
+    const container = document.getElementById('overviewCards');
+    if (!container) return;
+    container.innerHTML = '';
+
+    ['palmOil', 'cocoa', 'hazelnuts'].forEach((key) => {
+      const cfg = COMMODITY_CONFIG[key];
+      const ds = datasets[key];
+      const topList = ds.rows.slice(0, cfg.topNHighlight);
+      const topShare = topList.reduce((acc, r) => acc + r.share, 0);
+      const restShare = Math.max(0, 100 - topShare);
+
+      const card = document.createElement('article');
+      card.className = `card concentration-card ${cfg.cardClass}`;
+      card.innerHTML = `
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--ink-muted);">
+              FAOSTAT ${cfg.year} · ${ds.producerCount} producers
+            </span>
+            <span style="font-family:var(--font-mono); font-size:0.74rem; font-weight:700; color:${cfg.color};">
+              ${fmtTonnes(ds.total)}
+            </span>
+          </div>
+          <h3 class="card-title" style="font-size:1.3rem;">${cfg.title}</h3>
+          <div class="conc-stat" style="color:${cfg.color};">${topShare.toFixed(1)}%</div>
+          <p style="margin:4px 0 10px 0; font-size:0.82rem; color:var(--ink-muted);">
+            produced by just the <strong>Top ${cfg.topNHighlight} countries</strong> in the world.
+          </p>
+          <div class="conc-bar" title="Top ${cfg.topNHighlight}: ${topShare.toFixed(1)}% vs Rest of World: ${restShare.toFixed(1)}%">
+            <div class="conc-bar-seg" style="width:${topShare}%; background:${cfg.color};"></div>
+            <div class="conc-bar-seg" style="width:${restShare}%; background:rgba(31,20,14,0.14);"></div>
+          </div>
+        </div>
+
+        <ul class="conc-leaders">
+          ${ds.rows.slice(0, 4).map((r) => `
+            <li>
+              <span>#${r.rank} ${r.country}</span>
+              <strong>${r.share.toFixed(1)}% (${fmtTonnes(r.value)})</strong>
+            </li>
+          `).join('')}
+        </ul>
+
+        <button class="pill-btn is-active" style="align-self:flex-start; margin-top:4px;" data-goto-chart="${cfg.gotoSlide}">
+          Open Interactive Chart →
+        </button>
+      `;
+
+      card.querySelector('[data-goto-chart]').addEventListener('click', () => goToSlide(cfg.gotoSlide));
+      container.appendChild(card);
+    });
+  }
+
+  function initCommodityChart(key, dataset) {
+    const panel = document.querySelector(`[data-chart-commodity="${key}"]`);
+    const stage = document.getElementById(`chartStage-${key}`);
+    const meta = document.getElementById(`meta-${key}`);
+    const matchMetric = document.getElementById(`matchMetric-${key}`);
+    if (!panel || !stage) return;
+
+    const cfg = COMMODITY_CONFIG[key];
+    const state = {
+      view: 'bar',
+      region: 'all',
+      highlightFerrero: true,
+      search: ''
+    };
+
+    if (meta) {
+      meta.textContent = `World Total: ${fmtTonnes(dataset.total)} · ${dataset.producerCount} producing nations`;
+    }
+
+    // Compute Ferrero primary sourcing combined world share directly from CSV
+    const primaryShare = dataset.rows
+      .filter((r) => r.ferreroTier === 'primary')
+      .reduce((acc, r) => acc + r.share, 0);
+    if (matchMetric) {
+      matchMetric.textContent = `${primaryShare.toFixed(1)}%`;
+    }
+
+    function getFilteredRows() {
+      let rows = dataset.rows.filter((r) => r.value > 0);
+      if (state.region !== 'all') {
+        rows = rows.filter((r) => r.region === state.region);
+      }
+      if (state.search.trim() !== '') {
+        const q = state.search.toLowerCase();
+        rows = rows.filter(
+          (r) => r.country.toLowerCase().includes(q) || r.region.toLowerCase().includes(q)
+        );
+      }
+      return rows;
+    }
+
+    function getBarColor(row) {
+      if (!state.highlightFerrero) return cfg.color;
+      if (row.ferreroTier === 'primary') return cfg.ferreroColor;
+      if (row.ferreroTier === 'secondary') return cfg.ferreroSecColor;
+      return 'rgba(95, 77, 66, 0.34)';
+    }
+
+    function render() {
+      const rows = getFilteredRows();
+
+      if (state.view === 'bar') {
+        const top = rows.slice(0, 10);
+        const maxVal = top.length > 0 ? top[0].value : 1;
+
+        if (top.length === 0) {
+          stage.innerHTML = '<p style="text-align:center; color:var(--ink-muted);">No producing countries in this region filter.</p>';
+          return;
+        }
+
+        const list = document.createElement('div');
+        list.className = 'bar-list';
+
+        top.forEach((r) => {
+          const widthPct = Math.max(1.5, (r.value / maxVal) * 100);
+          const color = getBarColor(r);
+          const badge =
+            state.highlightFerrero && r.ferreroTier === 'primary'
+              ? '<span class="ferrero-tag">FERRERO</span>'
+              : state.highlightFerrero && r.ferreroTier === 'secondary'
+              ? '<span class="ferrero-tag ferrero-tag--sec">ALT</span>'
+              : '';
+
+          const rowEl = document.createElement('div');
+          rowEl.className = 'bar-row';
+          rowEl.innerHTML = `
+            <span class="bar-rank">#${r.rank}</span>
+            <span class="bar-country" title="${r.country}"><span class="bar-country-name">${r.country}</span> ${badge}</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${widthPct}%; background:${color};"></div>
+            </div>
+            <span class="bar-val">${r.share.toFixed(1)}%</span>
+          `;
+
+          rowEl.addEventListener('mouseenter', (e) => {
+            const tierTxt =
+              r.ferreroTier === 'primary'
+                ? '<div style="color:#ff8a80; font-weight:700; margin-top:4px;">★ Core Ferrero sourcing country</div>'
+                : r.ferreroTier === 'secondary'
+                ? '<div style="color:#E5A94C; font-weight:700; margin-top:4px;">◆ Secondary Ferrero sourcing origin</div>'
+                : '';
+            showTooltip(
+              e,
+              `<strong>#${r.rank} ${r.country} (${r.region})</strong>
+               Production: <b>${fmtFullTonnes(r.value)}</b><br/>
+               Global share: <b>${r.share.toFixed(2)}%</b><br/>
+               FAOSTAT status: ${r.status}
+               ${tierTxt}`
+            );
+          });
+          rowEl.addEventListener('mousemove', moveTooltip);
+          rowEl.addEventListener('mouseleave', hideTooltip);
+          list.appendChild(rowEl);
+        });
+
+        stage.innerHTML = '';
+        stage.appendChild(list);
+      } else if (state.view === 'donut') {
+        const filteredTotal = rows.reduce((s, r) => s + r.value, 0) || 1;
+        const top6 = rows.slice(0, 6);
+        const restVal = rows.slice(6).reduce((s, r) => s + r.value, 0);
+        const slices = top6.map((r, i) => ({
+          label: r.country,
+          value: r.value,
+          share: (r.value / filteredTotal) * 100,
+          ferreroTier: r.ferreroTier,
+          color:
+            state.highlightFerrero && r.ferreroTier === 'primary'
+              ? ['#C62828', '#E04848', '#A61C1C', '#D84315'][i % 4]
+              : ['#1B6B46', '#C88A32', '#6E351A', '#2F6F8F', '#8B5A2B', '#5C6F68'][i % 6]
+        }));
+        if (restVal > 0) {
+          slices.push({
+            label: `Other (${Math.max(0, rows.length - 6)} countries)`,
+            value: restVal,
+            share: (restVal / filteredTotal) * 100,
+            ferreroTier: 'none',
+            color: '#C9BFB3'
+          });
+        }
+
+        const r = 76;
+        const circ = 2 * Math.PI * r;
+        let offset = 0;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'donut-view';
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svgBox = document.createElement('div');
+        svgBox.style.position = 'relative';
+        svgBox.style.width = '220px';
+        svgBox.style.height = '220px';
+        svgBox.style.margin = '0 auto';
+
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 200 200');
+        svg.setAttribute('width', '220');
+        svg.setAttribute('height', '220');
+
+        slices.forEach((s) => {
+          const len = (s.share / 100) * circ;
+          const c = document.createElementNS(svgNS, 'circle');
+          c.setAttribute('cx', '100');
+          c.setAttribute('cy', '100');
+          c.setAttribute('r', String(r));
+          c.setAttribute('fill', 'none');
+          c.setAttribute('stroke', s.color);
+          c.setAttribute('stroke-width', '30');
+          c.setAttribute('stroke-dasharray', `${Math.max(1, len - 1.2)} ${circ}`);
+          c.setAttribute('stroke-dashoffset', String(-offset));
+          c.setAttribute('transform', 'rotate(-90 100 100)');
+          c.style.cursor = 'pointer';
+
+          c.addEventListener('mouseenter', (e) => {
+            showTooltip(
+              e,
+              `<strong>${s.label}</strong>
+               Production: <b>${fmtFullTonnes(s.value)}</b><br/>
+               Share of selection: <b>${s.share.toFixed(1)}%</b>`
+            );
+          });
+          c.addEventListener('mousemove', moveTooltip);
+          c.addEventListener('mouseleave', hideTooltip);
+
+          svg.appendChild(c);
+          offset += len;
+        });
+
+        const centerLabel = document.createElement('div');
+        centerLabel.className = 'jar-donut-center';
+        centerLabel.innerHTML = `<strong>${fmtTonnes(filteredTotal)}</strong><span>${state.region === 'all' ? 'Global Total' : state.region}</span>`;
+
+        svgBox.appendChild(svg);
+        svgBox.appendChild(centerLabel);
+
+        const legend = document.createElement('div');
+        legend.className = 'donut-legend';
+        slices.forEach((s) => {
+          const item = document.createElement('div');
+          item.className = 'donut-legend-item';
+          item.innerHTML = `
+            <span class="swatch" style="background:${s.color};"></span>
+            <div style="min-width:0;">
+              <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.label}</div>
+              <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">${s.share.toFixed(1)}% · ${fmtTonnes(s.value)}</div>
+            </div>
+          `;
+          legend.appendChild(item);
+        });
+
+        wrap.appendChild(svgBox);
+        wrap.appendChild(legend);
+        stage.innerHTML = '';
+        stage.appendChild(wrap);
+      } else if (state.view === 'table') {
+        const wrap = document.createElement('div');
+        wrap.className = 'csv-table-wrap';
+
+        const input = document.createElement('input');
+        input.type = 'search';
+        input.className = 'csv-search';
+        input.placeholder = `Search any country in ${cfg.title} CSV (${rows.length} shown)...`;
+        input.value = state.search;
+        input.addEventListener('input', (e) => {
+          state.search = e.target.value;
+          updateTableBody();
+        });
+
+        const scroll = document.createElement('div');
+        scroll.className = 'csv-scroll';
+        scroll.innerHTML = `
+          <table class="csv-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Country</th>
+                <th>Region</th>
+                <th style="text-align:right;">Tonnes</th>
+                <th style="text-align:right;">Share</th>
+                <th>Ferrero</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        `;
+
+        const tbody = scroll.querySelector('tbody');
+        function updateTableBody() {
+          const currentRows = getFilteredRows();
+          tbody.innerHTML = currentRows
+            .map(
+              (r) => `
+              <tr>
+                <td style="font-family:var(--font-mono);">${r.rank}</td>
+                <td style="font-weight:600;">${r.country}</td>
+                <td style="color:var(--ink-muted);">${r.region}</td>
+                <td style="text-align:right; font-family:var(--font-mono);">${Math.round(r.value).toLocaleString('en-US')}</td>
+                <td style="text-align:right; font-family:var(--font-mono); font-weight:700;">${r.share.toFixed(2)}%</td>
+                <td>${
+                  r.ferreroTier === 'primary'
+                    ? '<span class="ferrero-tag">CORE</span>'
+                    : r.ferreroTier === 'secondary'
+                    ? '<span class="ferrero-tag ferrero-tag--sec">ALT</span>'
+                    : '—'
+                }</td>
+              </tr>`
+            )
+            .join('');
+        }
+
+        updateTableBody();
+        wrap.appendChild(input);
+        wrap.appendChild(scroll);
+        stage.innerHTML = '';
+        stage.appendChild(wrap);
+      }
+    }
+
+    // Bind toolbar controls
+    panel.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        panel.querySelectorAll('[data-view]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.view = btn.dataset.view;
+        render();
+      });
+    });
+
+    const select = panel.querySelector('.region-select');
+    if (select) {
+      select.addEventListener('change', (e) => {
+        state.region = e.target.value;
+        render();
+      });
+    }
+
+    const ferreroToggle = panel.querySelector('[data-toggle-ferrero]');
+    if (ferreroToggle) {
+      ferreroToggle.addEventListener('click', () => {
+        state.highlightFerrero = !state.highlightFerrero;
+        ferreroToggle.classList.toggle('is-on', state.highlightFerrero);
+        render();
+      });
+    }
+
+    render();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. SLIDE 08 — INTERACTIVE WORLD MAP OF FLOWS & HUBS
+     Equirectangular projection: lon [-180..180] -> x [0..1000], lat [80..-60] -> y [0..470]
+     ------------------------------------------------------------------------ */
+  function project(lon, lat) {
+    const x = ((lon + 180) / 360) * 1000;
+    const y = ((82 - lat) / 142) * 470;
+    return [x, y];
+  }
+
+  // Simplified accurate Natural-Earth-style continent polygons [lon, lat]
+  const WORLD_POLYGONS = [
+    // North America
+    [[-168,66],[-162,70],[-140,70],[-125,70],[-110,68],[-95,68],[-82,64],[-78,52],[-64,58],[-55,52],[-60,46],[-67,44],[-70,41],[-75,35],[-81,25],[-83,29],[-90,29],[-97,26],[-96,19],[-87,21],[-83,10],[-78,8],[-84,9],[-92,15],[-105,20],[-110,24],[-117,32],[-124,40],[-124,48],[-135,57],[-152,60],[-165,61]],
+    // Greenland
+    [[-52,60],[-42,60],[-20,70],[-18,81],[-42,83],[-60,76],[-54,67]],
+    // South America
+    [[-78,9],[-72,11],[-62,10],[-50,2],[-35,-6],[-38,-14],[-42,-23],[-50,-29],[-58,-38],[-66,-44],[-68,-54],[-74,-52],[-73,-40],[-71,-30],[-71,-18],[-81,-5],[-79,2]],
+    // Europe (Mainland)
+    [[-9,37],[-9,43],[-2,43],[-5,48],[2,51],[8,54],[12,56],[10,58],[5,61],[14,68],[28,71],[32,69],[40,66],[42,58],[38,47],[29,41],[24,38],[19,40],[16,38],[12,42],[9,44],[4,43],[-1,38],[-5,36]],
+    // UK & Ireland
+    [[-6,50],[1,51],[2,53],[-2,58],[-6,57],[-5,53]],
+    [[-10,51.5],[-6,52],[-6,55],[-10,54.5]],
+    // Africa
+    [[-17,15],[-13,28],[-6,36],[10,37],[11,33],[25,31],[33,31],[39,21],[43,12],[51,11],[41,-2],[40,-14],[35,-25],[28,-33],[18,-34],[14,-22],[12,-6],[9,4],[2,6],[-8,5],[-15,11]],
+    // Madagascar
+    [[44,-25],[47,-25],[50,-13],[48,-13],[44,-20]],
+    // Asia & Middle East
+    [[27,41],[36,41],[42,42],[48,40],[54,40],[62,55],[75,72],[105,76],[140,72],[170,66],[162,55],[142,53],[135,44],[129,35],[122,31],[120,23],[109,20],[108,12],[103,1],[100,6],[98,16],[90,22],[80,14],[77,8],[72,20],[67,25],[57,26],[50,29],[59,22],[52,16],[44,13],[36,28],[35,36]],
+    // Sumatra & Java
+    [[95,5],[99,3],[105,-6],[102,-5],[97,1]],
+    [[106,-6],[114,-8],[114,-7],[106,-5.5]],
+    // Borneo
+    [[109,2],[117,6],[119,1],[116,-4],[110,-3]],
+    // Papua New Guinea
+    [[131,-2],[141,-3],[150,-10],[146,-10],[135,-5]],
+    // Japan
+    [[130,31],[136,34],[141,38],[145,44],[140,42],[136,37],[131,34]],
+    // Australia
+    [[114,-22],[122,-17],[130,-12],[136,-12],[142,-11],[146,-18],[153,-28],[150,-37],[141,-38],[135,-34],[122,-34],[115,-34],[113,-26]],
+    // New Zealand
+    [[167,-46],[172,-43],[178,-37],[174,-35],[170,-42]]
+  ];
+
+  const MAP_HUBS = [
+    {
+      id: 'malaysia',
+      name: 'Malaysia & Indonesia',
+      role: 'Raw Material Pole · Palm Oil',
+      layer: 'raw',
+      lon: 103.5,
+      lat: 2.2,
+      color: '#34A46F',
+      metric: '84.2% of World Palm Oil (FAOSTAT 2023)',
+      desc: 'Core palm oil sourcing zone (~85%+ of Ferrero’s supply). Exported through the Strait of Malacca toward European & global refineries.'
+    },
+    {
+      id: 'ivorycoast',
+      name: 'Côte d’Ivoire & Ghana',
+      role: 'Raw Material Pole · Cocoa Beans',
+      layer: 'raw',
+      lon: -4.2,
+      lat: 6.2,
+      color: '#34A46F',
+      metric: '49.3% of World Cocoa Beans (FAOSTAT 2024)',
+      desc: 'Heart of the West African cocoa belt. Shipped from ports like Abidjan and Tema directly to European transformation plants.'
+    },
+    {
+      id: 'turkiye',
+      name: 'Black Sea Coast, Türkiye',
+      role: 'Raw Material Pole · Hazelnuts',
+      layer: 'raw',
+      lon: 37.8,
+      lat: 41.0,
+      color: '#34A46F',
+      metric: '60.2% of World Hazelnuts (717,000 t)',
+      desc: 'The world’s undisputed hazelnut leader and Ferrero’s #1 supplier, linked to Italy and France via Mediterranean maritime & overland routes.'
+    },
+    {
+      id: 'chile',
+      name: 'Central Chile',
+      role: 'Raw Material Pole · Counter-Season Hazelnuts',
+      layer: 'raw',
+      lon: -71.5,
+      lat: -35.5,
+      color: '#34A46F',
+      metric: '6.2% of World Hazelnuts (#5 globally)',
+      desc: 'Southern Hemisphere production allows Ferrero to harvest fresh hazelnuts while the Northern Hemisphere is in winter.'
+    },
+    {
+      id: 'usa',
+      name: 'Oregon, United States',
+      role: 'Raw Material Pole · Hazelnuts',
+      layer: 'raw',
+      lon: -122.8,
+      lat: 44.5,
+      color: '#34A46F',
+      metric: '7.4% of World Hazelnuts (#3 globally)',
+      desc: 'North American hazelnut sourcing hub supplying regional plants and diversifying Ferrero’s climate risk.'
+    },
+    {
+      id: 'brazil-raw',
+      name: 'Brazil (Sugar & Cocoa)',
+      role: 'Raw Material & Factory Pole',
+      layer: 'factory',
+      lon: -46.5,
+      lat: -21.8,
+      color: '#E5A94C',
+      metric: 'Poços de Caldas Factory · South America Hub',
+      desc: 'Major cane sugar & cocoa producer, also hosting a Ferrero factory serving South American markets.'
+    },
+    {
+      id: 'villers',
+      name: 'Villers-Écalles, France',
+      role: 'Transformation Pole · #1 Global Plant',
+      layer: 'factory',
+      lon: 0.9,
+      lat: 49.5,
+      color: '#E5A94C',
+      metric: '~25% of Global Nutella (~600,000 jars/day)',
+      desc: 'World’s largest Nutella plant. Strategically placed near Le Havre port, French dairy/sugar farms, and Europe’s biggest consumer market.'
+    },
+    {
+      id: 'stadtallendorf',
+      name: 'Stadtallendorf, Germany',
+      role: 'Transformation Pole · Central Europe',
+      layer: 'factory',
+      lon: 9.0,
+      lat: 50.8,
+      color: '#E5A94C',
+      metric: 'Major European Processing Hub',
+      desc: 'Linked to Rotterdam/Hamburg ports; supplies Central and Northern Europe.'
+    },
+    {
+      id: 'canada',
+      name: 'Brantford, Canada',
+      role: 'Transformation Pole · North America',
+      layer: 'factory',
+      lon: -80.2,
+      lat: 43.1,
+      color: '#E5A94C',
+      metric: 'North American Manufacturing Hub',
+      desc: 'Assembles imported raw inputs close to US & Canadian consumers to avoid shipping heavy glass jars across the Atlantic.'
+    },
+    {
+      id: 'australia',
+      name: 'Lithgow, Australia',
+      role: 'Transformation Pole · Asia-Pacific',
+      layer: 'factory',
+      lon: 150.1,
+      lat: -33.5,
+      color: '#E5A94C',
+      metric: 'Oceania & Pacific Regional Plant',
+      desc: 'Serves Australia and New Zealand using regional milk/sugar combined with Southeast Asian palm oil and imported hazelnuts.'
+    },
+    {
+      id: 'alba',
+      name: 'Alba, Italy & Luxembourg',
+      role: 'Decision HQ · R&D & Financial Core',
+      layer: 'power',
+      lon: 8.0,
+      lat: 44.7,
+      color: '#E04848',
+      metric: 'Global Command Center · 160+ Markets',
+      desc: 'Birthplace of Nutella (1964) and R&D core in Alba; Ferrero International S.A. financial holding in Luxembourg. Controls strategy, branding, and profits.'
+    }
+  ];
+
+  const MAP_FLOWS = [
+    { from: 'malaysia', to: 'villers', via: [54, 16], layer: 'raw', color: '#34A46F', label: 'Palm Oil via Malacca & Suez' },
+    { from: 'malaysia', to: 'australia', via: [128, -18], layer: 'raw', color: '#34A46F', label: 'Palm Oil to Oceania' },
+    { from: 'ivorycoast', to: 'villers', via: [-14, 30], layer: 'raw', color: '#C9764C', label: 'Cocoa via Atlantic Corridor' },
+    { from: 'ivorycoast', to: 'canada', via: [-44, 24], layer: 'raw', color: '#C9764C', label: 'Cocoa to North America' },
+    { from: 'turkiye', to: 'alba', via: [22, 41], layer: 'raw', color: '#E5A94C', label: 'Hazelnuts from Black Sea' },
+    { from: 'turkiye', to: 'villers', via: [19, 47], layer: 'raw', color: '#E5A94C', label: 'Hazelnuts to Normandy' },
+    { from: 'chile', to: 'alba', via: [-34, 12], layer: 'raw', color: '#E5A94C', label: 'Counter-season Hazelnuts' },
+    { from: 'usa', to: 'canada', via: [-102, 46], layer: 'raw', color: '#E5A94C', label: 'US Hazelnuts to Brantford' },
+    { from: 'alba', to: 'villers', via: [4, 47], layer: 'power', color: '#E04848', label: 'R&D & HQ Directives' },
+    { from: 'alba', to: 'canada', via: [-35, 50], layer: 'power', color: '#E04848', label: 'Global Command & Trade' },
+    { from: 'alba', to: 'brazil-raw', via: [-22, 14], layer: 'power', color: '#E04848', label: 'Global Command & Trade' }
+  ];
+
+  function initWorldFlowMap() {
+    const svg = document.getElementById('worldFlowMap');
+    const quickList = document.getElementById('mapQuickList');
+    const filters = document.getElementById('mapFilters');
+    if (!svg) return;
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    svg.innerHTML = '';
+
+    // Subtle ocean graticule
+    const gratGroup = document.createElementNS(svgNS, 'g');
+    [-30, 0, 30, 60].forEach((lat) => {
+      const [, y] = project(0, lat);
+      const line = document.createElementNS(svgNS, 'line');
+      line.setAttribute('x1', '0');
+      line.setAttribute('x2', '1000');
+      line.setAttribute('y1', y);
+      line.setAttribute('y2', y);
+      line.setAttribute('class', 'map-graticule');
+      if (lat === 0) {
+        line.setAttribute('stroke', 'rgba(229,169,76,0.16)');
+        line.setAttribute('stroke-dasharray', '4 4');
+      }
+      gratGroup.appendChild(line);
+    });
+    svg.appendChild(gratGroup);
+
+    // Equator label
+    const [, eqY] = project(0, 0);
+    const eqTxt = document.createElementNS(svgNS, 'text');
+    eqTxt.setAttribute('x', '12');
+    eqTxt.setAttribute('y', String(eqY - 5));
+    eqTxt.setAttribute('fill', 'rgba(229,169,76,0.42)');
+    eqTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
+    eqTxt.setAttribute('font-size', '9');
+    eqTxt.textContent = 'EQUATOR (TROPICAL EXTRACTION BELT)';
+    svg.appendChild(eqTxt);
+
+    // Landmasses
+    const landGroup = document.createElementNS(svgNS, 'g');
+    WORLD_POLYGONS.forEach((poly) => {
+      const pts = poly.map(([lon, lat]) => project(lon, lat).map((v) => v.toFixed(1)).join(',')).join(' ');
+      const el = document.createElementNS(svgNS, 'polygon');
+      el.setAttribute('points', pts);
+      el.setAttribute('class', 'map-land');
+      landGroup.appendChild(el);
+    });
+    svg.appendChild(landGroup);
+
+    // Flow arcs
+    const hubById = Object.fromEntries(MAP_HUBS.map((h) => [h.id, h]));
+    const flowGroup = document.createElementNS(svgNS, 'g');
+    MAP_FLOWS.forEach((f) => {
+      const a = hubById[f.from];
+      const b = hubById[f.to];
+      if (!a || !b) return;
+      const [x1, y1] = project(a.lon, a.lat);
+      const [x2, y2] = project(b.lon, b.lat);
+      const [cx, cy] = project(f.via[0], f.via[1]);
+
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+      path.setAttribute('class', 'map-arc');
+      path.setAttribute('stroke', f.color);
+      path.setAttribute('stroke-width', f.layer === 'power' ? '1.8' : '2.2');
+      path.dataset.layer = f.layer;
+      flowGroup.appendChild(path);
+    });
+    svg.appendChild(flowGroup);
+
+    // Nodes
+    const nodeGroup = document.createElementNS(svgNS, 'g');
+    MAP_HUBS.forEach((h) => {
+      const [x, y] = project(h.lon, h.lat);
+      const g = document.createElementNS(svgNS, 'g');
+      g.setAttribute('class', 'map-node');
+      g.dataset.id = h.id;
+      g.dataset.layer = h.layer;
+
+      if (h.id === 'villers' || h.id === 'alba' || h.id === 'malaysia' || h.id === 'ivorycoast' || h.id === 'turkiye') {
+        const pulse = document.createElementNS(svgNS, 'circle');
+        pulse.setAttribute('cx', x.toFixed(1));
+        pulse.setAttribute('cy', y.toFixed(1));
+        pulse.setAttribute('r', '7');
+        pulse.setAttribute('fill', 'none');
+        pulse.setAttribute('stroke', h.color);
+        pulse.setAttribute('stroke-width', '1.6');
+        pulse.setAttribute('class', 'map-node-pulse');
+        g.appendChild(pulse);
+      }
+
+      const core = document.createElementNS(svgNS, 'circle');
+      core.setAttribute('cx', x.toFixed(1));
+      core.setAttribute('cy', y.toFixed(1));
+      core.setAttribute('r', h.layer === 'power' || h.id === 'villers' ? '6.5' : '5.5');
+      core.setAttribute('fill', h.color);
+      core.setAttribute('stroke', '#19100B');
+      core.setAttribute('stroke-width', '1.8');
+      core.setAttribute('class', 'node-core');
+      g.appendChild(core);
+
+      const label = document.createElementNS(svgNS, 'text');
+      let dx = 0;
+      let dy = -10;
+      let anchor = 'middle';
+      if (h.id === 'villers') {
+        dx = -11;
+        dy = -4;
+        anchor = 'end';
+      } else if (h.id === 'stadtallendorf') {
+        dx = 10;
+        dy = -9;
+        anchor = 'start';
+      } else if (h.id === 'alba') {
+        dx = 0;
+        dy = 17;
+        anchor = 'middle';
+      } else if (h.id === 'turkiye') {
+        dx = 10;
+        dy = 4;
+        anchor = 'start';
+      }
+      label.setAttribute('x', (x + dx).toFixed(1));
+      label.setAttribute('y', (y + dy).toFixed(1));
+      label.setAttribute('text-anchor', anchor);
+      label.setAttribute('fill', '#FFFBF6');
+      label.setAttribute('font-size', '9.5');
+      label.setAttribute('font-weight', '700');
+      label.setAttribute('font-family', 'Plus Jakarta Sans, sans-serif');
+      label.textContent = h.name.split(',')[0].split(' (')[0];
+      g.appendChild(label);
+
+      g.addEventListener('click', () => selectHub(h.id));
+      g.addEventListener('mouseenter', (e) => {
+        showTooltip(e, `<strong>${h.name}</strong>${h.role}<br/><b>${h.metric}</b>`);
+      });
+      g.addEventListener('mousemove', moveTooltip);
+      g.addEventListener('mouseleave', hideTooltip);
+
+      nodeGroup.appendChild(g);
+    });
+    svg.appendChild(nodeGroup);
+
+    // Quick list in inspector
+    const featuredIds = ['villers', 'alba', 'malaysia', 'ivorycoast', 'turkiye', 'chile'];
+    quickList.innerHTML = '';
+    featuredIds.forEach((id) => {
+      const h = hubById[id];
+      const btn = document.createElement('button');
+      btn.className = 'inspector-chip';
+      btn.dataset.id = id;
+      btn.innerHTML = `
+        <span><span class="map-dot-legend" style="background:${h.color}; margin-right:6px;"></span>${h.name}</span>
+        <span style="opacity:0.55;">→</span>
+      `;
+      btn.addEventListener('click', () => selectHub(id));
+      quickList.appendChild(btn);
+    });
+
+    function selectHub(id) {
+      const h = hubById[id];
+      if (!h) return;
+      document.getElementById('inspRole').textContent = h.role;
+      document.getElementById('inspRole').style.background = `${h.color}33`;
+      document.getElementById('inspRole').style.color = h.color;
+      document.getElementById('inspTitle').textContent = h.name;
+      document.getElementById('inspDesc').textContent = h.desc;
+      document.getElementById('inspMetric').textContent = h.metric;
+      quickList.querySelectorAll('.inspector-chip').forEach((c) => c.classList.toggle('is-active', c.dataset.id === id));
+    }
+
+    // Layer filtering
+    filters.querySelectorAll('.map-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filters.querySelectorAll('.map-filter-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const layer = btn.dataset.layer;
+
+        svg.querySelectorAll('.map-node').forEach((n) => {
+          n.classList.toggle('is-dim', layer !== 'all' && n.dataset.layer !== layer);
+        });
+        svg.querySelectorAll('.map-arc').forEach((a) => {
+          const match = layer === 'all' || a.dataset.layer === layer || (layer === 'factory' && a.dataset.layer === 'raw');
+          a.classList.toggle('is-dim', !match);
+        });
+      });
+    });
+
+    selectHub('villers');
+  }
+
+  /* ------------------------------------------------------------------------
+     5. SLIDE 10 — INTERACTIVE GLOBAL VALUE CHAIN ("SMILE CURVE")
+     ------------------------------------------------------------------------ */
+  const VALUE_STAGES = [
+    {
+      step: '01',
+      title: 'R&D & Recipe',
+      zone: 'Global North (Alba, Italy)',
+      valueLevel: 85,
+      shareJar: '~15%',
+      color: '#1B6B46',
+      detail: '<strong>Alba HQ (Global North):</strong> Patenting processes, recipe formulas, quality standards, and long-term corporate strategy generate high added value and high-skilled jobs.'
+    },
+    {
+      step: '02',
+      title: 'Raw Farming',
+      zone: 'Global South (Tropics / Black Sea)',
+      valueLevel: 16,
+      shareJar: '~6–10%',
+      color: '#C62828',
+      detail: '<strong>Global South Producers:</strong> Cocoa smallholders, palm oil estates, and hazelnut farms perform labor-intensive agriculture yet capture the smallest share of final retail price (e.g., ~6% for cocoa farmers).'
+    },
+    {
+      step: '03',
+      title: 'Processing',
+      zone: 'Ports & Regional Plants (France, Italy, Germany)',
+      valueLevel: 44,
+      shareJar: '~25%',
+      color: '#C88A32',
+      detail: '<strong>Automated Factories (e.g. Villers-Écalles):</strong> Grinding, roasting, mixing, and jarring happen mostly in industrialized hubs near deep-water ports and wealthy markets.'
+    },
+    {
+      step: '04',
+      title: 'Brand & Marketing',
+      zone: 'Global North (Luxembourg / Europe)',
+      valueLevel: 88,
+      shareJar: '~28%',
+      color: '#1B6B46',
+      detail: '<strong>Brand Power & Finance:</strong> Global advertising, iconic packaging, and corporate governance capture massive margins—far exceeding the cost of the raw ingredients inside the jar.'
+    },
+    {
+      step: '05',
+      title: 'Retail & Sales',
+      zone: 'Mainly Europe & North America',
+      valueLevel: 76,
+      shareJar: '~22–26%',
+      color: '#2F6F8F',
+      detail: '<strong>Supermarkets & Distribution:</strong> Large retail chains in consumer markets capture a substantial share of the €4.00 shelf price, keeping profits circulating in Northern economies.'
+    }
+  ];
+
+  function initSmileCurve() {
+    const btnWrap = document.getElementById('valueStageBtns');
+    const svg = document.getElementById('smileCurveSvg');
+    const detail = document.getElementById('valueStageDetail');
+    if (!btnWrap || !svg || !detail) return;
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const xs = [64, 192, 320, 448, 576];
+    const ys = VALUE_STAGES.map((s) => 155 - s.valueLevel * 1.25);
+
+    btnWrap.innerHTML = '';
+    VALUE_STAGES.forEach((st, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'stage-btn' + (idx === 1 ? ' is-active' : '');
+      btn.innerHTML = `<small>${st.step} · ${st.shareJar}</small><strong>${st.title}</strong>`;
+      btn.addEventListener('click', () => renderCurve(idx));
+      btnWrap.appendChild(btn);
+    });
+
+    function renderCurve(activeIdx) {
+      btnWrap.querySelectorAll('.stage-btn').forEach((b, i) => b.classList.toggle('is-active', i === activeIdx));
+
+      svg.innerHTML = '';
+
+      // Background South vs North band
+      const bandSouth = document.createElementNS(svgNS, 'rect');
+      bandSouth.setAttribute('x', '128');
+      bandSouth.setAttribute('y', '16');
+      bandSouth.setAttribute('width', '128');
+      bandSouth.setAttribute('height', '145');
+      bandSouth.setAttribute('rx', '10');
+      bandSouth.setAttribute('fill', 'rgba(198,40,40,0.08)');
+      svg.appendChild(bandSouth);
+
+      const bandTxt = document.createElementNS(svgNS, 'text');
+      bandTxt.setAttribute('x', '192');
+      bandTxt.setAttribute('y', '32');
+      bandTxt.setAttribute('text-anchor', 'middle');
+      bandTxt.setAttribute('font-size', '9.5');
+      bandTxt.setAttribute('font-weight', '700');
+      bandTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
+      bandTxt.setAttribute('fill', '#C62828');
+      bandTxt.textContent = 'GLOBAL SOUTH';
+      svg.appendChild(bandTxt);
+
+      // Horizontal axis label
+      const axis = document.createElementNS(svgNS, 'line');
+      axis.setAttribute('x1', '30');
+      axis.setAttribute('x2', '610');
+      axis.setAttribute('y1', '162');
+      axis.setAttribute('y2', '162');
+      axis.setAttribute('stroke', 'rgba(31,20,14,0.18)');
+      svg.appendChild(axis);
+
+      const yAxisTxt = document.createElementNS(svgNS, 'text');
+      yAxisTxt.setAttribute('x', '14');
+      yAxisTxt.setAttribute('y', '24');
+      yAxisTxt.setAttribute('font-size', '9');
+      yAxisTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
+      yAxisTxt.setAttribute('fill', '#5F4D42');
+      yAxisTxt.textContent = 'HIGH VALUE CAPTURED ↑';
+      svg.appendChild(yAxisTxt);
+
+      // Smooth curve through points
+      let d = `M ${xs[0]} ${ys[0]}`;
+      for (let i = 0; i < xs.length - 1; i++) {
+        const mx = (xs[i] + xs[i + 1]) / 2;
+        d += ` C ${mx} ${ys[i]}, ${mx} ${ys[i + 1]}, ${xs[i + 1]} ${ys[i + 1]}`;
+      }
+
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', '#1F140E');
+      path.setAttribute('stroke-width', '3');
+      svg.appendChild(path);
+
+      // Points
+      VALUE_STAGES.forEach((st, idx) => {
+        const isAct = idx === activeIdx;
+        const g = document.createElementNS(svgNS, 'g');
+        g.style.cursor = 'pointer';
+
+        const dot = document.createElementNS(svgNS, 'circle');
+        dot.setAttribute('cx', String(xs[idx]));
+        dot.setAttribute('cy', String(ys[idx]));
+        dot.setAttribute('r', isAct ? '10' : '6.5');
+        dot.setAttribute('fill', st.color);
+        dot.setAttribute('stroke', '#FFFFFF');
+        dot.setAttribute('stroke-width', isAct ? '3' : '2');
+        g.appendChild(dot);
+
+        const lbl = document.createElementNS(svgNS, 'text');
+        lbl.setAttribute('x', String(xs[idx]));
+        lbl.setAttribute('y', '179');
+        lbl.setAttribute('text-anchor', 'middle');
+        lbl.setAttribute('font-size', '10');
+        lbl.setAttribute('font-weight', isAct ? '800' : '600');
+        lbl.setAttribute('font-family', 'Plus Jakarta Sans, sans-serif');
+        lbl.setAttribute('fill', isAct ? '#1F140E' : '#5F4D42');
+        lbl.textContent = st.title;
+        g.appendChild(lbl);
+
+        const pctLbl = document.createElementNS(svgNS, 'text');
+        pctLbl.setAttribute('x', String(xs[idx]));
+        pctLbl.setAttribute('y', String(ys[idx] - 14));
+        pctLbl.setAttribute('text-anchor', 'middle');
+        pctLbl.setAttribute('font-size', '10');
+        pctLbl.setAttribute('font-weight', '700');
+        pctLbl.setAttribute('font-family', 'JetBrains Mono, monospace');
+        pctLbl.setAttribute('fill', st.color);
+        pctLbl.textContent = st.shareJar;
+        g.appendChild(pctLbl);
+
+        g.addEventListener('click', () => renderCurve(idx));
+        svg.appendChild(g);
+      });
+
+      const current = VALUE_STAGES[activeIdx];
+      detail.innerHTML = `
+        <div style="display:flex; justify-content:space-between; gap:10px; margin-bottom:4px; flex-wrap:wrap;">
+          <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:${current.color}; text-transform:uppercase;">
+            ${current.zone}
+          </span>
+          <span style="font-family:var(--font-mono); font-size:0.74rem; font-weight:700;">
+            Estimated Share of €4.00 Jar: ${current.shareJar}
+          </span>
+        </div>
+        <div>${current.detail}</div>
+      `;
+    }
+
+    renderCurve(1); // Start highlighted on Raw Farming to emphasize the North-South asymmetry
+  }
+
+  /* ------------------------------------------------------------------------
+     BOOTSTRAP
+     ------------------------------------------------------------------------ */
+  async function init() {
+    buildSlideDots();
+    initSlideshowObserver();
+    initJarAnatomy();
+    initSmileCurve();
+
+    const datasets = await window.loadAllNutellaDatasets();
+
+    // Sync world map hub metrics directly with live parsed CSV shares
+    const findShare = (ds, name) => (ds.rows.find((r) => r.country === name)?.share || 0);
+    const palmTop2 = findShare(datasets.palmOil, 'Indonesia') + findShare(datasets.palmOil, 'Malaysia');
+    const cocoaTop2 = findShare(datasets.cocoa, "Côte d'Ivoire") + findShare(datasets.cocoa, 'Ghana');
+    const trHaz = findShare(datasets.hazelnuts, 'Türkiye');
+    const usHaz = findShare(datasets.hazelnuts, 'United States');
+    const clHaz = findShare(datasets.hazelnuts, 'Chile');
+
+    const updateHubMetric = (id, text) => {
+      const h = MAP_HUBS.find((item) => item.id === id);
+      if (h) h.metric = text;
+    };
+    updateHubMetric('malaysia', `${palmTop2.toFixed(1)}% of World Palm Oil (FAOSTAT 2023 CSV)`);
+    updateHubMetric('ivorycoast', `${cocoaTop2.toFixed(1)}% of World Cocoa Beans (FAOSTAT 2024 CSV)`);
+    updateHubMetric('turkiye', `${trHaz.toFixed(1)}% of World Hazelnuts (717,000 t, FAOSTAT 2024)`);
+    updateHubMetric('usa', `${usHaz.toFixed(1)}% of World Hazelnuts (#3 globally, 87,820 t)`);
+    updateHubMetric('chile', `${clHaz.toFixed(1)}% of World Hazelnuts (#5 globally, 73,274 t)`);
+
+    initWorldFlowMap();
+    renderOverviewCards(datasets);
+    initCommodityChart('palmOil', datasets.palmOil);
+    initCommodityChart('cocoa', datasets.cocoa);
+    initCommodityChart('hazelnuts', datasets.hazelnuts);
+  }
+
+  init();
+})();

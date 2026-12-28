@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nutella &amp; Globalization — Flows, Trade &amp; Territorial Inequalities</title>
+  <meta name="description" content="Interactive single-page presentation exploring how a jar of Nutella illustrates globalization through FAOSTAT raw-material datasets, maritime flows, hubs, and North-South inequalities." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       FLOATING PRESENTATION HUD
+       ====================================================================== -->
+  <header class="hud-top">
+    <a href="#slide-1" class="hud-brand" data-goto="0">
+      <span class="hud-brand-dot" aria-hidden="true"></span>
+      <span>Nutella &amp; Globalization</span>
+    </a>
+
+    <nav class="hud-parts" aria-label="Presentation sections">
+      <button class="hud-part-btn is-active" data-part="intro" data-goto="0">Intro</button>
+      <button class="hud-part-btn" data-part="part1" data-goto="2">I · Raw Materials</button>
+      <button class="hud-part-btn" data-part="why" data-goto="6">I · Why (IDL)</button>
+      <button class="hud-part-btn" data-part="part2" data-goto="7">II · Flows &amp; Hubs</button>
+      <button class="hud-part-btn" data-part="ineq" data-goto="9">II · North–South</button>
+      <button class="hud-part-btn" data-part="conclusion" data-goto="11">Conclusion</button>
+    </nav>
+
+    <div class="hud-right-meta">
+      <span class="hud-counter" id="slideCounter">01 / 12</span>
+      <button class="hud-icon-btn" id="fullscreenBtn" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen">⛶</button>
+    </div>
+    <div class="hud-progress" id="progressBar" aria-hidden="true"></div>
+  </header>
+
+  <!-- Vertical Slide Dot Navigator -->
+  <nav class="slide-dots" id="slideDots" aria-label="Slide navigation"></nav>
+
+  <!-- Bottom-Right Presenter Controls -->
+  <div class="hud-controls" role="group" aria-label="Slide controls">
+    <button class="hud-nav-btn" id="prevSlideBtn" title="Previous Slide (↑)" aria-label="Previous Slide">↑</button>
+    <span class="hud-kbd-hint">Scroll / ↑ ↓</span>
+    <button class="hud-nav-btn" id="nextSlideBtn" title="Next Slide (↓)" aria-label="Next Slide">↓</button>
+  </div>
+
+  <!-- Shared Interactive Chart Tooltip -->
+  <div class="chart-tooltip" id="chartTooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       SINGLE-PAGE SCROLLING SLIDESHOW DECK (12 SLIDES)
+       ====================================================================== -->
+  <main class="deck" id="deck">
+
+    <!-- ====================================================================
+         SLIDE 01 — COVER / ORAL INTRODUCTION
+         ==================================================================== -->
+    <section class="slide slide--dark slide--hero" id="slide-1" data-part="intro" data-title="01 · Introduction">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="images/hero-nutella-global.jpg" alt="Glass jar of hazelnut-chocolate spread surrounded by hazelnuts, cocoa beans, and an antique globe" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="slide-inner">
+        <div class="hero-content">
+          <div class="eyebrow">Geography &amp; Economics Case Study · Global Value Chains</div>
+          <h1 class="hero-title">A Jar of Nutella,<br />a Mirror of <em>Globalization</em></h1>
+
+          <div class="key-question-card">
+            <div class="key-question-label">Key Question</div>
+            <p class="key-question-text">
+              How does a jar of Nutella show how globalization works through its flows, trade, and territorial inequalities?
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-kpis">
+            <div class="hero-kpi">
+              <strong>5</strong>
+              <span>Continents linked in one jar</span>
+            </div>
+            <div class="hero-kpi">
+              <strong>7</strong>
+              <span>Core globally sourced ingredients</span>
+            </div>
+            <div class="hero-kpi">
+              <strong>11</strong>
+              <span>Manufacturing plants worldwide</span>
+            </div>
+            <div class="hero-kpi">
+              <strong>160+</strong>
+              <span>Countries where jars are sold</span>
+            </div>
+          </div>
+
+          <button class="btn-primary" data-goto="1">
+            Start Presentation <span>↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 02 — INSIDE THE JAR & PRESENTATION PLAN
+         ==================================================================== -->
+    <section class="slide slide--light" id="slide-2" data-part="intro" data-title="02 · Inside the Jar & Plan">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow">Introduction · An Everyday Globalized Object</div>
+          <h2 class="slide-title">One Breakfast Jar, <em>Five Continents</em></h2>
+          <p class="slide-subtitle">
+            Popularized by the OECD as a textbook Global Value Chain, Nutella brings together agricultural raw materials from across the planet before assembling them near major consumer markets.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Anatomy of a 400 g Jar (Click an ingredient)</h3>
+            <div class="jar-chart-wrap" style="margin-top:14px;">
+              <div class="jar-donut-box">
+                <svg id="jarDonutSvg" viewBox="0 0 200 200" width="210" height="210" aria-label="Nutella ingredient composition"></svg>
+                <div class="jar-donut-center" id="jarDonutCenter">
+                  <strong>100%</strong>
+                  <span>Global Value Chain</span>
+                </div>
+              </div>
+              <div class="ingredient-list" id="jarIngredientList"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Presentation Roadmap</h3>
+            <p style="margin:0 0 14px 0; font-size:0.86rem; color:var(--ink-muted);">
+              Click any step below to jump directly during the presentation.
+            </p>
+            <div class="roadmap-list">
+              <div class="roadmap-step" data-goto="2">
+                <div class="roadmap-num">I.A</div>
+                <div>
+                  <h4>Global Raw Materials vs. Nutella’s Sourcing</h4>
+                  <p>Interactive FAOSTAT CSV charts for Palm Oil, Cocoa, and Hazelnuts proving Ferrero mirrors global production hubs.</p>
+                </div>
+              </div>
+              <div class="roadmap-step" data-goto="6">
+                <div class="roadmap-num">I.B</div>
+                <div>
+                  <h4>Why? The International Division of Labor</h4>
+                  <p>Climate, production costs, agronomic specialization, and maritime logistics explain global sourcing.</p>
+                </div>
+              </div>
+              <div class="roadmap-step" data-goto="7">
+                <div class="roadmap-num">II.A</div>
+                <div>
+                  <h4>Flows, Hubs &amp; Spatial Organization</h4>
+                  <p>Interactive world map of extraction, transformation, and commercialization poles—and why each sits where it does.</p>
+                </div>
+              </div>
+              <div class="roadmap-step" data-goto="9">
+                <div class="roadmap-num">II.B</div>
+                <div>
+                  <h4>North–South Divide &amp; Unequal Integration</h4>
+                  <p>Places of production vs. places of power, value-chain capture, and asymmetric territorial integration.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 03 — PART I OVERVIEW: GLOBAL CONCENTRATION (FAOSTAT CSV)
+         ==================================================================== -->
+    <section class="slide slide--light" id="slide-3" data-part="part1" data-title="03 · Part I: Raw Materials Overview">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow">Part I · Global Raw Materials (FAOSTAT CSV Datasets)</div>
+          <h2 class="slide-title">Extreme <em>Geographic Concentration</em> of Key Inputs</h2>
+          <p class="slide-subtitle">
+            Before looking at Ferrero’s factories, FAOSTAT production data reveals a core law of globalization: each agricultural input is dominated by a tiny handful of specialized countries.
+          </p>
+        </div>
+
+        <div class="grid-3" id="overviewCards">
+          <!-- Populated dynamically from the 3 CSV files -->
+        </div>
+
+        <div class="callout-strip">
+          <p>
+            <strong>Core Hypothesis to Verify:</strong> Do Nutella’s ingredients come from these exact global leaders? Let’s compare our three interactive FAOSTAT CSV datasets against Ferrero’s real sourcing footprint.
+          </p>
+          <button class="btn-primary" data-goto="3" style="white-space:nowrap; padding:10px 18px; font-size:0.84rem;">
+            Explore CSV Charts →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 04 — INTERACTIVE CSV CHART 1: PALM OIL (2023)
+         ==================================================================== -->
+    <section class="slide slide--light" id="slide-4" data-part="part1" data-title="04 · Palm Oil (2023 CSV)">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow eyebrow--emerald">Part I · Raw Material 01 · FAOSTAT 2023 CSV</div>
+          <h2 class="slide-title">Palm Oil: <em>Southeast Asia’s</em> Near-Monopoly</h2>
+          <p class="slide-subtitle">
+            Used for Nutella’s smooth texture and shelf stability (~20% of the jar). Explore all 48 territories in the 2023 FAOSTAT dataset and compare with Ferrero’s sourcing.
+          </p>
+        </div>
+
+        <div class="chart-layout">
+          <div class="card chart-panel" data-chart-commodity="palmOil">
+            <div class="chart-toolbar">
+              <div class="pill-group" role="tablist">
+                <button class="pill-btn is-active" data-view="bar">Top 10 Bars</button>
+                <button class="pill-btn" data-view="donut">Global Share</button>
+                <button class="pill-btn" data-view="table">Full CSV Data</button>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <select class="region-select" aria-label="Filter by region">
+                  <option value="all">All Regions</option>
+                  <option value="Asia-Pacific">Asia-Pacific</option>
+                  <option value="Americas">Americas</option>
+                  <option value="Africa">Africa</option>
+                </select>
+                <button class="toggle-chip is-on" data-toggle-ferrero>
+                  <span>●</span> Highlight Ferrero Sourcing
+                </button>
+              </div>
+            </div>
+
+            <div class="chart-stage" id="chartStage-palmOil"></div>
+
+            <div class="chart-footnote">
+              <span>Source: FAOSTAT QCL (Item 257 — Palm Oil, 2023, tonnes). Duplicate Mainland China row excluded.</span>
+              <span id="meta-palmOil"></span>
+            </div>
+          </div>
+
+          <div class="insight-panel">
+            <div class="ferrero-match-box">
+              <h4>Comparison: World vs. Ferrero</h4>
+              <div class="ferrero-match-metric" id="matchMetric-palmOil">84.2%</div>
+              <p>
+                <strong>Indonesia &amp; Malaysia</strong> alone produce over four-fifths of the world’s palm oil. Ferrero mirrors this exact geography, sourcing <strong>~85%+ from Malaysia and Indonesia</strong> (plus Papua New Guinea and Latin America).
+              </p>
+            </div>
+
+            <div class="card" style="flex:1;">
+              <h4 class="card-title" style="font-size:1rem;">Key Takeaways for Globalization</h4>
+              <ul class="pole-list" style="margin-top:8px;">
+                <li><strong>Total alignment:</strong> Nutella buys directly from the world’s #1 and #2 production powerhouses.</li>
+                <li><strong>Tropical dependency:</strong> Europe cannot grow oil palms—100% must be imported by sea.</li>
+                <li><strong>Certification &amp; scrutiny:</strong> Facing deforestation criticism, Ferrero shifted to <strong>100% RSPO Segregated</strong> traceable palm oil.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 05 — INTERACTIVE CSV CHART 2: COCOA BEANS (2024)
+         ==================================================================== -->
+    <section class="slide slide--light" id="slide-5" data-part="part1" data-title="05 · Cocoa Beans (2024 CSV)">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow" style="background:rgba(139,74,43,0.13); color:#74391D; border-color:rgba(139,74,43,0.3);">
+            Part I · Raw Material 02 · FAOSTAT 2024 CSV
+          </div>
+          <h2 class="slide-title">Cocoa Beans: Anchored in <em>West Africa</em></h2>
+          <p class="slide-subtitle">
+            Fat-reduced cocoa gives Nutella its iconic chocolate profile (7.4% of the jar). Inspect all 59 FAOSTAT entries from 2024 and overlay Ferrero’s key origins.
+          </p>
+        </div>
+
+        <div class="chart-layout">
+          <div class="card chart-panel" data-chart-commodity="cocoa">
+            <div class="chart-toolbar">
+              <div class="pill-group" role="tablist">
+                <button class="pill-btn is-active" data-view="bar">Top 10 Bars</button>
+                <button class="pill-btn" data-view="donut">Global Share</button>
+                <button class="pill-btn" data-view="table">Full CSV Data</button>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <select class="region-select" aria-label="Filter by region">
+                  <option value="all">All Regions</option>
+                  <option value="Africa">Africa</option>
+                  <option value="Americas">Americas</option>
+                  <option value="Asia-Pacific">Asia-Pacific</option>
+                </select>
+                <button class="toggle-chip is-on" data-toggle-ferrero>
+                  <span>●</span> Highlight Ferrero Sourcing
+                </button>
+              </div>
+            </div>
+
+            <div class="chart-stage" id="chartStage-cocoa"></div>
+
+            <div class="chart-footnote">
+              <span>Source: FAOSTAT QCL (Item 661 — Cocoa beans, 2024, tonnes).</span>
+              <span id="meta-cocoa"></span>
+            </div>
+          </div>
+
+          <div class="insight-panel">
+            <div class="ferrero-match-box">
+              <h4>Comparison: World vs. Ferrero</h4>
+              <div class="ferrero-match-metric" id="matchMetric-cocoa">49.3%</div>
+              <p>
+                <strong>Côte d’Ivoire &amp; Ghana</strong> produce nearly half of the entire planet’s cocoa (and West Africa as a whole produces over 63%). Ferrero sources the vast majority of its cocoa from <strong>Côte d’Ivoire &amp; Ghana</strong>, alongside Ecuador and Nigeria.
+              </p>
+            </div>
+
+            <div class="card" style="flex:1;">
+              <h4 class="card-title" style="font-size:1rem;">Key Takeaways for Globalization</h4>
+              <ul class="pole-list" style="margin-top:8px;">
+                <li><strong>Export-oriented economies:</strong> Millions of West African smallholders depend on European chocolate demand.</li>
+                <li><strong>Raw export, northern processing:</strong> Most beans leave West Africa raw or semi-processed for European plants.</li>
+                <li><strong>Traceability push:</strong> ~99% of Ferrero’s cocoa is now independently certified (Rainforest Alliance, Cocoa Horizons, Fairtrade).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 06 — INTERACTIVE CSV CHART 3: HAZELNUTS (2024) + FERRERO MAP
+         ==================================================================== -->
+    <section class="slide slide--light" id="slide-6" data-part="part1" data-title="06 · Hazelnuts (2024 CSV)">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow">Part I · Raw Material 03 · FAOSTAT 2024 CSV vs. Ferrero Footprint</div>
+          <h2 class="slide-title">Hazelnuts: <em>Direct Proof</em> of Global Alignment</h2>
+          <p class="slide-subtitle">
+            Hazelnuts (13% of the jar) are Ferrero’s signature ingredient—the group buys roughly a quarter of global supply. Compare the 2024 FAOSTAT ranking directly with Ferrero’s official sourcing map.
+          </p>
+        </div>
+
+        <div class="chart-layout">
+          <div class="card chart-panel" data-chart-commodity="hazelnuts">
+            <div class="chart-toolbar">
+              <div class="pill-group" role="tablist">
+                <button class="pill-btn is-active" data-view="bar">Top 10 Bars</button>
+                <button class="pill-btn" data-view="donut">Global Share</button>
+                <button class="pill-btn" data-view="table">Full CSV Data</button>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <select class="region-select" aria-label="Filter by region">
+                  <option value="all">All Regions</option>
+                  <option value="Europe & Eurasia">Europe &amp; Eurasia</option>
+                  <option value="Americas">Americas</option>
+                  <option value="Asia-Pacific">Asia-Pacific</option>
+                </select>
+                <button class="toggle-chip is-on" data-toggle-ferrero>
+                  <span>●</span> Highlight Ferrero Sourcing
+                </button>
+              </div>
+            </div>
+
+            <div class="chart-stage" id="chartStage-hazelnuts"></div>
+
+            <div class="chart-footnote">
+              <span>Source: FAOSTAT QCL (Item 225 — Hazelnuts in shell, 2024, tonnes). Duplicate Mainland China row excluded.</span>
+              <span id="meta-hazelnuts"></span>
+            </div>
+          </div>
+
+          <div class="insight-panel">
+            <div class="ferrero-map-frame">
+              <img src="images/ferrero-hazelnuts-map.jpg" alt="Official Ferrero hazelnut sourcing map showing USA, Italy, Türkiye, and Chile" />
+              <div class="ferrero-map-caption">
+                <strong>Official Ferrero Sourcing Map:</strong> Main origins are <strong>Türkiye (#1)</strong>, <strong>Italy (#2)</strong>, <strong>USA (#3)</strong>, and <strong>Chile (#5)</strong> — 4 of the world’s top 5 producers!
+              </div>
+            </div>
+
+            <div class="ferrero-match-box" style="padding:14px 18px;">
+              <h4>Part I Proof · Direct Overlap</h4>
+              <p>
+                Ferrero’s 4 main hazelnut hubs represent <strong id="matchMetric-hazelnuts" style="color:var(--gold-bright);">83.8%</strong> of total world production—spanning both Northern &amp; Southern hemispheres for fresh year-round supply. <strong>Nutella truly follows the global map of production.</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 07 — WHY DOES FERRERO DO THIS? (INTERNATIONAL DIVISION OF LABOR)
+         ==================================================================== -->
+    <section class="slide slide--light" id="slide-7" data-part="why" data-title="07 · Why? International Division of Labor">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow eyebrow--crimson">Part I Synthesis · Explaining Global Sourcing</div>
+          <h2 class="slide-title">Why Does Ferrero Source Globally? The <em>International Division of Labor</em></h2>
+          <p class="slide-subtitle">
+            Nutella’s sourcing is not accidental. Like any Transnational Corporation (TNC), Ferrero optimizes every ingredient according to where each territory holds a comparative advantage.
+          </p>
+        </div>
+
+        <div class="idl-banner">
+          <div class="idl-badge">NIDL / DIT</div>
+          <div>
+            <strong style="color:var(--gold-bright); font-size:0.98rem;">International Division of Labor:</strong>
+            <span style="font-size:0.9rem; color:rgba(251,247,242,0.88);">
+              Each country specializes in producing the goods it can supply most efficiently—based on climate, labor costs, yields, and know-how—and trades them on the global market.
+            </span>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <article class="card driver-card">
+            <div class="driver-icon" aria-hidden="true">☀️</div>
+            <h3 class="card-title">1. Climate &amp; Agronomy</h3>
+            <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">
+              Cocoa and oil palms strictly require hot, humid equatorial belts (±10° latitude). Hazelnuts thrive on Türkiye’s Black Sea coast and in Chile—giving Ferrero <strong>two harvests per year</strong> across hemispheres.
+            </p>
+            <div class="driver-stat">Impossibility to grow in Europe</div>
+          </article>
+
+          <article class="card driver-card">
+            <div class="driver-icon" aria-hidden="true">💰</div>
+            <h3 class="card-title">2. Cost &amp; Labor Advantage</h3>
+            <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">
+              Lower agricultural wages and land costs in Southeast Asia, West Africa, and South America keep raw input costs low—allowing a 400 g jar to remain affordable for mass consumers worldwide.
+            </p>
+            <div class="driver-stat">Competitive retail pricing</div>
+          </article>
+
+          <article class="card driver-card">
+            <div class="driver-icon" aria-hidden="true">🌾</div>
+            <h3 class="card-title">3. Scale &amp; Yields</h3>
+            <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">
+              Oil palm produces <strong>4× to 10× more oil per hectare</strong> than sunflower or rapeseed. Decades of regional specialization build unmatched export volumes and agronomic expertise.
+            </p>
+            <div class="driver-stat">Top 2–5 nations = 70–90% output</div>
+          </article>
+
+          <article class="card driver-card">
+            <div class="driver-icon" aria-hidden="true">🚢</div>
+            <h3 class="card-title">4. Maritime Logistics</h3>
+            <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">
+              Containerization and giant bulk vessels slash ocean freight costs. Shipping cocoa or palm oil over 10,000 km adds only <strong>a few cents per jar</strong>—making global sourcing cheaper than local substitutes.
+            </p>
+            <div class="driver-stat">Friction of distance collapsed</div>
+          </article>
+        </div>
+
+        <div class="callout-strip" style="margin-top:16px;">
+          <p>
+            <strong>Verdict of Part I:</strong> Because every ingredient mirrors world production leaders via the International Division of Labor, <strong>a jar of Nutella is undeniably a product of globalization</strong>. Now—how do these flows connect territories, and who benefits most?
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 08 — PART II: INTERACTIVE WORLD MAP OF FLOWS & HUBS
+         ==================================================================== -->
+    <section class="slide slide--dark" id="slide-8" data-part="part2" data-title="08 · Part II: Global Flows Map">
+      <div class="slide-inner">
+        <div class="slide-header" style="margin-bottom:14px;">
+          <div class="eyebrow">Part II · Flows, Hubs, and Unequal Territorial Integration</div>
+          <h2 class="slide-title">Mapping the <em>Global Network</em> of a Single Jar</h2>
+          <p class="slide-subtitle">
+            Filter the layers or click any hub on the map to trace how raw materials flow across oceans toward Ferrero’s factories, headquarters, and global markets.
+          </p>
+        </div>
+
+        <div class="map-filters" id="mapFilters">
+          <button class="map-filter-btn is-active" data-layer="all">All Flows &amp; Hubs</button>
+          <button class="map-filter-btn" data-layer="raw">
+            <span class="map-dot-legend" style="background:#34A46F;"></span> Raw Material Poles
+          </button>
+          <button class="map-filter-btn" data-layer="factory">
+            <span class="map-dot-legend" style="background:#E5A94C;"></span> Transformation Factories
+          </button>
+          <button class="map-filter-btn" data-layer="power">
+            <span class="map-dot-legend" style="background:#E04848;"></span> Decision HQ &amp; Markets
+          </button>
+        </div>
+
+        <div class="map-grid">
+          <div class="map-container">
+            <svg id="worldFlowMap" class="map-svg" viewBox="0 0 1000 470" aria-label="Interactive world map of Nutella global flows and hubs"></svg>
+          </div>
+
+          <div class="card map-inspector" id="mapInspector">
+            <div>
+              <span class="inspector-role" id="inspRole" style="background:rgba(229,169,76,0.2); color:var(--gold-bright);">Featured Hub</span>
+              <h3 class="card-title" id="inspTitle" style="color:#fff; font-size:1.25rem;">Villers-Écalles, France</h3>
+              <p id="inspDesc" style="margin:0 0 10px 0; font-size:0.84rem; color:rgba(251,247,242,0.82);"></p>
+              <div id="inspMetric" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--gold-bright); padding:8px 10px; border-radius:8px; background:rgba(255,248,240,0.06); border:1px solid rgba(255,248,240,0.1);"></div>
+            </div>
+
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:rgba(251,247,242,0.58); margin-bottom:6px;">
+                Quick-Select Key Hubs
+              </div>
+              <div class="inspector-list" id="mapQuickList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 09 — WHY IS EACH POLE LOCATED WHERE IT IS?
+         ==================================================================== -->
+    <section class="slide slide--light" id="slide-9" data-part="part2" data-title="09 · Spatial Logic of the 3 Poles">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow">Part II · Spatial Geography of Globalization</div>
+          <h2 class="slide-title">Why Is Each Pole Located <em>Where It Is</em>?</h2>
+          <p class="slide-subtitle">
+            Every stage of Nutella’s value chain obeys a distinct geographic principle—proving that Ferrero structures its footprint strictly around the spatial rules of globalization.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card pole-card">
+            <div class="pole-header">
+              <h3 class="card-title" style="margin:0;">1. Raw Materials</h3>
+              <span class="pole-tag" style="background:rgba(27,107,70,0.14); color:var(--emerald);">Extraction</span>
+            </div>
+            <ul class="pole-list">
+              <li><strong>Where:</strong> Malaysia, Indonesia, Côte d’Ivoire, Ghana, Türkiye, Brazil, Chile.</li>
+              <li><strong>Why here:</strong> Immobile climate advantages, vast agricultural land, and lower labor costs.</li>
+              <li><strong>Globalization logic:</strong> Sourcing where nature + comparative cost advantage minimize input prices.</li>
+            </ul>
+          </article>
+
+          <article class="card pole-card">
+            <div class="pole-header">
+              <h3 class="card-title" style="margin:0;">2. Transformation</h3>
+              <span class="pole-tag" style="background:rgba(200,138,50,0.18); color:#8A5410;">Factories</span>
+            </div>
+            <ul class="pole-list">
+              <li><strong>Where:</strong> Villers-Écalles (France), Alba (Italy), Stadtallendorf (Germany), Brantford (Canada), Poços de Caldas (Brazil), Lithgow (Australia).</li>
+              <li><strong>Why here:</strong> Near <strong>deep-water ports</strong> (Le Havre, Rotterdam) for raw imports, local dairy/sugar, and <strong>close to consumers</strong> so heavy glass jars travel short distances.</li>
+              <li><strong>Globalization logic:</strong> Regionalized manufacturing hubs optimize logistics.</li>
+            </ul>
+          </article>
+
+          <article class="card pole-card">
+            <div class="pole-header">
+              <h3 class="card-title" style="margin:0;">3. Decision &amp; Sales</h3>
+              <span class="pole-tag" style="background:rgba(198,40,40,0.14); color:var(--crimson);">Power &amp; Markets</span>
+            </div>
+            <ul class="pole-list">
+              <li><strong>Where:</strong> Alba, Italy (historic HQ &amp; R&amp;D), Luxembourg (holding HQ), commercial offices in Western Europe &amp; North America.</li>
+              <li><strong>Why here:</strong> High-skilled talent, stable legal &amp; financial ecosystems, and proximity to the highest purchasing-power markets (Europe = core revenue).</li>
+              <li><strong>Globalization logic:</strong> Concentration of command functions in the Global North.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="port-spotlight">
+          <img src="images/global-logistics-port.jpg" alt="European deep-water container port at golden hour with cargo vessel and gantry cranes" />
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px;">Case in Point · Villers-Écalles, Normandy (France)</div>
+            <h3 style="font-family:var(--font-display); margin:0 0 6px 0; font-size:1.25rem; color:#fff;">
+              The World’s Largest Nutella Factory: ~25% of Global Output
+            </h3>
+            <p style="margin:0; font-size:0.86rem; color:rgba(251,247,242,0.82);">
+              Located less than an hour from the <strong>Port of Le Havre</strong> and connected to European highways, Villers-Écalles turns maritime imports (cocoa, palm oil, Turkish hazelnuts) + local French milk and beet sugar into <strong>~600,000 jars per day</strong>—a textbook example of <em>maritimization</em> and port-hinterland logistics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 10 — NORTH-SOUTH DIVIDE: PLACES OF PRODUCTION VS. POWER
+         ==================================================================== -->
+    <section class="slide slide--light" id="slide-10" data-part="ineq" data-title="10 · North–South Divide & Value Capture">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow eyebrow--crimson">Part II · Territorial &amp; Economic Inequalities</div>
+          <h2 class="slide-title">The <em>North–South Divide</em>: Production vs. Power</h2>
+          <p class="slide-subtitle">
+            Globalization connects the planet, but it does not distribute wealth or decision-making power equally. Click each stage of the value chain to inspect where a €4.00 jar’s value goes.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Interactive Global Value Chain (“Smile Curve”)</h3>
+            <p style="margin:0 0 12px 0; font-size:0.82rem; color:var(--ink-muted);">
+              Click a stage below to compare value capture and geographic location along the chain.
+            </p>
+
+            <div class="value-stage-btns" id="valueStageBtns"></div>
+
+            <svg id="smileCurveSvg" viewBox="0 0 640 190" style="width:100%; height:auto; display:block;" aria-label="Global value chain smile curve"></svg>
+
+            <div id="valueStageDetail" style="margin-top:10px; padding:12px 14px; border-radius:10px; background:var(--surface-tint); border:1px solid var(--border-light); font-size:0.84rem;"></div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <h3 class="card-title">Asymmetric Roles in One Product</h3>
+              <div class="divide-compare" style="margin-top:12px;">
+                <div class="divide-box divide-box--south">
+                  <div style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; color:var(--crimson); text-transform:uppercase; margin-bottom:6px;">
+                    Places of Production (Global South)
+                  </div>
+                  <ul class="pole-list" style="font-size:0.8rem;">
+                    <li>Export <strong>low-margin raw materials</strong> (cocoa, palm oil, nuts).</li>
+                    <li>High exposure to <strong>commodity price swings</strong> &amp; climate shocks.</li>
+                    <li>Cocoa growers often earn only <strong>~6%</strong> of final chocolate retail value.</li>
+                  </ul>
+                </div>
+
+                <div class="divide-box divide-box--north">
+                  <div style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; color:var(--emerald); text-transform:uppercase; margin-bottom:6px;">
+                    Places of Power (Global North)
+                  </div>
+                  <ul class="pole-list" style="font-size:0.8rem;">
+                    <li>Control <strong>strategy, R&amp;D, recipes, brand equity</strong> (Alba &amp; Luxembourg).</li>
+                    <li>Capture <strong>~70–80%+ of added value</strong> via manufacturing, marketing &amp; retail.</li>
+                    <li>Set quality, pricing, and certification rules globally.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="ferrero-match-box" style="padding:14px 18px;">
+              <h4>Key Geographic Concept</h4>
+              <p>
+                This mirrors the classic <strong>Center–Periphery model</strong>: raw resources flow from Southern peripheries to Northern decision-making cores, while profits and corporate control remain anchored in the North.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 11 — UNEQUAL TERRITORIAL INTEGRATION & HIDDEN COSTS
+         ==================================================================== -->
+    <section class="slide slide--light" id="slide-11" data-part="ineq" data-title="11 · Unequal Territorial Integration">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow eyebrow--crimson">Part II · Selective Integration &amp; Externalities</div>
+          <h2 class="slide-title"><em>Unequal Integration</em> of World Territories</h2>
+          <p class="slide-subtitle">
+            Globalization does not integrate every region on equal terms—even within producing countries, it creates hyper-connected corridors alongside marginalized hinterlands.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card tier-card tier-card--core">
+            <span class="pole-tag" style="background:rgba(27,107,70,0.14); color:var(--emerald); align-self:flex-start;">Tier 1 · Hyper-Integrated Cores</span>
+            <h3 class="card-title">Northern Metropolises &amp; Gateways</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">
+              <strong>Alba, Luxembourg, Le Havre, Rotterdam, Paris, Frankfurt:</strong> Fully integrated through finance, R&amp;D, ports, automated plants, and wealthy consumer markets.
+            </p>
+          </article>
+
+          <article class="card tier-card tier-card--enclave">
+            <span class="pole-tag" style="background:rgba(200,138,50,0.18); color:#8A5410; align-self:flex-start;">Tier 2 · Specialized Export Enclaves</span>
+            <h3 class="card-title">Connected—But Dependent—Hubs</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">
+              <strong>Abidjan (Côte d’Ivoire), Johor (Malaysia), Sumatra, Black Sea Türkiye:</strong> Plugged into global maritime trade, yet dependent on external demand and bearing heavy environmental pressure.
+            </p>
+          </article>
+
+          <article class="card tier-card tier-card--margin">
+            <span class="pole-tag" style="background:rgba(198,40,40,0.14); color:var(--crimson); align-self:flex-start;">Tier 3 · Marginalized Regions</span>
+            <h3 class="card-title">Bypassed &amp; Under-Served Areas</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">
+              <strong>Rural hinterlands &amp; vast parts of Sub-Saharan Africa:</strong> Excluded from high-value factories and global consumption—integrated only weakly, or left entirely on the margins of global flows.
+            </p>
+          </article>
+        </div>
+
+        <div class="nuance-banner">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:var(--crimson); text-transform:uppercase; margin-bottom:4px;">
+              Environmental &amp; Social Pressures
+            </div>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-dark);">
+              Expanding palm oil and cocoa frontiers has historically driven <strong>tropical deforestation</strong>, biodiversity loss, and smallholder poverty—costs borne locally in producing countries rather than in European supermarkets.
+            </p>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:var(--emerald); text-transform:uppercase; margin-bottom:4px;">
+              Corporate Response &amp; Its Limits (Nuance)
+            </div>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-dark);">
+              Ferrero leads peers on traceability (<strong>100% RSPO Segregated palm oil</strong>, satellite forest monitoring, ~99% certified cocoa). Yet certification alone does not erase structural North–South income and power gaps.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 12 — CONCLUSION: ANSWERING THE KEY QUESTION
+         ==================================================================== -->
+    <section class="slide slide--dark" id="slide-12" data-part="conclusion" data-title="12 · Conclusion">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow">Conclusion · Answering the Key Question</div>
+          <h2 class="slide-title">One Jar, the Entire <em>Architecture of Globalization</em></h2>
+          <p class="slide-subtitle">
+            “How does a jar of Nutella show how globalization works through its flows, trade, and territorial inequalities?”
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="conclusion-pillar">
+            <div class="num">01 · INTERNATIONAL DIVISION OF LABOR</div>
+            <h3>A Truly Globalized Product</h3>
+            <p>
+              FAOSTAT CSV data proves Ferrero sources palm oil, cocoa, and hazelnuts from the exact countries that dominate world production—driven by climate, costs, yields, and low-cost shipping.
+            </p>
+          </article>
+
+          <article class="conclusion-pillar">
+            <div class="num">02 · MARITIME FLOWS &amp; STRATEGIC HUBS</div>
+            <h3>An Interconnected Spatial Network</h3>
+            <p>
+              Every pole sits in an optimal location: tropical extraction belts, factories near deep-water ports and consumer markets (like Villers-Écalles), and command headquarters in the Global North.
+            </p>
+          </article>
+
+          <article class="conclusion-pillar">
+            <div class="num">03 · TERRITORIAL INEQUALITIES</div>
+            <h3>A Mirror of the North–South Divide</h3>
+            <p>
+              While globalization connects five continents in a single jar, value capture, corporate power, and environmental burdens remain sharply unequal between Southern producers and Northern cores.
+            </p>
+          </article>
+        </div>
+
+        <div class="opening-box">
+          <div style="font-family:var(--font-mono); font-size:0.74rem; font-weight:700; color:var(--gold-bright); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:6px;">
+            Opening Perspective · Looking Ahead
+          </div>
+          <p style="margin:0; font-size:0.96rem; color:#FFFBF6;">
+            With new regulations like the <strong>EU Deforestation Regulation (EUDR)</strong> and growing demand for living-income cocoa, can tomorrow’s global value chains shift from <em>unequal extraction</em> toward <strong>fairer, more sustainable globalization</strong>?
+          </p>
+        </div>
+
+        <footer class="sources-footer">
+          <div>
+            <strong>Primary Datasets:</strong> FAOSTAT QCL Production CSVs — Palm Oil (2023), Cocoa Beans (2024), Hazelnuts in Shell (2024).
+          </div>
+          <div>
+            <strong>References:</strong> Ferrero Group Sustainability Reports &amp; Sourcing Map · OECD <em>Mapping Global Value Chains</em>.
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/csv_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
