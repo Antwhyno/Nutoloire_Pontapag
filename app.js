@@ -1188,6 +1188,55 @@
   }
 
   /* ------------------------------------------------------------------------
+     6. SLIDE 12 — INTERACTIVE ENVIRONMENTAL IMPACT INSPECTOR (PART III)
+     ------------------------------------------------------------------------ */
+  const ENV_DETAILS = {
+    transport: {
+      title: 'Transport & Logistics — Maritime + Road CO₂ Footprint',
+      badge: 'Global Flows Externalities',
+      badgeBg: 'rgba(2,132,199,0.11)',
+      badgeColor: '#0369A1',
+      body: 'Bulk ocean freight is cheap per jar, which encourages long-distance sourcing across five continents—yet maritime bunker fuels and regional diesel trucking still generate continuous carbon dioxide emissions along every link of the supply chain.'
+    },
+    deforestation: {
+      title: 'Deforestation & Land Use — Limits of Certification',
+      badge: 'Tropical Ecosystem Pressure',
+      badgeBg: 'rgba(201,38,28,0.10)',
+      badgeColor: '#C9261C',
+      body: 'Even though Ferrero uses 100% RSPO Segregated palm oil, satellite monitoring, and ~99% certified cocoa, surging global demand for palm oil and cocoa still fuels forest clearance, habitat loss, and carbon-rich peatland drainage across Southeast Asia and West Africa.'
+    },
+    packaging: {
+      title: 'Packaging Lifecycle — Glass, Plastic & Foil Waste',
+      badge: 'Resource & Waste Burden',
+      badgeBg: 'rgba(194,120,3,0.12)',
+      badgeColor: '#A86400',
+      body: 'Every single jar combines heavy glass (requiring high-temperature furnaces and extra fuel during shipping), a polypropylene plastic lid, and a multi-layer foil seal. Multiplied by hundreds of millions of jars annually, packaging adds significantly to energy demand and waste.'
+    }
+  };
+
+  function initEnvInspector() {
+    const cards = Array.from(document.querySelectorAll('#envPillars .env-card'));
+    const titleEl = document.getElementById('envDetailTitle');
+    const badgeEl = document.getElementById('envDetailBadge');
+    const bodyEl = document.getElementById('envDetailBody');
+    if (!cards.length || !titleEl) return;
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const key = card.dataset.env;
+        const info = ENV_DETAILS[key];
+        if (!info) return;
+        cards.forEach((c) => c.classList.toggle('is-active', c === card));
+        titleEl.textContent = info.title;
+        badgeEl.textContent = info.badge;
+        badgeEl.style.background = info.badgeBg;
+        badgeEl.style.color = info.badgeColor;
+        bodyEl.textContent = info.body;
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      BOOTSTRAP
      ------------------------------------------------------------------------ */
   async function init() {
@@ -1195,6 +1244,7 @@
     initSlideshowObserver();
     initJarAnatomy();
     initSmileCurve();
+    initEnvInspector();
 
     const datasets = await window.loadAllNutellaDatasets();
 

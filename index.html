@@ -26,11 +26,12 @@
       <button class="hud-part-btn" data-part="why" data-goto="6">I · Why (IDL)</button>
       <button class="hud-part-btn" data-part="part2" data-goto="7">II · Flows &amp; Hubs</button>
       <button class="hud-part-btn" data-part="ineq" data-goto="9">II · North–South</button>
-      <button class="hud-part-btn" data-part="conclusion" data-goto="11">Conclusion</button>
+      <button class="hud-part-btn" data-part="env" data-goto="11">III · Environment</button>
+      <button class="hud-part-btn" data-part="conclusion" data-goto="12">Conclusion</button>
     </nav>
 
     <div class="hud-right-meta">
-      <span class="hud-counter" id="slideCounter">01 / 12</span>
+      <span class="hud-counter" id="slideCounter">01 / 13</span>
       <button class="hud-icon-btn" id="fullscreenBtn" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen">⛶</button>
     </div>
     <div class="hud-progress" id="progressBar" aria-hidden="true"></div>
@@ -158,8 +159,15 @@
               <div class="roadmap-step" data-goto="9">
                 <div class="roadmap-num">II.B</div>
                 <div>
-                  <h4>North–South Divide &amp; Unequal Integration</h4>
-                  <p>Places of production vs. places of power, value-chain capture, and asymmetric territorial integration.</p>
+                  <h4>North–South Divide, Free Trade &amp; Global Sales</h4>
+                  <p>Production vs. power, unequal territorial integration, and how free trade &amp; booming global demand enable this model.</p>
+                </div>
+              </div>
+              <div class="roadmap-step" data-goto="11">
+                <div class="roadmap-num">III</div>
+                <div>
+                  <h4>Environmental Impact of Production &amp; Transport</h4>
+                  <p>CO₂ emissions from global shipping, tropical deforestation, and resource use from glass, plastic, and foil packaging.</p>
                 </div>
               </div>
             </div>
@@ -679,19 +687,19 @@
 
         <div class="nuance-banner">
           <div>
-            <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:var(--crimson); text-transform:uppercase; margin-bottom:4px;">
-              Environmental &amp; Social Pressures
+            <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">
+              Engine 1 · Free Trade &amp; Open Borders
             </div>
             <p style="margin:0; font-size:0.85rem; color:var(--ink-dark);">
-              Expanding palm oil and cocoa frontiers has historically driven <strong>tropical deforestation</strong>, biodiversity loss, and smallholder poverty—costs borne locally in producing countries rather than in European supermarkets.
+              This entire spatial system is made possible by <strong>free trade</strong>: lower customs tariffs, bilateral trade agreements, and containerization let raw agricultural inputs cross oceans cheaply before final assembly.
             </p>
           </div>
           <div>
             <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:var(--emerald); text-transform:uppercase; margin-bottom:4px;">
-              Corporate Response &amp; Its Limits (Nuance)
+              Engine 2 · Rising Worldwide Sales
             </div>
             <p style="margin:0; font-size:0.85rem; color:var(--ink-dark);">
-              Ferrero leads peers on traceability (<strong>100% RSPO Segregated palm oil</strong>, satellite forest monitoring, ~99% certified cocoa). Yet certification alone does not erase structural North–South income and power gaps.
+              Continuously <strong>growing global sales</strong> (over 160 countries, ~400,000+ tonnes/year) finance giant regional plants and multi-continent supply chains—creating massive economies of scale for Ferrero.
             </p>
           </div>
         </div>
@@ -699,40 +707,110 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 12 — CONCLUSION: ANSWERING THE KEY QUESTION
+         SLIDE 12 — PART III: ENVIRONMENTAL IMPACT OF PRODUCTION & TRANSPORT
          ==================================================================== -->
-    <section class="slide slide--dark" id="slide-12" data-part="conclusion" data-title="12 · Conclusion">
+    <section class="slide slide--light" id="slide-12" data-part="env" data-title="12 · Part III: Environmental Impact">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow eyebrow--emerald">Part III · Environmental Impact of Production and Transport</div>
+          <h2 class="slide-title">The Hidden <em>Ecological Cost</em> of a Globalized Jar</h2>
+          <p class="slide-subtitle">
+            Combining ingredients from five continents for a worldwide market carries a heavy environmental footprint—from greenhouse gas emissions and tropical land-use change to single-use packaging waste.
+          </p>
+        </div>
+
+        <div class="grid-3 env-pillars" id="envPillars">
+          <article class="card env-card is-active" data-env="transport">
+            <div class="env-card-top">
+              <span class="env-icon" aria-hidden="true">🚢</span>
+              <span class="pole-tag" style="background:rgba(2,132,199,0.11); color:#0369A1;">01 · Transport &amp; CO₂</span>
+            </div>
+            <h3 class="card-title">Carbon Emissions Across Oceans</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">
+              Shipping palm oil from Southeast Asia, cocoa from West Africa, and hazelnuts from Türkiye or Chile—plus distributing finished jars by truck—<strong>releases substantial CO₂ into the atmosphere</strong>.
+            </p>
+            <div class="env-metric">10,000+ km average ingredient routes</div>
+          </article>
+
+          <article class="card env-card" data-env="deforestation">
+            <div class="env-card-top">
+              <span class="env-icon" aria-hidden="true">🌴</span>
+              <span class="pole-tag" style="background:rgba(201,38,28,0.10); color:var(--crimson);">02 · Land Use &amp; Forests</span>
+            </div>
+            <h3 class="card-title">Deforestation Despite Commitments</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">
+              <strong>In spite of certified sourcing (100% RSPO Segregated palm oil) and sustainability commitments</strong>, global expansion of palm oil fields and cocoa farms continues to drive tropical deforestation and biodiversity loss.
+            </p>
+            <div class="env-metric">Major driver of tropical land-use change</div>
+          </article>
+
+          <article class="card env-card" data-env="packaging">
+            <div class="env-card-top">
+              <span class="env-icon" aria-hidden="true">♻️</span>
+              <span class="pole-tag" style="background:rgba(194,120,3,0.12); color:var(--gold);">03 · Packaging &amp; Waste</span>
+            </div>
+            <h3 class="card-title">Glass Jars, Plastic Lids &amp; Foil Seals</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">
+              Producing hundreds of millions of <strong>heavy glass jars</strong> (energy-intensive furnaces), <strong>polypropylene plastic lids</strong>, and <strong>foil seals</strong> every year significantly adds to raw-resource use and post-consumer waste.
+            </p>
+            <div class="env-metric">3 distinct materials per single jar</div>
+          </article>
+        </div>
+
+        <div class="card env-interactive-bar" style="margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+            <div>
+              <span style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--ink-tertiary); letter-spacing:0.08em;">
+                Interactive Lifecycle Footprint Inspector (Click a pillar above)
+              </span>
+              <h4 id="envDetailTitle" style="margin:2px 0 0 0; font-size:1.02rem; font-weight:700; color:var(--ink-dark);">
+                Transport &amp; Logistics — Maritime + Road CO₂ Footprint
+              </h4>
+            </div>
+            <span id="envDetailBadge" class="pole-tag" style="background:rgba(2,132,199,0.11); color:#0369A1;">Global Flows Externalities</span>
+          </div>
+          <p id="envDetailBody" style="margin:0; font-size:0.86rem; color:var(--ink-muted);">
+            Bulk ocean freight is cheap per jar, which encourages long-distance sourcing across five continents—yet maritime bunker fuels and regional diesel trucking still generate continuous carbon dioxide emissions along every link of the supply chain.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 13 — CONCLUSION: ANSWERING THE KEY QUESTION
+         ==================================================================== -->
+    <section class="slide slide--dark" id="slide-13" data-part="conclusion" data-title="13 · Conclusion">
       <div class="slide-inner">
         <div class="slide-header">
           <div class="eyebrow">Conclusion · Answering the Key Question</div>
           <h2 class="slide-title">One Jar, the Entire <em>Architecture of Globalization</em></h2>
-          <p class="slide-subtitle">
-            “How does a jar of Nutella show how globalization works through its flows, trade, and territorial inequalities?”
+          <p class="slide-subtitle" style="max-width:86ch; color:var(--ink-dark); font-weight:500;">
+            A jar of Nutella shows how globalization works in practice: <strong>flows, free trade, and the global division of labor</strong> allow a TNC to combine global inputs for a worldwide market—while exposing <strong>unequal territorial integration along a North–South divide</strong> and raising serious questions about <strong>transport emissions and land-use pollution</strong>.
           </p>
         </div>
 
         <div class="grid-3">
           <article class="conclusion-pillar">
-            <div class="num">01 · INTERNATIONAL DIVISION OF LABOR</div>
-            <h3>A Truly Globalized Product</h3>
+            <div class="num">01 · DIVISION OF LABOR &amp; FREE TRADE</div>
+            <h3>Global Inputs, Worldwide Market</h3>
             <p>
-              FAOSTAT CSV data proves Ferrero sources palm oil, cocoa, and hazelnuts from the exact countries that dominate world production—driven by climate, costs, yields, and low-cost shipping.
+              FAOSTAT CSV data proves Ferrero sources palm oil, cocoa, and hazelnuts from global leaders—enabled by free trade, low-cost shipping, and booming worldwide sales.
             </p>
           </article>
 
           <article class="conclusion-pillar">
-            <div class="num">02 · MARITIME FLOWS &amp; STRATEGIC HUBS</div>
-            <h3>An Interconnected Spatial Network</h3>
+            <div class="num">02 · FLOWS, HUBS &amp; NORTH–SOUTH DIVIDE</div>
+            <h3>Unequal Territorial Integration</h3>
             <p>
-              Every pole sits in an optimal location: tropical extraction belts, factories near deep-water ports and consumer markets (like Villers-Écalles), and command headquarters in the Global North.
+              Extraction stays concentrated in the Global South, while processing near Northern ports, R&amp;D, headquarters (Alba/Luxembourg), and value capture remain anchored in the North.
             </p>
           </article>
 
           <article class="conclusion-pillar">
-            <div class="num">03 · TERRITORIAL INEQUALITIES</div>
-            <h3>A Mirror of the North–South Divide</h3>
+            <div class="num">03 · ENVIRONMENTAL FOOTPRINT</div>
+            <h3>Transport, Land Use &amp; Packaging</h3>
             <p>
-              While globalization connects five continents in a single jar, value capture, corporate power, and environmental burdens remain sharply unequal between Southern producers and Northern cores.
+              Global shipping emits CO₂, expanding plantations still threaten tropical forests despite certifications, and millions of glass jars, plastic lids, and foil seals add to resource waste.
             </p>
           </article>
         </div>
@@ -742,7 +820,7 @@
             Opening Perspective · Looking Ahead
           </div>
           <p style="margin:0; font-size:0.96rem; color:var(--ink-dark);">
-            With new regulations like the <strong>EU Deforestation Regulation (EUDR)</strong> and growing demand for living-income cocoa, can tomorrow’s global value chains shift from <em>unequal extraction</em> toward <strong>fairer, more sustainable globalization</strong>?
+            With stricter rules like the <strong>EU Deforestation Regulation (EUDR)</strong>, greener transport, and circular packaging targets, can global value chains evolve toward <strong>fairer, lower-carbon globalization</strong>?
           </p>
         </div>
 

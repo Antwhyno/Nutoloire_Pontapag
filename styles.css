@@ -1768,6 +1768,70 @@ body {
 }
 
 /* ==========================================================================
+   SLIDE 12 — PART III: ENVIRONMENTAL IMPACT CARDS (Apple Light Mode)
+   ========================================================================== */
+.env-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  border: 1.5px solid var(--border-light);
+  transition: transform var(--dur-micro) var(--ease-fluid),
+              box-shadow var(--dur-micro) var(--ease-fluid),
+              border-color var(--dur-micro) var(--ease-fluid),
+              background-color var(--dur-micro) var(--ease-fluid);
+}
+
+.env-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-light-strong);
+}
+
+.env-card:active {
+  transform: scale(0.98);
+}
+
+.env-card.is-active {
+  border-color: var(--emerald);
+  background: linear-gradient(160deg, #FFFFFF 0%, #F3FBF6 100%);
+  box-shadow: 0 8px 26px rgba(21, 122, 59, 0.11);
+}
+
+.env-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.env-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+}
+
+.env-metric {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+}
+
+.env-interactive-bar {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7FAF8 100%);
+  border: 1px solid rgba(21, 122, 59, 0.22);
+}
+
+/* ==========================================================================
    SLIDE 12 — LUMINOUS CONCLUSION (Projector-Safe Pearl Finale)
    ========================================================================== */
 .conclusion-pillar {
