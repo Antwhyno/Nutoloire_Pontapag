@@ -118,17 +118,22 @@
         </div>
 
         <div class="grid-2">
-          <div class="card">
-            <h3 class="card-title">Anatomy of a 400 g Jar (Click an ingredient)</h3>
-            <div class="jar-chart-wrap" style="margin-top:14px;">
-              <div class="jar-donut-box">
-                <svg id="jarDonutSvg" viewBox="0 0 200 200" width="210" height="210" aria-label="Nutella ingredient composition"></svg>
-                <div class="jar-donut-center" id="jarDonutCenter">
-                  <strong>100%</strong>
-                  <span>Global Value Chain</span>
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <h3 class="card-title">Anatomy of a 400 g Jar (Click an ingredient)</h3>
+              <div class="jar-chart-wrap" style="margin-top:14px;">
+                <div class="jar-donut-box">
+                  <svg id="jarDonutSvg" viewBox="0 0 200 200" width="210" height="210" aria-label="Nutella ingredient composition"></svg>
+                  <div class="jar-donut-center" id="jarDonutCenter">
+                    <strong>100%</strong>
+                    <span>Global Value Chain</span>
+                  </div>
                 </div>
+                <div class="ingredient-list" id="jarIngredientList"></div>
               </div>
-              <div class="ingredient-list" id="jarIngredientList"></div>
+            </div>
+            <div class="chart-footnote" style="padding-top:10px; border-top:1px solid var(--border-light);">
+              <span>Source: Ferrero / Nutella Official EU Label (<a href="https://www.nutella.com" target="_blank" rel="noopener" style="color:inherit;">nutella.com</a>) &amp; Open Food Facts (palm oil share est.).</span>
             </div>
           </div>
 
