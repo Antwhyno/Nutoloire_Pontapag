@@ -1540,21 +1540,69 @@
     const titleEl = document.getElementById('envDetailTitle');
     const badgeEl = document.getElementById('envDetailBadge');
     const bodyEl = document.getElementById('envDetailBody');
-    if (!cards.length || !titleEl) return;
-
-    cards.forEach((card) => {
-      card.addEventListener('click', () => {
-        const key = card.dataset.env;
-        const info = ENV_DETAILS[key];
-        if (!info) return;
-        cards.forEach((c) => c.classList.toggle('is-active', c === card));
-        titleEl.textContent = info.title;
-        badgeEl.textContent = info.badge;
-        badgeEl.style.background = info.badgeBg;
-        badgeEl.style.color = info.badgeColor;
-        bodyEl.textContent = info.body;
+    if (cards.length && titleEl) {
+      cards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const key = card.dataset.env;
+          const info = ENV_DETAILS[key];
+          if (!info) return;
+          cards.forEach((c) => c.classList.toggle('is-active', c === card));
+          titleEl.textContent = info.title;
+          badgeEl.textContent = info.badge;
+          badgeEl.style.background = info.badgeBg;
+          badgeEl.style.color = info.badgeColor;
+          bodyEl.textContent = info.body;
+        });
       });
-    });
+    }
+
+    // Clone the exact Slide 7 Global Flows Map SVG into Slide 11 clickable backdrop
+    const envSlide = document.getElementById('slide-12');
+    const sourceMap = document.getElementById('worldFlowMap');
+    const targetBgMap = document.getElementById('envFlowMapBg');
+    const backdrop = document.getElementById('envMapBackdrop');
+    const openBtn = document.getElementById('envMapOpenBtn');
+    const closeBtn = document.getElementById('envMapCloseBtn');
+
+    if (sourceMap && targetBgMap) {
+      targetBgMap.innerHTML = sourceMap.innerHTML;
+      // Ensure all cloned elements are full-opacity (not dimmed by Slide 7 filter)
+      targetBgMap.querySelectorAll('.is-dim').forEach((el) => el.classList.remove('is-dim'));
+    }
+
+    if (envSlide && backdrop) {
+      const openForeground = () => envSlide.classList.add('is-map-foreground');
+      const closeForeground = () => envSlide.classList.remove('is-map-foreground');
+
+      backdrop.addEventListener('click', (e) => {
+        if (!envSlide.classList.contains('is-map-foreground')) {
+          openForeground();
+        } else if (e.target === backdrop) {
+          closeForeground();
+        }
+      });
+
+      if (openBtn) {
+        openBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openForeground();
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeForeground();
+        });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && envSlide.classList.contains('is-map-foreground')) {
+          closeForeground();
+        }
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1565,7 +1613,6 @@
     initSlideshowObserver();
     initJarAnatomy();
     initSmileCurve();
-    initEnvInspector();
 
     const datasets = await window.loadAllNutellaDatasets();
 
@@ -1588,6 +1635,7 @@
     updateHubMetric('chile', `${clHaz.toFixed(1)}% of World Hazelnuts (#5 globally, 73,274 t)`);
 
     initWorldFlowMap();
+    initEnvInspector();
     renderOverviewCards(datasets);
     initCommodityChart('palmOil', datasets.palmOil);
     initCommodityChart('cocoa', datasets.cocoa);

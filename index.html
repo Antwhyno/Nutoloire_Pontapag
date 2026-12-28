@@ -717,58 +717,100 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 12 — PART III: ENVIRONMENTAL IMPACT OF PRODUCTION & TRANSPORT
+         SLIDE 11 — PART III: ENVIRONMENTAL IMPACT OF PRODUCTION & TRANSPORT
          ==================================================================== -->
-    <section class="slide slide--light" id="slide-12" data-part="env" data-title="11 · Part III: Environmental Impact">
-      <div class="slide-inner">
-        <div class="slide-header">
-          <div class="eyebrow eyebrow--emerald">Part III · Environmental Impact of Production and Transport</div>
-          <h2 class="slide-title">The Hidden <em>Ecological Cost</em> of a Globalized Jar</h2>
-          <p class="slide-subtitle">
-            Combining ingredients from five continents for a worldwide market carries a heavy environmental footprint—from greenhouse gas emissions and tropical land-use change to single-use packaging waste.
-          </p>
+    <section class="slide slide--light slide--env" id="slide-12" data-part="env" data-title="11 · Part III: Environmental Impact">
+      <!-- Clickable Full-Slide Global Flows Map Backdrop (brings to foreground on click) -->
+      <div class="env-map-backdrop" id="envMapBackdrop" role="button" tabindex="0" aria-label="Click to bring the global Nutella flows map to the foreground">
+        <div class="env-map-stage">
+          <div class="env-map-fg-bar">
+            <div class="env-map-fg-title">Global Flows &amp; Trade Routes of a Single Jar of Nutella</div>
+            <button type="button" class="env-map-close-btn" id="envMapCloseBtn">Back to Environmental Impact</button>
+          </div>
+          <div class="env-map-svg-wrap">
+            <svg id="envFlowMapBg" class="map-svg" viewBox="0 0 1000 430" aria-label="Global Nutella flows map backdrop"></svg>
+          </div>
+          <div class="flow-map-legend env-map-fg-legend">
+            <div class="flow-legend-group">
+              <span class="legend-title">Ferrero Sourcing:</span>
+              <span class="legend-stop"><span class="legend-swatch" style="background:#15803D;"></span>Palm Oil</span>
+              <span class="legend-stop"><span class="legend-swatch" style="background:#7A3E20;"></span>Cocoa</span>
+              <span class="legend-stop"><span class="legend-swatch" style="background:#D97706;"></span>Hazelnuts</span>
+              <span class="legend-ferrero-note"><span class="legend-ferrero-box"></span>Primary</span>
+              <span class="legend-ferrero-note legend-ferrero-note--sec"><span class="legend-ferrero-box legend-ferrero-box--sec"></span>Secondary</span>
+            </div>
+            <div class="flow-legend-group">
+              <span class="legend-stop">
+                <svg viewBox="0 0 20 20" width="14" height="14"><circle cx="10" cy="10" r="9.5" fill="#D97706"/><path d="M4.5 14.5V9.5L8.2 11.4V9.5L11.8 11.4V6.5H14.5V14.5H4.5Z" fill="#FFF"/></svg>
+                Factory
+              </span>
+              <span class="legend-stop">
+                <svg viewBox="0 0 20 20" width="14" height="14"><circle cx="10" cy="10" r="9.5" fill="#DC2626"/><path d="M10 4.6L11.55 8.1L15.3 8.45L12.45 10.95L13.3 14.65L10 12.7L6.7 14.65L7.55 10.95L4.7 8.45L8.45 8.1L10 4.6Z" fill="#FFF"/></svg>
+                HQ &amp; R&amp;D
+              </span>
+              <span class="legend-stop">
+                <svg viewBox="0 0 20 20" width="14" height="14"><circle cx="10" cy="10" r="9.5" fill="#2563EB"/><path d="M6 8.2H14L14.6 14.8H5.4L6 8.2ZM8 8.2V7.2C8 6.1 8.9 5.2 10 5.2C11.1 5.2 12 6.1 12 7.2V8.2" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                Markets
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-inner env-slide-content">
+        <div class="slide-header env-header-row">
+          <div>
+            <div class="eyebrow eyebrow--emerald">Part III · Environmental Impact of Production and Transport</div>
+            <h2 class="slide-title">The Hidden <em>Ecological Cost</em> of a Globalized Jar</h2>
+            <p class="slide-subtitle">
+              Combining ingredients from five continents for a worldwide market carries a heavy environmental footprint—from greenhouse gas emissions and tropical land-use change to single-use packaging waste.
+            </p>
+          </div>
+          <button type="button" class="env-map-open-btn" id="envMapOpenBtn">
+            View Global Flows Map
+          </button>
         </div>
 
         <div class="grid-3 env-pillars" id="envPillars">
-          <article class="card env-card is-active" data-env="transport">
-            <div class="env-card-top">
-              <span class="pole-tag" style="background:rgba(2,132,199,0.11); color:#0369A1;">01 · Transport &amp; CO₂</span>
+          <article class="card env-card env-card--img is-active" data-env="transport" style="--card-bg: url('images/env-cargo-ship.jpg');">
+            <div class="env-card-body">
+              <span class="env-kicker" style="color:#0369A1;">Maritime &amp; Road Transport</span>
+              <h3 class="card-title">Carbon Emissions Across Oceans</h3>
+              <p>
+                Shipping palm oil from Southeast Asia, cocoa from West Africa, and hazelnuts from Türkiye or Chile—plus distributing finished jars by truck—<strong>releases substantial CO₂ into the atmosphere</strong>.
+              </p>
+              <div class="env-metric">10,000+ km average ingredient routes</div>
             </div>
-            <h3 class="card-title">Carbon Emissions Across Oceans</h3>
-            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">
-              Shipping palm oil from Southeast Asia, cocoa from West Africa, and hazelnuts from Türkiye or Chile—plus distributing finished jars by truck—<strong>releases substantial CO₂ into the atmosphere</strong>.
-            </p>
-            <div class="env-metric">10,000+ km average ingredient routes</div>
           </article>
 
-          <article class="card env-card" data-env="deforestation">
-            <div class="env-card-top">
-              <span class="pole-tag" style="background:rgba(201,38,28,0.10); color:var(--crimson);">02 · Land Use &amp; Forests</span>
+          <article class="card env-card env-card--img" data-env="deforestation" style="--card-bg: url('images/env-deforestation.jpg');">
+            <div class="env-card-body">
+              <span class="env-kicker" style="color:var(--crimson);">Forests &amp; Land Use</span>
+              <h3 class="card-title">Deforestation Despite Commitments</h3>
+              <p>
+                <strong>In spite of certified sourcing (100% RSPO Segregated palm oil) and sustainability commitments</strong>, global expansion of palm oil fields and cocoa farms continues to drive tropical deforestation and biodiversity loss.
+              </p>
+              <div class="env-metric">Major driver of tropical land-use change</div>
             </div>
-            <h3 class="card-title">Deforestation Despite Commitments</h3>
-            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">
-              <strong>In spite of certified sourcing (100% RSPO Segregated palm oil) and sustainability commitments</strong>, global expansion of palm oil fields and cocoa farms continues to drive tropical deforestation and biodiversity loss.
-            </p>
-            <div class="env-metric">Major driver of tropical land-use change</div>
           </article>
 
-          <article class="card env-card" data-env="packaging">
-            <div class="env-card-top">
-              <span class="pole-tag" style="background:rgba(194,120,3,0.12); color:var(--gold);">03 · Packaging &amp; Waste</span>
+          <article class="card env-card env-card--img" data-env="packaging" style="--card-bg: url('images/env-packaging-factory.jpg'); background-position: center 54%;">
+            <div class="env-card-body">
+              <span class="env-kicker" style="color:var(--gold);">Packaging &amp; Waste</span>
+              <h3 class="card-title">Glass Jars, Plastic Lids &amp; Foil Seals</h3>
+              <p>
+                Producing hundreds of millions of <strong>heavy glass jars</strong> (energy-intensive furnaces), <strong>polypropylene plastic lids</strong>, and <strong>foil seals</strong> every year significantly adds to raw-resource use and post-consumer waste.
+              </p>
+              <div class="env-metric">3 distinct materials per single jar</div>
             </div>
-            <h3 class="card-title">Glass Jars, Plastic Lids &amp; Foil Seals</h3>
-            <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);">
-              Producing hundreds of millions of <strong>heavy glass jars</strong> (energy-intensive furnaces), <strong>polypropylene plastic lids</strong>, and <strong>foil seals</strong> every year significantly adds to raw-resource use and post-consumer waste.
-            </p>
-            <div class="env-metric">3 distinct materials per single jar</div>
           </article>
         </div>
 
-        <div class="card env-interactive-bar" style="margin-top:16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+        <div class="card env-interactive-bar" style="margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px;">
             <div>
-              <span style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--ink-tertiary); letter-spacing:0.08em;">
-                Interactive Lifecycle Footprint Inspector (Click a pillar above)
+              <span style="font-family:var(--font-sans); font-size:0.72rem; font-weight:600; color:var(--ink-tertiary);">
+                Closer look — select a card above, or click the background map to show all global routes
               </span>
               <h4 id="envDetailTitle" style="margin:2px 0 0 0; font-size:1.02rem; font-weight:700; color:var(--ink-dark);">
                 Transport &amp; Logistics — Maritime + Road CO₂ Footprint

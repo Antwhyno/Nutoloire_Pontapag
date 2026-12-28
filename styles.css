@@ -2060,18 +2060,246 @@ body {
 }
 
 /* ==========================================================================
-   SLIDE 12 — PART III: ENVIRONMENTAL IMPACT CARDS (Apple Light Mode)
+   SLIDE 11 — PART III: ENVIRONMENTAL IMPACT CARDS + CLICKABLE FLOW MAP BACKDROP
    ========================================================================== */
-.env-card {
+.slide--env {
+  position: relative;
+}
+
+.env-map-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 24px 24px 24px;
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(184, 216, 243, 0.42) 0%, rgba(166, 203, 235, 0.36) 100%);
+  transition: background-color 320ms var(--ease-fluid),
+              backdrop-filter 320ms var(--ease-fluid),
+              padding 320ms var(--ease-fluid);
+}
+
+.env-map-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(251, 251, 253, 0.62) 0%, rgba(251, 251, 253, 0.32) 72%, rgba(245, 245, 247, 0.24) 100%);
+  pointer-events: none;
+  transition: opacity 300ms var(--ease-fluid);
+}
+
+.env-map-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1220px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transition: transform 340ms var(--ease-fluid), opacity 300ms var(--ease-fluid);
+  opacity: 0.42;
+}
+
+.env-map-svg-wrap {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: transparent;
+}
+
+.env-map-fg-bar,
+.env-map-fg-legend {
+  display: none;
+}
+
+/* Foreground Expanded State (when user clicks the backdrop map or button) */
+.slide--env.is-map-foreground .env-map-backdrop {
+  z-index: 40;
+  padding: 74px 56px 56px 56px;
+  background: rgba(245, 245, 247, 0.94);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  cursor: default;
+}
+
+.slide--env.is-map-foreground .env-map-backdrop::after {
+  opacity: 0;
+}
+
+.slide--env.is-map-foreground .env-map-stage {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slide--env.is-map-foreground .env-map-svg-wrap {
+  background: linear-gradient(180deg, #B8D8F3 0%, #A6CBEB 100%);
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  box-shadow: var(--shadow-float);
+  padding: 10px;
+}
+
+.slide--env.is-map-foreground .env-map-fg-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.slide--env.is-map-foreground .env-map-fg-legend {
+  display: flex;
+}
+
+.slide--env.is-map-foreground .env-slide-content {
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.env-map-fg-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink-dark);
+}
+
+.env-map-close-btn,
+.env-map-open-btn {
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--dur-micro) var(--ease-fluid),
+              background-color var(--dur-micro) var(--ease-fluid),
+              box-shadow var(--dur-micro) var(--ease-fluid);
+}
+
+.env-map-open-btn {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(16px);
+  color: var(--ink-dark);
+  border: 1px solid var(--border-light-strong);
+  box-shadow: var(--shadow-card);
+  flex-shrink: 0;
+}
+
+.env-map-open-btn:hover {
+  background: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.env-map-close-btn {
+  background: var(--ink-dark);
+  color: #FFFFFF;
+  border: 1px solid var(--ink-dark);
+}
+
+.env-map-close-btn:hover {
+  background: #000000;
+}
+
+.env-map-open-btn:active,
+.env-map-close-btn:active {
+  transform: scale(0.96);
+}
+
+.env-slide-content {
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-fluid);
+}
+
+.env-slide-content .slide-header,
+.env-slide-content .env-card,
+.env-slide-content .env-interactive-bar,
+.env-slide-content button {
+  pointer-events: auto;
+}
+
+.env-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.env-card {
+  display: flex;
+  flex-direction: column;
   cursor: pointer;
   border: 1.5px solid var(--border-light);
   transition: transform var(--dur-micro) var(--ease-fluid),
               box-shadow var(--dur-micro) var(--ease-fluid),
-              border-color var(--dur-micro) var(--ease-fluid),
-              background-color var(--dur-micro) var(--ease-fluid);
+              border-color var(--dur-micro) var(--ease-fluid);
+}
+
+.env-card--img {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  min-height: 292px;
+  justify-content: flex-end;
+  background-color: #FFFFFF;
+  background-image: var(--card-bg);
+  background-size: cover;
+  background-position: center top;
+}
+
+.env-card--img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.14) 24%,
+    rgba(255, 255, 255, 0.90) 44%,
+    rgba(255, 255, 255, 0.97) 100%
+  );
+  z-index: 1;
+}
+
+.env-card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 96px 18px 16px 18px;
+  height: 100%;
+}
+
+.env-card-body .card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--ink-dark);
+}
+
+.env-card-body p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.44;
+  color: #2C2C2E;
+}
+
+.env-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .env-card:hover {
@@ -2086,40 +2314,23 @@ body {
 
 .env-card.is-active {
   border-color: var(--emerald);
-  background: linear-gradient(160deg, #FFFFFF 0%, #F3FBF6 100%);
-  box-shadow: 0 8px 26px rgba(21, 122, 59, 0.11);
-}
-
-.env-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.env-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 1.25rem;
-  background: var(--bg-light);
-  border: 1px solid var(--border-light);
+  box-shadow: 0 8px 26px rgba(21, 122, 59, 0.16);
 }
 
 .env-metric {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 700;
   color: var(--ink-dark);
   margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-light);
+  padding-top: 9px;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
 }
 
 .env-interactive-bar {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F7FAF8 100%);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
   border: 1px solid rgba(21, 122, 59, 0.22);
 }
 
