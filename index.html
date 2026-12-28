@@ -225,8 +225,8 @@
           <div class="card chart-panel" data-chart-commodity="palmOil">
             <div class="chart-toolbar">
               <div class="pill-group" role="tablist">
-                <button class="pill-btn is-active" data-view="bar">Top 10 Bars</button>
-                <button class="pill-btn" data-view="donut">Global Share</button>
+                <button class="pill-btn is-active" data-view="map">World Map</button>
+                <button class="pill-btn" data-view="bar">Top 10 Bars</button>
                 <button class="pill-btn" data-view="table">Full CSV Data</button>
               </div>
               <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -291,8 +291,8 @@
           <div class="card chart-panel" data-chart-commodity="cocoa">
             <div class="chart-toolbar">
               <div class="pill-group" role="tablist">
-                <button class="pill-btn is-active" data-view="bar">Top 10 Bars</button>
-                <button class="pill-btn" data-view="donut">Global Share</button>
+                <button class="pill-btn is-active" data-view="map">World Map</button>
+                <button class="pill-btn" data-view="bar">Top 10 Bars</button>
                 <button class="pill-btn" data-view="table">Full CSV Data</button>
               </div>
               <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -355,8 +355,8 @@
           <div class="card chart-panel" data-chart-commodity="hazelnuts">
             <div class="chart-toolbar">
               <div class="pill-group" role="tablist">
-                <button class="pill-btn is-active" data-view="bar">Top 10 Bars</button>
-                <button class="pill-btn" data-view="donut">Global Share</button>
+                <button class="pill-btn is-active" data-view="map">World Map</button>
+                <button class="pill-btn" data-view="bar">Top 10 Bars</button>
                 <button class="pill-btn" data-view="table">Full CSV Data</button>
               </div>
               <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -840,6 +840,10 @@
     </section>
   </main>
 
+  <script src="lib/d3-array.min.js"></script>
+  <script src="lib/d3-geo.min.js"></script>
+  <script src="lib/topojson-client.min.js"></script>
+  <script src="lib/world-110m.js"></script>
   <script src="data/csv_data.js"></script>
   <script src="app.js"></script>
 </body>

@@ -1079,12 +1079,120 @@ body {
 
 .chart-stage {
   position: relative;
-  min-height: 335px;
-  max-height: 365px;
+  min-height: 360px;
+  max-height: 415px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+/* Realistic Flat Choropleth World Map Container */
+.choropleth-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.choropleth-frame {
+  background: linear-gradient(180deg, #E8F1FA 0%, #DFECF7 100%);
+  border: 1px solid rgba(29, 29, 31, 0.10);
+  border-radius: 12px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.choropleth-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.choropleth-country {
+  stroke: #FFFFFF;
+  stroke-width: 0.55;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 160ms var(--ease-fluid), filter 160ms var(--ease-fluid);
+  cursor: pointer;
+}
+
+.choropleth-country:hover {
+  filter: brightness(0.9);
+  stroke: #1D1D1F;
+  stroke-width: 1.1;
+}
+
+.choropleth-country.is-ferrero-core {
+  stroke: #C9261C;
+  stroke-width: 1.55;
+}
+
+.choropleth-country.is-dim {
+  opacity: 0.22;
+}
+
+.choropleth-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  font-size: 0.7rem;
+}
+
+.legend-scale {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.legend-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--ink-dark);
+  margin-right: 2px;
+}
+
+.legend-stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--ink-muted);
+}
+
+.legend-swatch {
+  width: 13px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  display: inline-block;
+}
+
+.legend-ferrero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.69rem;
+  color: var(--crimson);
+}
+
+.legend-ferrero-box {
+  width: 12px;
+  height: 10px;
+  border-radius: 3px;
+  border: 2px solid var(--crimson);
+  background: transparent;
+  display: inline-block;
 }
 
 .bar-list {

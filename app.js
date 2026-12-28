@@ -230,46 +230,98 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. SLIDES 03–06 — FAOSTAT CSV CHARTS ENGINE
+     3. SLIDES 03–06 — FAOSTAT CSV CHOROPLETH MAPS & CHARTS ENGINE
      ------------------------------------------------------------------------ */
+  const FAO_TO_ISO_NUMERIC = {
+    '159': '156', // China -> ISO 156
+    'F90': '324', // Guinea
+    'F91': '328', // Guyana
+    'F93': '332', // Haiti
+    'F95': '340', // Honduras
+    'F97': '348', // Hungary
+    'F98': '191'  // Croatia
+  };
+
+  function getWorldFeatures() {
+    if (!window.WORLD_ATLAS_110M || !window.topojson) return [];
+    const fc = window.topojson.feature(
+      window.WORLD_ATLAS_110M,
+      window.WORLD_ATLAS_110M.objects.countries
+    );
+    // Exclude Antarctica (010) so inhabited continents fill the flat rectangular map cleanly
+    return fc.features.filter((f) => String(f.id) !== '010');
+  }
+
   const COMMODITY_CONFIG = {
     palmOil: {
       title: 'Palm Oil',
       year: '2023',
-      color: '#1B6B46',
+      color: '#157A3B',
       colorSoft: '#599E7D',
-      ferreroColor: '#C62828',
-      ferreroSecColor: '#C88A32',
+      ferreroColor: '#C9261C',
+      ferreroSecColor: '#C27803',
       topNHighlight: 2,
       cardClass: 'concentration-card--palm',
       gotoSlide: 3,
-      ferreroSummary: 'Malaysia & Indonesia'
+      ferreroSummary: 'Malaysia & Indonesia',
+      bins: [
+        { max: 0, color: '#E4E7ED', label: '0 t' },
+        { max: 100000, color: '#BBF7D0', label: '<100k' },
+        { max: 500000, color: '#4ADE80', label: '100k–500k' },
+        { max: 1500000, color: '#16A34A', label: '500k–1.5M' },
+        { max: 10000000, color: '#15803D', label: '1.5M–10M' },
+        { max: Infinity, color: '#064E3B', label: '>10M t' }
+      ]
     },
     cocoa: {
       title: 'Cocoa Beans',
       year: '2024',
       color: '#7A3E20',
       colorSoft: '#B37352',
-      ferreroColor: '#C62828',
-      ferreroSecColor: '#C88A32',
+      ferreroColor: '#C9261C',
+      ferreroSecColor: '#C27803',
       topNHighlight: 4,
       cardClass: 'concentration-card--cocoa',
       gotoSlide: 4,
-      ferreroSummary: 'Côte d’Ivoire & Ghana'
+      ferreroSummary: 'Côte d’Ivoire & Ghana',
+      bins: [
+        { max: 0, color: '#E4E7ED', label: '0 t' },
+        { max: 10000, color: '#FDE6C9', label: '<10k' },
+        { max: 50000, color: '#F4B678', label: '10k–50k' },
+        { max: 200000, color: '#D9722E', label: '50k–200k' },
+        { max: 500000, color: '#9A3810', label: '200k–500k' },
+        { max: Infinity, color: '#4A1806', label: '>500k t' }
+      ]
     },
     hazelnuts: {
       title: 'Hazelnuts (in shell)',
       year: '2024',
       color: '#B87924',
       colorSoft: '#D7A85C',
-      ferreroColor: '#C62828',
-      ferreroSecColor: '#1B6B46',
+      ferreroColor: '#C9261C',
+      ferreroSecColor: '#157A3B',
       topNHighlight: 5,
       cardClass: 'concentration-card--hazel',
       gotoSlide: 5,
-      ferreroSummary: 'Türkiye, Italy, USA & Chile'
+      ferreroSummary: 'Türkiye, Italy, USA & Chile',
+      bins: [
+        { max: 0, color: '#E4E7ED', label: '0 t' },
+        { max: 2000, color: '#FEF08A', label: '<2k' },
+        { max: 15000, color: '#FBBF24', label: '2k–15k' },
+        { max: 60000, color: '#EA580C', label: '15k–60k' },
+        { max: 150000, color: '#B45309', label: '60k–150k' },
+        { max: Infinity, color: '#78220D', label: '>150k t' }
+      ]
     }
   };
+
+  function getBinColor(value, bins) {
+    if (!value || value <= 0) return bins[0].color;
+    for (let i = 1; i < bins.length; i++) {
+      if (value <= bins[i].max) return bins[i].color;
+    }
+    return bins[bins.length - 1].color;
+  }
 
   function renderOverviewCards(datasets) {
     const container = document.getElementById('overviewCards');
@@ -334,11 +386,18 @@
 
     const cfg = COMMODITY_CONFIG[key];
     const state = {
-      view: 'bar',
+      view: 'map',
       region: 'all',
       highlightFerrero: true,
       search: ''
     };
+
+    // Index CSV rows by ISO-3166 numeric code (matching Natural Earth 110m IDs)
+    const byIso = new Map();
+    dataset.rows.forEach((r) => {
+      const iso = FAO_TO_ISO_NUMERIC[r.m49] || String(r.m49).padStart(3, '0');
+      byIso.set(iso, r);
+    });
 
     if (meta) {
       meta.textContent = `World Total: ${fmtTonnes(dataset.total)} · ${dataset.producerCount} producing nations`;
@@ -376,7 +435,123 @@
     function render() {
       const rows = getFilteredRows();
 
-      if (state.view === 'bar') {
+      if (state.view === 'map') {
+        const features = getWorldFeatures();
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const mapW = 840;
+        const mapH = 370;
+
+        // Flat rectangular equirectangular projection (no curved globe edges)
+        const projection = window.d3
+          .geoEquirectangular()
+          .scale(133)
+          .translate([mapW / 2, mapH / 2 + 24]);
+        const pathGen = window.d3.geoPath(projection);
+
+        const wrap = document.createElement('div');
+        wrap.className = 'choropleth-wrap';
+
+        const frame = document.createElement('div');
+        frame.className = 'choropleth-frame';
+
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', `0 0 ${mapW} ${mapH}`);
+        svg.setAttribute('class', 'choropleth-svg');
+        svg.setAttribute('aria-label', `${cfg.title} global production world map (${cfg.year} FAOSTAT)`);
+
+        // Subtle flat graticule lines
+        const gratPath = document.createElementNS(svgNS, 'path');
+        gratPath.setAttribute('d', pathGen(window.d3.geoGraticule10()));
+        gratPath.setAttribute('fill', 'none');
+        gratPath.setAttribute('stroke', 'rgba(29, 29, 31, 0.06)');
+        gratPath.setAttribute('stroke-width', '0.6');
+        svg.appendChild(gratPath);
+
+        // Draw countries in two passes so Ferrero crimson outlines sit cleanly on top
+        const baseGroup = document.createElementNS(svgNS, 'g');
+        const ferreroTopGroup = document.createElementNS(svgNS, 'g');
+
+        features.forEach((feat) => {
+          const id = String(feat.id).padStart(3, '0');
+          const dStr = pathGen(feat);
+          if (!dStr) return;
+
+          const row = byIso.get(id);
+          const val = row ? row.value : 0;
+          const isMatchRegion = state.region === 'all' || (row && row.region === state.region);
+          const isFerreroCore = state.highlightFerrero && row && row.ferreroTier === 'primary';
+
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', dStr);
+          path.setAttribute('fill', getBinColor(val, cfg.bins));
+          let cls = 'choropleth-country';
+          if (isFerreroCore) cls += ' is-ferrero-core';
+          if (state.region !== 'all' && !isMatchRegion) cls += ' is-dim';
+          path.setAttribute('class', cls);
+
+          const countryName = row ? row.country : (feat.properties && feat.properties.name) || 'Territory';
+
+          path.addEventListener('mouseenter', (e) => {
+            if (row && row.value > 0) {
+              const tierTxt =
+                row.ferreroTier === 'primary'
+                  ? '<div style="color:#C9261C; font-weight:700; margin-top:4px;">★ Core Ferrero sourcing country</div>'
+                  : row.ferreroTier === 'secondary'
+                  ? '<div style="color:#A86400; font-weight:700; margin-top:4px;">◆ Secondary Ferrero sourcing origin</div>'
+                  : '';
+              showTooltip(
+                e,
+                `<strong>#${row.rank} ${row.country}</strong>
+                 Production (${cfg.year}): <b>${fmtFullTonnes(row.value)}</b><br/>
+                 Global share: <b>${row.share.toFixed(2)}%</b><br/>
+                 FAOSTAT: ${row.status}
+                 ${tierTxt}`
+              );
+            } else {
+              showTooltip(
+                e,
+                `<strong>${countryName}</strong>
+                 Production (${cfg.year}): <b>0 t</b><br/>
+                 Not reported as a producer in FAOSTAT`
+              );
+            }
+          });
+          path.addEventListener('mousemove', moveTooltip);
+          path.addEventListener('mouseleave', hideTooltip);
+
+          if (isFerreroCore) ferreroTopGroup.appendChild(path);
+          else baseGroup.appendChild(path);
+        });
+
+        svg.appendChild(baseGroup);
+        svg.appendChild(ferreroTopGroup);
+        frame.appendChild(svg);
+
+        // Stepped color scale legend
+        const legend = document.createElement('div');
+        legend.className = 'choropleth-legend';
+        legend.innerHTML = `
+          <div class="legend-scale">
+            <span class="legend-title">Production (${cfg.year}, tonnes):</span>
+            ${cfg.bins
+              .map(
+                (b) =>
+                  `<span class="legend-stop"><span class="legend-swatch" style="background:${b.color};"></span>${b.label}</span>`
+              )
+              .join('')}
+          </div>
+          ${
+            state.highlightFerrero
+              ? `<span class="legend-ferrero-note"><span class="legend-ferrero-box"></span>Core Ferrero origin</span>`
+              : ''
+          }
+        `;
+
+        wrap.appendChild(frame);
+        wrap.appendChild(legend);
+        stage.innerHTML = '';
+        stage.appendChild(wrap);
+      } else if (state.view === 'bar') {
         const top = rows.slice(0, 10);
         const maxVal = top.length > 0 ? top[0].value : 1;
 
@@ -625,10 +800,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. SLIDE 08 — INTERACTIVE WORLD MAP OF FLOWS & HUBS
-     Equirectangular projection: lon [-180..180] -> x [0..1000], lat [80..-60] -> y [0..470]
+     4. SLIDE 08 — INTERACTIVE WORLD MAP OF FLOWS & HUBS (Realistic Flat D3-Geo)
      ------------------------------------------------------------------------ */
+  let flowProjection = null;
   function project(lon, lat) {
+    if (flowProjection) return flowProjection([lon, lat]);
     const x = ((lon + 180) / 360) * 1000;
     const y = ((82 - lat) / 142) * 470;
     return [x, y];
@@ -815,6 +991,14 @@
     const svgNS = 'http://www.w3.org/2000/svg';
     svg.innerHTML = '';
 
+    // Realistic flat rectangular equirectangular projection for Slide 8
+    if (window.d3 && window.WORLD_ATLAS_110M && window.topojson) {
+      flowProjection = window.d3
+        .geoEquirectangular()
+        .scale(158)
+        .translate([500, 264]);
+    }
+
     // Subtle ocean graticule
     const gratGroup = document.createElementNS(svgNS, 'g');
     [-30, 0, 30, 60].forEach((lat) => {
@@ -845,15 +1029,27 @@
     eqTxt.textContent = 'EQUATOR (TROPICAL EXTRACTION BELT)';
     svg.appendChild(eqTxt);
 
-    // Landmasses
+    // Realistic Natural Earth country borders (flat projection)
     const landGroup = document.createElementNS(svgNS, 'g');
-    WORLD_POLYGONS.forEach((poly) => {
-      const pts = poly.map(([lon, lat]) => project(lon, lat).map((v) => v.toFixed(1)).join(',')).join(' ');
-      const el = document.createElementNS(svgNS, 'polygon');
-      el.setAttribute('points', pts);
-      el.setAttribute('class', 'map-land');
-      landGroup.appendChild(el);
-    });
+    if (flowProjection) {
+      const pathGen = window.d3.geoPath(flowProjection);
+      getWorldFeatures().forEach((feat) => {
+        const dStr = pathGen(feat);
+        if (!dStr) return;
+        const el = document.createElementNS(svgNS, 'path');
+        el.setAttribute('d', dStr);
+        el.setAttribute('class', 'map-land');
+        landGroup.appendChild(el);
+      });
+    } else {
+      WORLD_POLYGONS.forEach((poly) => {
+        const pts = poly.map(([lon, lat]) => project(lon, lat).map((v) => v.toFixed(1)).join(',')).join(' ');
+        const el = document.createElementNS(svgNS, 'polygon');
+        el.setAttribute('points', pts);
+        el.setAttribute('class', 'map-land');
+        landGroup.appendChild(el);
+      });
+    }
     svg.appendChild(landGroup);
 
     // Flow arcs
