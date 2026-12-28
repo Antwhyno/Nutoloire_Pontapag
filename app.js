@@ -498,9 +498,9 @@
             if (row && row.value > 0) {
               const tierTxt =
                 row.ferreroTier === 'primary'
-                  ? '<div style="color:#DC2626; font-weight:700; margin-top:4px;">★ Primary Ferrero sourcing country</div>'
+                  ? '<div style="color:#DC2626; font-weight:700; margin-top:4px;">Primary Ferrero sourcing country</div>'
                   : row.ferreroTier === 'secondary'
-                  ? '<div style="color:#EA580C; font-weight:700; margin-top:4px;">◆ Secondary Ferrero sourcing origin</div>'
+                  ? '<div style="color:#EA580C; font-weight:700; margin-top:4px;">Secondary Ferrero sourcing origin</div>'
                   : '';
               showTooltip(
                 e,
@@ -595,9 +595,9 @@
           rowEl.addEventListener('mouseenter', (e) => {
             const tierTxt =
               r.ferreroTier === 'primary'
-                ? '<div style="color:#ff8a80; font-weight:700; margin-top:4px;">★ Core Ferrero sourcing country</div>'
+                ? '<div style="color:#DC2626; font-weight:700; margin-top:4px;">Primary Ferrero sourcing country</div>'
                 : r.ferreroTier === 'secondary'
-                ? '<div style="color:#E5A94C; font-weight:700; margin-top:4px;">◆ Secondary Ferrero sourcing origin</div>'
+                ? '<div style="color:#EA580C; font-weight:700; margin-top:4px;">Secondary Ferrero sourcing origin</div>'
                 : '';
             showTooltip(
               e,

@@ -385,50 +385,51 @@
         </div>
 
         <div class="idl-banner">
-          <div class="idl-badge">NIDL / DIT</div>
-          <div>
-            <strong style="color:var(--ink-dark); font-size:0.98rem;">International Division of Labor:</strong>
-            <span style="font-size:0.9rem; color:var(--ink-muted);">
-              Each country specializes in producing the goods it can supply most efficiently—based on climate, labor costs, yields, and know-how—and trades them on the global market.
-            </span>
-          </div>
+          <div class="idl-banner-title">International Division of Labor</div>
+          <p class="idl-banner-def">
+            Each country specializes in producing the goods it can supply most efficiently—based on climate, labor costs, yields, and know-how—and trades them on the global market.
+          </p>
         </div>
 
         <div class="grid-4">
-          <article class="card driver-card">
-            <div class="driver-icon" aria-hidden="true">☀️</div>
-            <h3 class="card-title">1. Climate &amp; Agronomy</h3>
-            <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">
-              Cocoa and oil palms strictly require hot, humid equatorial belts (±10° latitude). Hazelnuts thrive on Türkiye’s Black Sea coast and in Chile—giving Ferrero <strong>two harvests per year</strong> across hemispheres.
-            </p>
-            <div class="driver-stat">Impossibility to grow in Europe</div>
+          <article class="card driver-card driver-card--img" style="--card-bg: url('images/driver-climate-temps.jpg');">
+            <div class="driver-card-body">
+              <h3 class="card-title">Climate &amp; Agronomy</h3>
+              <p>
+                Cocoa and oil palms strictly require hot, humid equatorial belts (±10° latitude). Hazelnuts thrive on Türkiye’s Black Sea coast and in Chile—giving Ferrero <strong>two harvests per year</strong> across hemispheres.
+              </p>
+              <div class="driver-stat">Impossibility to grow in Europe</div>
+            </div>
           </article>
 
-          <article class="card driver-card">
-            <div class="driver-icon" aria-hidden="true">💰</div>
-            <h3 class="card-title">2. Cost &amp; Labor Advantage</h3>
-            <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">
-              Lower agricultural wages and land costs in Southeast Asia, West Africa, and South America keep raw input costs low—allowing a 400 g jar to remain affordable for mass consumers worldwide.
-            </p>
-            <div class="driver-stat">Competitive retail pricing</div>
+          <article class="card driver-card driver-card--img" style="--card-bg: url('images/driver-labor-harvest.jpg');">
+            <div class="driver-card-body">
+              <h3 class="card-title">Cost &amp; Labor Advantage</h3>
+              <p>
+                Lower agricultural wages and land costs in Southeast Asia, West Africa, and South America keep raw input costs low—allowing a 400 g jar to remain affordable for mass consumers worldwide.
+              </p>
+              <div class="driver-stat">Competitive retail pricing</div>
+            </div>
           </article>
 
-          <article class="card driver-card">
-            <div class="driver-icon" aria-hidden="true">🌾</div>
-            <h3 class="card-title">3. Scale &amp; Yields</h3>
-            <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">
-              Oil palm produces <strong>4× to 10× more oil per hectare</strong> than sunflower or rapeseed. Decades of regional specialization build unmatched export volumes and agronomic expertise.
-            </p>
-            <div class="driver-stat">Top 2–5 nations = 70–90% output</div>
+          <article class="card driver-card driver-card--img" style="--card-bg: url('images/driver-yield-comparison.jpg');">
+            <div class="driver-card-body">
+              <h3 class="card-title">Scale &amp; Yields</h3>
+              <p>
+                Oil palm produces <strong>4× to 10× more oil per hectare</strong> than sunflower or rapeseed. Decades of regional specialization build unmatched export volumes and agronomic expertise.
+              </p>
+              <div class="driver-stat">Top 2–5 nations = 70–90% output</div>
+            </div>
           </article>
 
-          <article class="card driver-card">
-            <div class="driver-icon" aria-hidden="true">🚢</div>
-            <h3 class="card-title">4. Maritime Logistics</h3>
-            <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">
-              Containerization and giant bulk vessels slash ocean freight costs. Shipping cocoa or palm oil over 10,000 km adds only <strong>a few cents per jar</strong>—making global sourcing cheaper than local substitutes.
-            </p>
-            <div class="driver-stat">Friction of distance collapsed</div>
+          <article class="card driver-card driver-card--img" style="--card-bg: url('images/global-logistics-port.jpg');">
+            <div class="driver-card-body">
+              <h3 class="card-title">Maritime Logistics</h3>
+              <p>
+                Containerization and giant bulk vessels slash ocean freight costs. Shipping cocoa or palm oil over 10,000 km adds only <strong>a few cents per jar</strong>—making global sourcing cheaper than local substitutes.
+              </p>
+              <div class="driver-stat">Friction of distance collapsed</div>
+            </div>
           </article>
         </div>
 
@@ -698,7 +699,6 @@
         <div class="grid-3 env-pillars" id="envPillars">
           <article class="card env-card is-active" data-env="transport">
             <div class="env-card-top">
-              <span class="env-icon" aria-hidden="true">🚢</span>
               <span class="pole-tag" style="background:rgba(2,132,199,0.11); color:#0369A1;">01 · Transport &amp; CO₂</span>
             </div>
             <h3 class="card-title">Carbon Emissions Across Oceans</h3>
@@ -710,7 +710,6 @@
 
           <article class="card env-card" data-env="deforestation">
             <div class="env-card-top">
-              <span class="env-icon" aria-hidden="true">🌴</span>
               <span class="pole-tag" style="background:rgba(201,38,28,0.10); color:var(--crimson);">02 · Land Use &amp; Forests</span>
             </div>
             <h3 class="card-title">Deforestation Despite Commitments</h3>
@@ -722,7 +721,6 @@
 
           <article class="card env-card" data-env="packaging">
             <div class="env-card-top">
-              <span class="env-icon" aria-hidden="true">♻️</span>
               <span class="pole-tag" style="background:rgba(194,120,3,0.12); color:var(--gold);">03 · Packaging &amp; Waste</span>
             </div>
             <h3 class="card-title">Glass Jars, Plastic Lids &amp; Foil Seals</h3>

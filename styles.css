@@ -1472,13 +1472,60 @@ body {
 }
 
 /* ==========================================================================
-   SLIDE 07 — WHY? INTERNATIONAL DIVISION OF LABOR
+   SLIDE 06 — WHY? INTERNATIONAL DIVISION OF LABOR (Illustrated Cards)
    ========================================================================== */
 .driver-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   position: relative;
+}
+
+.driver-card--img {
+  padding: 0;
+  overflow: hidden;
+  min-height: 310px;
+  justify-content: flex-end;
+  background-color: #FFFFFF;
+  background-image: var(--card-bg);
+  background-size: cover;
+  background-position: center top;
+}
+
+.driver-card--img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.14) 26%,
+    rgba(255, 255, 255, 0.88) 44%,
+    rgba(255, 255, 255, 0.96) 100%
+  );
+  z-index: 1;
+}
+
+.driver-card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 108px 18px 18px 18px;
+  height: 100%;
+}
+
+.driver-card-body .card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--ink-dark);
+}
+
+.driver-card-body p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.44;
+  color: #2C2C2E;
 }
 
 .driver-card:hover {
@@ -1486,51 +1533,47 @@ body {
   box-shadow: var(--shadow-card-hover);
 }
 
-.driver-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 1.25rem;
-  background: var(--bg-light);
-  border: 1px solid var(--border-light);
-}
-
 .driver-stat {
   font-family: var(--font-sans);
   font-size: 0.76rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--crimson);
   margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-light);
+  padding-top: 9px;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
 }
 
-/* Bright Elevated IDL Definition Banner */
+/* Bright Elevated IDL Definition Banner (Highlighted Title + Definition) */
 .idl-banner {
   background: linear-gradient(135deg, #FFFFFF 0%, #FDF8EE 100%);
   color: var(--ink-dark);
   border-radius: var(--radius-md);
-  padding: 18px 22px;
+  padding: 16px 22px;
   margin-bottom: 16px;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 16px;
+  display: flex;
   align-items: center;
+  gap: 18px;
   border: 1px solid rgba(194, 120, 3, 0.25);
+  border-left: 4px solid var(--gold-bright);
   box-shadow: var(--shadow-card);
 }
 
-.idl-badge {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+.idl-banner-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   font-weight: 700;
-  background: rgba(194, 120, 3, 0.14);
+  letter-spacing: -0.02em;
   color: var(--gold);
-  border: 1px solid rgba(194, 120, 3, 0.28);
-  padding: 8px 13px;
-  border-radius: 12px;
+  white-space: nowrap;
+  padding-right: 18px;
+  border-right: 1px solid rgba(194, 120, 3, 0.24);
+}
+
+.idl-banner-def {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-dark);
+  line-height: 1.45;
 }
 
 /* ==========================================================================
@@ -2118,6 +2161,15 @@ body {
   .nuance-banner,
   .value-stage-btns {
     grid-template-columns: 1fr;
+  }
+  .idl-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .idl-banner-title {
+    border-right: none;
+    padding-right: 0;
   }
   .jar-chart-wrap,
   .donut-view {
