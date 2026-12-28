@@ -60,16 +60,18 @@
   }
 
   function initSlideshowObserver() {
+    slides[0]?.classList.add('is-in-view');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+            entry.target.classList.add('is-in-view');
             const idx = slides.indexOf(entry.target);
             if (idx !== -1) updateHud(idx);
           }
         });
       },
-      { root: deck, threshold: [0.55] }
+      { root: deck, threshold: [0.45, 0.6] }
     );
     slides.forEach((s) => observer.observe(s));
   }
@@ -129,9 +131,14 @@
     const h = tooltip.offsetHeight || 80;
     let x = evt.clientX + pad;
     let y = evt.clientY - h / 2;
-    if (x + w > window.innerWidth - 12) x = evt.clientX - w - pad;
+    let flipped = false;
+    if (x + w > window.innerWidth - 12) {
+      x = evt.clientX - w - pad;
+      flipped = true;
+    }
     if (y < 12) y = 12;
     if (y + h > window.innerHeight - 12) y = window.innerHeight - h - 12;
+    tooltip.style.transformOrigin = flipped ? 'right center' : 'left center';
     tooltip.style.left = `${x}px`;
     tooltip.style.top = `${y}px`;
   }
