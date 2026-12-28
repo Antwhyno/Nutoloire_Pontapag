@@ -28,10 +28,11 @@
       <button class="hud-part-btn" data-part="ineq" data-goto="8">II · North–South</button>
       <button class="hud-part-btn" data-part="env" data-goto="10">III · Environment</button>
       <button class="hud-part-btn" data-part="conclusion" data-goto="11">Conclusion</button>
+      <button class="hud-part-btn" data-part="sources" data-goto="12">Sources</button>
     </nav>
 
     <div class="hud-right-meta">
-      <span class="hud-counter" id="slideCounter">01 / 12</span>
+      <span class="hud-counter" id="slideCounter">01 / 13</span>
       <button class="hud-icon-btn" id="fullscreenBtn" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen">⛶</button>
     </div>
     <div class="hud-progress" id="progressBar" aria-hidden="true"></div>
@@ -875,12 +876,88 @@
 
         <footer class="sources-footer">
           <div>
-            <strong>Primary Datasets:</strong> FAOSTAT QCL Production CSVs — Palm Oil (2023), Cocoa Beans (2024), Hazelnuts in Shell (2024).
+            <strong>Prepared by:</strong> Baptiste &amp; Antoine — Geography &amp; Economics Presentation
           </div>
           <div>
-            <strong>References:</strong> Ferrero Group Sustainability Reports &amp; Sourcing Map · OECD <em>Mapping Global Value Chains</em>.
+            <button type="button" class="pill-btn is-active" data-goto="12" style="font-size:0.74rem; padding:5px 12px;">
+              View Full Sources &amp; Credits →
+            </button>
           </div>
         </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 13 — SOURCES, DATA & CREDITS
+         ==================================================================== -->
+    <section class="slide slide--light" id="slide-14" data-part="sources" data-title="13 · Sources & Credits">
+      <div class="slide-inner">
+        <div class="slide-header" style="margin-bottom:18px;">
+          <div class="eyebrow">Bibliography &amp; Transparency</div>
+          <h2 class="slide-title">Sources, Data &amp; <em>Credits</em></h2>
+          <p class="slide-subtitle">
+            All datasets, institutional reports, corporate disclosures, and tools used to research and build this presentation.
+          </p>
+        </div>
+
+        <div class="grid-2 sources-layout">
+          <div class="card">
+            <h3 class="card-title">Primary Sources &amp; References</h3>
+            <ul class="sources-bullet-list">
+              <li>
+                <strong>Ferrero Group (Official Website):</strong>
+                <a href="https://www.ferrero.com/" target="_blank" rel="noopener">ferrero.com</a> — Sustainability Reports, <em>Ferrero Farming Values</em>, official hazelnut sourcing map (<em>Notre empreinte</em>), cocoa certification (~99%), 100% RSPO Segregated palm oil traceability, and Villers-Écalles factory data.
+              </li>
+              <li>
+                <strong>Nutella (Official Website):</strong>
+                <a href="https://www.nutella.com/" target="_blank" rel="noopener">nutella.com</a> — Official 7-ingredient EU nutrition &amp; ingredients label (hazelnuts 13%, skimmed milk powder 8.7%, fat-reduced cocoa 7.4%, sugar ~56%).
+              </li>
+              <li>
+                <strong>FAOSTAT — Food and Agriculture Organization (UN):</strong>
+                <a href="https://www.fao.org/faostat/" target="_blank" rel="noopener">fao.org/faostat</a> — QCL Production CSV datasets for <em>Palm Oil</em> (Item 257, 2023), <em>Cocoa Beans</em> (Item 661, 2024), and <em>Hazelnuts in shell</em> (Item 225, 2024).
+              </li>
+              <li>
+                <strong>Open Food Facts:</strong>
+                <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">openfoodfacts.org</a> — Independent public food database cross-checking EU ingredient composition and estimated palm oil share (~18–20%).
+              </li>
+              <li>
+                <strong>OECD — <em>Mapping Global Value Chains</em>:</strong>
+                <a href="https://www.oecd.org/" target="_blank" rel="noopener">oecd.org</a> — Global Value Chain reference case study on Nutella’s international division of labor, factories, and headquarters.
+              </li>
+              <li>
+                <strong>RSPO (Roundtable on Sustainable Palm Oil):</strong>
+                <a href="https://rspo.org/" target="_blank" rel="noopener">rspo.org</a> — Certification framework for Segregated sustainable palm oil supply chains.
+              </li>
+              <li>
+                <strong>Natural Earth &amp; D3-Geo / TopoJSON:</strong>
+                <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">naturalearthdata.com</a> — 110m geographic country boundaries used for the flat interactive world maps.
+              </li>
+            </ul>
+          </div>
+
+          <div class="credits-stack">
+            <div class="card credits-authors-card">
+              <div class="eyebrow" style="margin-bottom:8px;">Authors &amp; Editorial Content</div>
+              <h3 class="card-title" style="font-size:1.3rem;">Baptiste &amp; Antoine</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-muted); line-height:1.52;">
+                The research, key question, structure, geographic analysis, arguments, and editorial substance of this presentation were created by <strong>Baptiste and Antoine</strong>.
+              </p>
+            </div>
+
+            <div class="card credits-ai-card">
+              <div class="eyebrow eyebrow--emerald" style="margin-bottom:8px;">Tools &amp; AI Transparency</div>
+              <h3 class="card-title">Design &amp; Visual Generation</h3>
+              <ul class="sources-bullet-list" style="margin-top:8px;">
+                <li>
+                  <strong>Website &amp; Interactivity:</strong> Part of the website code, layout, interactive CSV charts, and maps was built with AI assistance.
+                </li>
+                <li>
+                  <strong>Background Images:</strong> Custom editorial background visuals were generated using <strong>Nano Banana</strong> (except the official hazelnut sourcing map from <a href="https://www.ferrero.com/" target="_blank" rel="noopener">Ferrero</a>).
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>

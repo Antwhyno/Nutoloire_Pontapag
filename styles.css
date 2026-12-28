@@ -2390,10 +2390,63 @@ body {
   border-top: 1px solid var(--border-light);
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   color: var(--ink-tertiary);
+}
+
+/* ==========================================================================
+   SLIDE 13 — SOURCES & CREDITS
+   ========================================================================== */
+.sources-layout {
+  grid-template-columns: 1.38fr 0.62fr;
+  align-items: stretch;
+}
+
+.sources-bullet-list {
+  margin: 10px 0 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.85rem;
+  line-height: 1.46;
+  color: var(--ink-muted);
+}
+
+.sources-bullet-list strong {
+  color: var(--ink-dark);
+}
+
+.sources-bullet-list a {
+  color: #0369A1;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(3, 105, 161, 0.28);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.sources-bullet-list a:hover {
+  color: var(--crimson);
+  border-bottom-color: var(--crimson);
+}
+
+.credits-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.credits-authors-card {
+  background: linear-gradient(155deg, #FFFFFF 0%, #FDF8EE 100%);
+  border: 1px solid rgba(194, 120, 3, 0.25);
+  border-top: 3px solid var(--gold-bright);
+}
+
+.credits-ai-card {
+  flex: 1;
 }
 
 /* ==========================================================================
