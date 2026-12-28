@@ -162,12 +162,12 @@
      2. SLIDE 02 — INTERACTIVE JAR ANATOMY DONUT
      ------------------------------------------------------------------------ */
   const JAR_INGREDIENTS = [
-    { name: 'Sugar', pct: 55.9, color: '#E2C9A6', origin: 'Europe (France/beet) & Brazil (cane)' },
-    { name: 'Palm Oil', pct: 18.0, color: '#1B6B46', origin: 'Malaysia & Indonesia (~85%+), PNG, LatAm' },
-    { name: 'Hazelnuts', pct: 13.0, color: '#C88A32', origin: 'Türkiye, Italy, USA & Chile' },
-    { name: 'Skimmed Milk Powder', pct: 8.7, color: '#8AA7B8', origin: 'Europe (France, Germany, Belgium, Italy)' },
-    { name: 'Fat-Reduced Cocoa', pct: 7.4, color: '#6E351A', origin: 'Côte d’Ivoire & Ghana (West Africa), Ecuador' },
-    { name: 'Lecithin & Vanillin', pct: 0.9, color: '#C62828', origin: 'Soy (Brazil/USA/Italy) · Vanillin (France/China)' }
+    { name: 'Sugar', pct: 55.9, color: '#D97706', origin: 'Europe (France/beet) & Brazil (cane)' },
+    { name: 'Palm Oil', pct: 18.0, color: '#15803D', origin: 'Malaysia & Indonesia (~85%+), PNG, LatAm' },
+    { name: 'Hazelnuts', pct: 13.0, color: '#9A3412', origin: 'Türkiye, Italy, USA & Chile' },
+    { name: 'Skimmed Milk Powder', pct: 8.7, color: '#0284C7', origin: 'Europe (France, Germany, Belgium, Italy)' },
+    { name: 'Fat-Reduced Cocoa', pct: 7.4, color: '#4A1D1F', origin: 'Côte d’Ivoire & Ghana (West Africa), Ecuador' },
+    { name: 'Lecithin & Vanillin', pct: 0.9, color: '#E11D48', origin: 'Soy (Brazil/USA/Italy) · Vanillin (France/China)' }
   ];
 
   function initJarAnatomy() {
@@ -205,20 +205,19 @@
       const row = document.createElement('div');
       row.className = 'ingredient-row';
       row.innerHTML = `
-        <span class="ingredient-swatch" style="background:${item.color};"></span>
         <div>
           <span class="ingredient-name">${item.name}</span>
           <span class="ingredient-origin">${item.origin}</span>
         </div>
-        <span class="ingredient-pct">${item.pct === 0.9 ? '<1%' : item.pct.toFixed(1) + '%'}</span>
+        <span class="ingredient-pct" style="background:${item.color};">${item.pct === 0.9 ? '<1%' : item.pct.toFixed(1) + '%'}</span>
       `;
       list.appendChild(row);
 
       const activate = () => {
         list.querySelectorAll('.ingredient-row').forEach((rEl, i) => rEl.classList.toggle('is-active', i === idx));
         svg.querySelectorAll('circle').forEach((cEl, i) => {
-          cEl.setAttribute('stroke-width', i === idx ? '34' : '26');
-          cEl.style.opacity = i === idx ? '1' : '0.45';
+          cEl.setAttribute('stroke-width', i === idx ? '35' : '27');
+          cEl.style.opacity = i === idx ? '1' : '0.78';
         });
         center.innerHTML = `<strong>${item.pct === 0.9 ? '<1%' : item.pct.toFixed(1) + '%'}</strong><span>${item.name}</span>`;
       };
