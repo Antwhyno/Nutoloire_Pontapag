@@ -1096,8 +1096,8 @@ body {
 }
 
 .choropleth-frame {
-  background: linear-gradient(180deg, #E8F1FA 0%, #DFECF7 100%);
-  border: 1px solid rgba(29, 29, 31, 0.10);
+  background: linear-gradient(180deg, #B8D8F3 0%, #A6CBEB 100%);
+  border: 1px solid rgba(29, 29, 31, 0.14);
   border-radius: 12px;
   overflow: hidden;
   line-height: 0;
@@ -1110,8 +1110,8 @@ body {
 }
 
 .choropleth-country {
-  stroke: #FFFFFF;
-  stroke-width: 0.55;
+  stroke: #94A3B8;
+  stroke-width: 0.65;
   vector-effect: non-scaling-stroke;
   transition: opacity 160ms var(--ease-fluid), filter 160ms var(--ease-fluid);
   cursor: pointer;
@@ -1545,8 +1545,8 @@ body {
 
 .map-container {
   position: relative;
-  background: linear-gradient(180deg, #E8F0F8 0%, #DFE9F3 100%);
-  border: 1px solid rgba(29, 29, 31, 0.10);
+  background: linear-gradient(180deg, #B8D8F3 0%, #A6CBEB 100%);
+  border: 1px solid rgba(29, 29, 31, 0.14);
   border-radius: var(--radius-md);
   padding: 12px;
   overflow: hidden;
@@ -1560,9 +1560,9 @@ body {
 }
 
 .map-land {
-  fill: #FFFFFF;
-  stroke: rgba(29, 29, 31, 0.18);
-  stroke-width: 0.85;
+  fill: #FAFBFD;
+  stroke: #7D91A6;
+  stroke-width: 0.75;
 }
 
 .map-graticule {

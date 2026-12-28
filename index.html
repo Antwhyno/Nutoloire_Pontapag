@@ -23,15 +23,15 @@
     <nav class="hud-parts" aria-label="Presentation sections">
       <button class="hud-part-btn is-active" data-part="intro" data-goto="0">Intro</button>
       <button class="hud-part-btn" data-part="part1" data-goto="2">I · Raw Materials</button>
-      <button class="hud-part-btn" data-part="why" data-goto="6">I · Why (IDL)</button>
-      <button class="hud-part-btn" data-part="part2" data-goto="7">II · Flows &amp; Hubs</button>
-      <button class="hud-part-btn" data-part="ineq" data-goto="9">II · North–South</button>
-      <button class="hud-part-btn" data-part="env" data-goto="11">III · Environment</button>
-      <button class="hud-part-btn" data-part="conclusion" data-goto="12">Conclusion</button>
+      <button class="hud-part-btn" data-part="why" data-goto="5">I · Why (IDL)</button>
+      <button class="hud-part-btn" data-part="part2" data-goto="6">II · Flows &amp; Hubs</button>
+      <button class="hud-part-btn" data-part="ineq" data-goto="8">II · North–South</button>
+      <button class="hud-part-btn" data-part="env" data-goto="10">III · Environment</button>
+      <button class="hud-part-btn" data-part="conclusion" data-goto="11">Conclusion</button>
     </nav>
 
     <div class="hud-right-meta">
-      <span class="hud-counter" id="slideCounter">01 / 13</span>
+      <span class="hud-counter" id="slideCounter">01 / 12</span>
       <button class="hud-icon-btn" id="fullscreenBtn" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen">⛶</button>
     </div>
     <div class="hud-progress" id="progressBar" aria-hidden="true"></div>
@@ -146,28 +146,28 @@
                   <p>Interactive FAOSTAT CSV charts for Palm Oil, Cocoa, and Hazelnuts proving Ferrero mirrors global production hubs.</p>
                 </div>
               </div>
-              <div class="roadmap-step" data-goto="6">
+              <div class="roadmap-step" data-goto="5">
                 <div class="roadmap-num">I.B</div>
                 <div>
                   <h4>Why? The International Division of Labor</h4>
                   <p>Climate, production costs, agronomic specialization, and maritime logistics explain global sourcing.</p>
                 </div>
               </div>
-              <div class="roadmap-step" data-goto="7">
+              <div class="roadmap-step" data-goto="6">
                 <div class="roadmap-num">II.A</div>
                 <div>
                   <h4>Flows, Hubs &amp; Spatial Organization</h4>
                   <p>Interactive world map of extraction, transformation, and commercialization poles—and why each sits where it does.</p>
                 </div>
               </div>
-              <div class="roadmap-step" data-goto="9">
+              <div class="roadmap-step" data-goto="8">
                 <div class="roadmap-num">II.B</div>
                 <div>
                   <h4>North–South Divide, Free Trade &amp; Global Sales</h4>
                   <p>Production vs. power, unequal territorial integration, and how free trade &amp; booming global demand enable this model.</p>
                 </div>
               </div>
-              <div class="roadmap-step" data-goto="11">
+              <div class="roadmap-step" data-goto="10">
                 <div class="roadmap-num">III</div>
                 <div>
                   <h4>Environmental Impact of Production &amp; Transport</h4>
@@ -181,37 +181,9 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 03 — PART I OVERVIEW: GLOBAL CONCENTRATION (FAOSTAT CSV)
+         SLIDE 03 — INTERACTIVE CSV MAP 1: PALM OIL (2023)
          ==================================================================== -->
-    <section class="slide slide--light" id="slide-3" data-part="part1" data-title="03 · Part I: Raw Materials Overview">
-      <div class="slide-inner">
-        <div class="slide-header">
-          <div class="eyebrow">Part I · Global Raw Materials (FAOSTAT CSV Datasets)</div>
-          <h2 class="slide-title">Extreme <em>Geographic Concentration</em> of Key Inputs</h2>
-          <p class="slide-subtitle">
-            Before looking at Ferrero’s factories, FAOSTAT production data reveals a core law of globalization: each agricultural input is dominated by a tiny handful of specialized countries.
-          </p>
-        </div>
-
-        <div class="grid-3" id="overviewCards">
-          <!-- Populated dynamically from the 3 CSV files -->
-        </div>
-
-        <div class="callout-strip">
-          <p>
-            <strong>Core Hypothesis to Verify:</strong> Do Nutella’s ingredients come from these exact global leaders? Let’s compare our three interactive FAOSTAT CSV datasets against Ferrero’s real sourcing footprint.
-          </p>
-          <button class="btn-primary" data-goto="3" style="white-space:nowrap; padding:10px 18px; font-size:0.84rem;">
-            Explore CSV Charts →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SLIDE 04 — INTERACTIVE CSV CHART 1: PALM OIL (2023)
-         ==================================================================== -->
-    <section class="slide slide--light" id="slide-4" data-part="part1" data-title="04 · Palm Oil (2023 CSV)">
+    <section class="slide slide--light" id="slide-4" data-part="part1" data-title="03 · Palm Oil (2023 CSV)">
       <div class="slide-inner">
         <div class="slide-header">
           <div class="eyebrow eyebrow--emerald">Part I · Raw Material 01 · FAOSTAT 2023 CSV</div>
@@ -275,7 +247,7 @@
     <!-- ====================================================================
          SLIDE 05 — INTERACTIVE CSV CHART 2: COCOA BEANS (2024)
          ==================================================================== -->
-    <section class="slide slide--light" id="slide-5" data-part="part1" data-title="05 · Cocoa Beans (2024 CSV)">
+    <section class="slide slide--light" id="slide-5" data-part="part1" data-title="04 · Cocoa Beans (2024 CSV)">
       <div class="slide-inner">
         <div class="slide-header">
           <div class="eyebrow" style="background:rgba(139,74,43,0.13); color:#74391D; border-color:rgba(139,74,43,0.3);">
@@ -341,7 +313,7 @@
     <!-- ====================================================================
          SLIDE 06 — INTERACTIVE CSV CHART 3: HAZELNUTS (2024) + FERRERO MAP
          ==================================================================== -->
-    <section class="slide slide--light" id="slide-6" data-part="part1" data-title="06 · Hazelnuts (2024 CSV)">
+    <section class="slide slide--light" id="slide-6" data-part="part1" data-title="05 · Hazelnuts (2024 CSV)">
       <div class="slide-inner">
         <div class="slide-header">
           <div class="eyebrow">Part I · Raw Material 03 · FAOSTAT 2024 CSV vs. Ferrero Footprint</div>
@@ -389,7 +361,7 @@
             </div>
 
             <div class="ferrero-match-box" style="padding:14px 18px;">
-              <h4>Part I Proof · Direct Overlap</h4>
+              <h4>Part 1, conclusion:</h4>
               <p>
                 Ferrero’s 4 main hazelnut hubs represent <strong id="matchMetric-hazelnuts" style="color:var(--gold);">83.8%</strong> of total world production—spanning both Northern &amp; Southern hemispheres for fresh year-round supply. <strong>Nutella truly follows the global map of production.</strong>
               </p>
@@ -402,7 +374,7 @@
     <!-- ====================================================================
          SLIDE 07 — WHY DOES FERRERO DO THIS? (INTERNATIONAL DIVISION OF LABOR)
          ==================================================================== -->
-    <section class="slide slide--light" id="slide-7" data-part="why" data-title="07 · Why? International Division of Labor">
+    <section class="slide slide--light" id="slide-7" data-part="why" data-title="06 · Why? International Division of Labor">
       <div class="slide-inner">
         <div class="slide-header">
           <div class="eyebrow eyebrow--crimson">Part I Synthesis · Explaining Global Sourcing</div>
@@ -471,7 +443,7 @@
     <!-- ====================================================================
          SLIDE 08 — PART II: INTERACTIVE WORLD MAP OF FLOWS & HUBS
          ==================================================================== -->
-    <section class="slide slide--dark" id="slide-8" data-part="part2" data-title="08 · Part II: Global Flows Map">
+    <section class="slide slide--dark" id="slide-8" data-part="part2" data-title="07 · Part II: Global Flows Map">
       <div class="slide-inner">
         <div class="slide-header" style="margin-bottom:14px;">
           <div class="eyebrow">Part II · Flows, Hubs, and Unequal Territorial Integration</div>
@@ -521,7 +493,7 @@
     <!-- ====================================================================
          SLIDE 09 — WHY IS EACH POLE LOCATED WHERE IT IS?
          ==================================================================== -->
-    <section class="slide slide--light" id="slide-9" data-part="part2" data-title="09 · Spatial Logic of the 3 Poles">
+    <section class="slide slide--light" id="slide-9" data-part="part2" data-title="08 · Spatial Logic of the 3 Poles">
       <div class="slide-inner">
         <div class="slide-header">
           <div class="eyebrow">Part II · Spatial Geography of Globalization</div>
@@ -587,7 +559,7 @@
     <!-- ====================================================================
          SLIDE 10 — NORTH-SOUTH DIVIDE: PLACES OF PRODUCTION VS. POWER
          ==================================================================== -->
-    <section class="slide slide--light" id="slide-10" data-part="ineq" data-title="10 · North–South Divide & Value Capture">
+    <section class="slide slide--light" id="slide-10" data-part="ineq" data-title="09 · North–South Divide & Value Capture">
       <div class="slide-inner">
         <div class="slide-header">
           <div class="eyebrow eyebrow--crimson">Part II · Territorial &amp; Economic Inequalities</div>
@@ -653,7 +625,7 @@
     <!-- ====================================================================
          SLIDE 11 — UNEQUAL TERRITORIAL INTEGRATION & HIDDEN COSTS
          ==================================================================== -->
-    <section class="slide slide--light" id="slide-11" data-part="ineq" data-title="11 · Unequal Territorial Integration">
+    <section class="slide slide--light" id="slide-11" data-part="ineq" data-title="10 · Unequal Territorial Integration">
       <div class="slide-inner">
         <div class="slide-header">
           <div class="eyebrow eyebrow--crimson">Part II · Selective Integration &amp; Externalities</div>
@@ -713,7 +685,7 @@
     <!-- ====================================================================
          SLIDE 12 — PART III: ENVIRONMENTAL IMPACT OF PRODUCTION & TRANSPORT
          ==================================================================== -->
-    <section class="slide slide--light" id="slide-12" data-part="env" data-title="12 · Part III: Environmental Impact">
+    <section class="slide slide--light" id="slide-12" data-part="env" data-title="11 · Part III: Environmental Impact">
       <div class="slide-inner">
         <div class="slide-header">
           <div class="eyebrow eyebrow--emerald">Part III · Environmental Impact of Production and Transport</div>
@@ -783,7 +755,7 @@
     <!-- ====================================================================
          SLIDE 13 — CONCLUSION: ANSWERING THE KEY QUESTION
          ==================================================================== -->
-    <section class="slide slide--dark" id="slide-13" data-part="conclusion" data-title="13 · Conclusion">
+    <section class="slide slide--dark" id="slide-13" data-part="conclusion" data-title="12 · Conclusion">
       <div class="slide-inner">
         <div class="slide-header">
           <div class="eyebrow">Conclusion · Answering the Key Question</div>
