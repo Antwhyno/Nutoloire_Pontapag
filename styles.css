@@ -1123,9 +1123,14 @@ body {
   stroke-width: 1.1;
 }
 
-.choropleth-country.is-ferrero-core {
-  stroke: #C9261C;
+.choropleth-country.is-ferrero-sec {
+  stroke: #EA580C;
   stroke-width: 1.55;
+}
+
+.choropleth-country.is-ferrero-core {
+  stroke: #DC2626;
+  stroke-width: 1.8;
 }
 
 .choropleth-country.is-dim {
@@ -1136,7 +1141,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
   padding: 6px 10px;
   border-radius: 10px;
@@ -1164,16 +1169,23 @@ body {
   align-items: center;
   gap: 4px;
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.66rem;
   color: var(--ink-muted);
 }
 
 .legend-swatch {
-  width: 13px;
+  width: 12px;
   height: 10px;
   border-radius: 3px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.14);
   display: inline-block;
+}
+
+.legend-ferrero-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .legend-ferrero-note {
@@ -1182,17 +1194,25 @@ body {
   gap: 5px;
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 0.69rem;
-  color: var(--crimson);
+  font-size: 0.68rem;
+  color: #DC2626;
+}
+
+.legend-ferrero-note--sec {
+  color: #EA580C;
 }
 
 .legend-ferrero-box {
   width: 12px;
   height: 10px;
   border-radius: 3px;
-  border: 2px solid var(--crimson);
+  border: 2px solid #DC2626;
   background: transparent;
   display: inline-block;
+}
+
+.legend-ferrero-box--sec {
+  border-color: #EA580C;
 }
 
 .bar-list {

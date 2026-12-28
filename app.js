@@ -265,12 +265,12 @@
       gotoSlide: 3,
       ferreroSummary: 'Malaysia & Indonesia',
       bins: [
-        { max: 0, color: '#E4E7ED', label: '0 t' },
-        { max: 100000, color: '#BBF7D0', label: '<100k' },
-        { max: 500000, color: '#4ADE80', label: '100k–500k' },
-        { max: 1500000, color: '#16A34A', label: '500k–1.5M' },
-        { max: 10000000, color: '#15803D', label: '1.5M–10M' },
-        { max: Infinity, color: '#064E3B', label: '>10M t' }
+        { max: 0, color: '#E6E9EF', label: '0 t' },
+        { max: 500000, color: '#D9F9E6', label: '<500k' },
+        { max: 2000000, color: '#9BEBC2', label: '0.5–2M' },
+        { max: 10000000, color: '#34C77B', label: '2–10M' },
+        { max: 30000000, color: '#15803D', label: '10–30M' },
+        { max: Infinity, color: '#053B2B', label: '>30M t' }
       ]
     },
     cocoa: {
@@ -279,18 +279,18 @@
       color: '#7A3E20',
       colorSoft: '#B37352',
       ferreroColor: '#C9261C',
-      ferreroSecColor: '#C27803',
+      ferreroSecColor: '#EA580C',
       topNHighlight: 4,
       cardClass: 'concentration-card--cocoa',
       gotoSlide: 4,
       ferreroSummary: 'Côte d’Ivoire & Ghana',
       bins: [
-        { max: 0, color: '#E4E7ED', label: '0 t' },
-        { max: 10000, color: '#FDE6C9', label: '<10k' },
-        { max: 50000, color: '#F4B678', label: '10k–50k' },
-        { max: 200000, color: '#D9722E', label: '50k–200k' },
-        { max: 500000, color: '#9A3810', label: '200k–500k' },
-        { max: Infinity, color: '#4A1806', label: '>500k t' }
+        { max: 0, color: '#E6E9EF', label: '0 t' },
+        { max: 50000, color: '#FEF1E2', label: '<50k' },
+        { max: 200000, color: '#F6CCA0', label: '50–200k' },
+        { max: 500000, color: '#DB8647', label: '200–500k' },
+        { max: 1000000, color: '#9A3B12', label: '0.5–1M' },
+        { max: Infinity, color: '#471605', label: '>1M t' }
       ]
     },
     hazelnuts: {
@@ -299,18 +299,18 @@
       color: '#B87924',
       colorSoft: '#D7A85C',
       ferreroColor: '#C9261C',
-      ferreroSecColor: '#157A3B',
+      ferreroSecColor: '#EA580C',
       topNHighlight: 5,
       cardClass: 'concentration-card--hazel',
       gotoSlide: 5,
       ferreroSummary: 'Türkiye, Italy, USA & Chile',
       bins: [
-        { max: 0, color: '#E4E7ED', label: '0 t' },
-        { max: 2000, color: '#FEF08A', label: '<2k' },
-        { max: 15000, color: '#FBBF24', label: '2k–15k' },
-        { max: 60000, color: '#EA580C', label: '15k–60k' },
-        { max: 150000, color: '#B45309', label: '60k–150k' },
-        { max: Infinity, color: '#78220D', label: '>150k t' }
+        { max: 0, color: '#E6E9EF', label: '0 t' },
+        { max: 10000, color: '#FEF9C3', label: '<10k' },
+        { max: 50000, color: '#FDE047', label: '10–50k' },
+        { max: 100000, color: '#F59E0B', label: '50–100k' },
+        { max: 300000, color: '#C2590A', label: '100–300k' },
+        { max: Infinity, color: '#73200B', label: '>300k t' }
       ]
     }
   };
@@ -467,8 +467,9 @@
         gratPath.setAttribute('stroke-width', '0.6');
         svg.appendChild(gratPath);
 
-        // Draw countries in two passes so Ferrero crimson outlines sit cleanly on top
+        // Draw countries in three passes so orange (secondary) & red (primary) borders sit cleanly on top
         const baseGroup = document.createElementNS(svgNS, 'g');
+        const ferreroSecGroup = document.createElementNS(svgNS, 'g');
         const ferreroTopGroup = document.createElementNS(svgNS, 'g');
 
         features.forEach((feat) => {
@@ -480,12 +481,14 @@
           const val = row ? row.value : 0;
           const isMatchRegion = state.region === 'all' || (row && row.region === state.region);
           const isFerreroCore = state.highlightFerrero && row && row.ferreroTier === 'primary';
+          const isFerreroSec = state.highlightFerrero && row && row.ferreroTier === 'secondary';
 
           const path = document.createElementNS(svgNS, 'path');
           path.setAttribute('d', dStr);
           path.setAttribute('fill', getBinColor(val, cfg.bins));
           let cls = 'choropleth-country';
           if (isFerreroCore) cls += ' is-ferrero-core';
+          else if (isFerreroSec) cls += ' is-ferrero-sec';
           if (state.region !== 'all' && !isMatchRegion) cls += ' is-dim';
           path.setAttribute('class', cls);
 
@@ -495,9 +498,9 @@
             if (row && row.value > 0) {
               const tierTxt =
                 row.ferreroTier === 'primary'
-                  ? '<div style="color:#C9261C; font-weight:700; margin-top:4px;">★ Core Ferrero sourcing country</div>'
+                  ? '<div style="color:#DC2626; font-weight:700; margin-top:4px;">★ Primary Ferrero sourcing country</div>'
                   : row.ferreroTier === 'secondary'
-                  ? '<div style="color:#A86400; font-weight:700; margin-top:4px;">◆ Secondary Ferrero sourcing origin</div>'
+                  ? '<div style="color:#EA580C; font-weight:700; margin-top:4px;">◆ Secondary Ferrero sourcing origin</div>'
                   : '';
               showTooltip(
                 e,
@@ -520,14 +523,16 @@
           path.addEventListener('mouseleave', hideTooltip);
 
           if (isFerreroCore) ferreroTopGroup.appendChild(path);
+          else if (isFerreroSec) ferreroSecGroup.appendChild(path);
           else baseGroup.appendChild(path);
         });
 
         svg.appendChild(baseGroup);
+        svg.appendChild(ferreroSecGroup);
         svg.appendChild(ferreroTopGroup);
         frame.appendChild(svg);
 
-        // Stepped color scale legend
+        // Stepped color scale legend + Primary (Red) & Secondary (Orange) Ferrero borders
         const legend = document.createElement('div');
         legend.className = 'choropleth-legend';
         legend.innerHTML = `
@@ -542,7 +547,10 @@
           </div>
           ${
             state.highlightFerrero
-              ? `<span class="legend-ferrero-note"><span class="legend-ferrero-box"></span>Core Ferrero origin</span>`
+              ? `<div class="legend-ferrero-group">
+                   <span class="legend-ferrero-note"><span class="legend-ferrero-box"></span>Primary Ferrero</span>
+                   <span class="legend-ferrero-note legend-ferrero-note--sec"><span class="legend-ferrero-box legend-ferrero-box--sec"></span>Secondary Ferrero</span>
+                 </div>`
               : ''
           }
         `;
