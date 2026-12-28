@@ -827,7 +827,7 @@
       line.setAttribute('y2', y);
       line.setAttribute('class', 'map-graticule');
       if (lat === 0) {
-        line.setAttribute('stroke', 'rgba(229,169,76,0.16)');
+        line.setAttribute('stroke', 'rgba(194, 120, 3, 0.35)');
         line.setAttribute('stroke-dasharray', '4 4');
       }
       gratGroup.appendChild(line);
@@ -839,9 +839,10 @@
     const eqTxt = document.createElementNS(svgNS, 'text');
     eqTxt.setAttribute('x', '12');
     eqTxt.setAttribute('y', String(eqY - 5));
-    eqTxt.setAttribute('fill', 'rgba(229,169,76,0.42)');
+    eqTxt.setAttribute('fill', 'rgba(138, 84, 16, 0.78)');
     eqTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
     eqTxt.setAttribute('font-size', '9');
+    eqTxt.setAttribute('font-weight', '600');
     eqTxt.textContent = 'EQUATOR (TROPICAL EXTRACTION BELT)';
     svg.appendChild(eqTxt);
 
@@ -903,8 +904,8 @@
       core.setAttribute('cy', y.toFixed(1));
       core.setAttribute('r', h.layer === 'power' || h.id === 'villers' ? '6.5' : '5.5');
       core.setAttribute('fill', h.color);
-      core.setAttribute('stroke', '#19100B');
-      core.setAttribute('stroke-width', '1.8');
+      core.setAttribute('stroke', '#FFFFFF');
+      core.setAttribute('stroke-width', '2');
       core.setAttribute('class', 'node-core');
       g.appendChild(core);
 
@@ -932,10 +933,13 @@
       label.setAttribute('x', (x + dx).toFixed(1));
       label.setAttribute('y', (y + dy).toFixed(1));
       label.setAttribute('text-anchor', anchor);
-      label.setAttribute('fill', '#FFFBF6');
-      label.setAttribute('font-size', '9.5');
+      label.setAttribute('fill', '#1D1D1F');
+      label.setAttribute('stroke', 'rgba(255, 255, 255, 0.92)');
+      label.setAttribute('stroke-width', '3');
+      label.setAttribute('paint-order', 'stroke');
+      label.setAttribute('font-size', '9.8');
       label.setAttribute('font-weight', '700');
-      label.setAttribute('font-family', 'Plus Jakarta Sans, sans-serif');
+      label.setAttribute('font-family', 'Inter, -apple-system, sans-serif');
       label.textContent = h.name.split(',')[0].split(' (')[0];
       g.appendChild(label);
 
@@ -970,8 +974,8 @@
       const h = hubById[id];
       if (!h) return;
       document.getElementById('inspRole').textContent = h.role;
-      document.getElementById('inspRole').style.background = `${h.color}33`;
-      document.getElementById('inspRole').style.color = h.color;
+      document.getElementById('inspRole').style.background = `${h.color}1F`;
+      document.getElementById('inspRole').style.color = h.layer === 'factory' ? '#9A5B00' : h.layer === 'raw' ? '#15803D' : '#D92D20';
       document.getElementById('inspTitle').textContent = h.name;
       document.getElementById('inspDesc').textContent = h.desc;
       document.getElementById('inspMetric').textContent = h.metric;

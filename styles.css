@@ -1,50 +1,43 @@
 /* ==========================================================================
-   NUTELLA & GLOBALIZATION — APPLE DESIGN (WWDC FLUID INTERFACES & HIG)
-   - Layered luminance surfaces (#F5F5F7 light / #09090B space dark)
-   - Strict concentric border radii (R_outer = R_inner + padding)
-   - Hairline 1px translucent borders + multi-layered ambient depth
-   - Instant pointer-down tactile feedback (:active scale(0.97))
-   - Critically damped spring easing (cubic-bezier(0.22, 1, 0.36, 1))
-   - Tabular numerals (tabular-nums) on every metric, counter & table
-   - Expanded 36px/44px hit targets + prefers-reduced-motion compliance
+   NUTELLA & GLOBALIZATION — APPLE DESIGN (PROJECTOR-READY LIGHT MODE HIG)
+   - 100% Bright Daylight Luminance Palette (#F5F5F7 / #FFFFFF / #EEF2F7 / #F9F6F0)
+     engineered for high-contrast classroom projection
+   - Frosted White Vibrancy Glass (backdrop-filter: blur(22px) saturate(180%))
+   - Strict Concentric Border Radii (R_outer = R_inner + padding)
+   - Instant Pointer-Down Feedback (:active scale(0.97)) & Fluid Springs
+   - Tabular Numerals (tabular-nums) + Expanded Hit Targets + Reduced Motion
    ========================================================================== */
 
 :root {
   /* Light Luminance System */
   --bg-light: #F5F5F7;
-  --bg-light-alt: #EFEFF2;
+  --bg-light-alt: #EBEBF0;
+  --bg-pearl: #FBFBFD;
+  --bg-warm-pearl: #F8F5EF;
+  --bg-atlas-tint: #EEF2F7;
+
   --surface-light: #FFFFFF;
   --surface-tint: #F5F5F7;
-  --surface-glass-light: rgba(255, 255, 255, 0.78);
-  --border-light: rgba(0, 0, 0, 0.07);
-  --border-light-strong: rgba(0, 0, 0, 0.12);
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --surface-glass-strong: rgba(255, 255, 255, 0.92);
 
-  /* Dark Vibrancy System */
-  --bg-dark: #09090B;
-  --bg-dark-alt: #111114;
-  --surface-dark: rgba(28, 28, 32, 0.72);
-  --surface-dark-strong: rgba(44, 44, 50, 0.78);
-  --border-dark: rgba(255, 255, 255, 0.10);
-  --border-dark-strong: rgba(255, 255, 255, 0.18);
+  --border-light: rgba(0, 0, 0, 0.08);
+  --border-light-strong: rgba(0, 0, 0, 0.15);
 
-  /* 3-Tier Contrast Typography Hierarchy */
+  /* 3-Tier High-Contrast Typography Hierarchy (Projector-Safe) */
   --ink-dark: #1D1D1F;
-  --ink-muted: #515154;
-  --ink-tertiary: #86868B;
+  --ink-muted: #4A4A4F;
+  --ink-tertiary: #6E6E73;
 
-  --ink-light: #F5F5F7;
-  --ink-light-muted: rgba(245, 245, 247, 0.72);
-  --ink-light-tertiary: rgba(245, 245, 247, 0.48);
-
-  /* Refined Brand-Aligned Accents (HIG Vibrancy) */
-  --gold: #C27803;
-  --gold-bright: #F5A524;
-  --crimson: #D92D20;
-  --crimson-soft: #FF453A;
-  --emerald: #15803D;
-  --emerald-bright: #30D158;
-  --cocoa: #7C4327;
-  --cocoa-bright: #D4845A;
+  /* Refined Brand-Aligned Accents (High-Contrast on Light) */
+  --gold: #A86400;
+  --gold-bright: #C27803;
+  --crimson: #C9261C;
+  --crimson-soft: #DC2626;
+  --emerald: #157A3B;
+  --emerald-bright: #16A34A;
+  --cocoa: #7A3E20;
+  --cocoa-bright: #9A4D24;
 
   /* Apple-Grade Typography Stack */
   --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
@@ -53,16 +46,16 @@
 
   /* Concentric Radii System */
   --radius-lg: 28px;
-  --radius-md: 22px; /* Outer container with 12–14px padding -> inner 10–12px */
+  --radius-md: 22px;
   --radius-sm: 12px;
   --radius-xs: 8px;
 
   /* Multi-Layered Ambient Shadows */
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px rgba(0, 0, 0, 0.045);
-  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.04), 0 16px 36px rgba(0, 0, 0, 0.075);
-  --shadow-float: 0 4px 12px rgba(0, 0, 0, 0.14), 0 20px 48px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.055);
+  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.05), 0 16px 36px rgba(0, 0, 0, 0.09);
+  --shadow-float: 0 4px 14px rgba(0, 0, 0, 0.08), 0 18px 40px rgba(0, 0, 0, 0.11);
 
-  /* Fluid Motion Curves (No ease-in!) */
+  /* Fluid Motion Curves (Never ease-in!) */
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-micro: 160ms;
@@ -81,7 +74,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: var(--bg-dark);
+  background: var(--bg-light);
   color: var(--ink-dark);
   line-height: 1.48;
   overflow-x: hidden;
@@ -90,7 +83,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Tabular Numbers on all numerical readouts */
+/* Tabular Numbers on all metrics, counters & tables */
 .hud-counter,
 .hero-kpi strong,
 .jar-donut-center strong,
@@ -136,16 +129,17 @@ body {
 }
 
 .slide--light {
-  background: radial-gradient(circle at 84% 10%, rgba(245, 165, 36, 0.06), transparent 44%),
-              linear-gradient(180deg, #FBFBFD 0%, var(--bg-light) 100%);
+  background: radial-gradient(circle at 86% 10%, rgba(194, 120, 3, 0.065), transparent 44%),
+              linear-gradient(180deg, var(--bg-pearl) 0%, var(--bg-light) 100%);
   color: var(--ink-dark);
 }
 
+/* Formerly dark slides now use a distinct, luminous Apple Pearl / Daylight Atlas light palette */
 .slide--dark {
-  background: radial-gradient(circle at 80% 14%, rgba(245, 165, 36, 0.11), transparent 46%),
-              radial-gradient(circle at 16% 84%, rgba(255, 69, 58, 0.08), transparent 45%),
-              linear-gradient(180deg, #09090B 0%, #121216 100%);
-  color: var(--ink-light);
+  background: radial-gradient(circle at 84% 12%, rgba(194, 120, 3, 0.09), transparent 46%),
+              radial-gradient(circle at 14% 86%, rgba(21, 122, 59, 0.055), transparent 44%),
+              linear-gradient(180deg, #FFFFFF 0%, var(--bg-atlas-tint) 100%);
+  color: var(--ink-dark);
 }
 
 .slide-inner {
@@ -167,7 +161,7 @@ body {
 }
 
 /* ==========================================================================
-   FLOATING FROSTED-GLASS HUD (Vibrancy + Concentric Pill Geometry)
+   FLOATING LIGHT FROSTED-GLASS HUD (Projector-Ready Vibrancy)
    ========================================================================== */
 .hud-top {
   position: fixed;
@@ -181,12 +175,12 @@ body {
   justify-content: space-between;
   padding: 0 12px 0 18px;
   border-radius: 999px;
-  background: rgba(20, 20, 24, 0.72);
+  background: var(--surface-glass);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-  color: var(--ink-light);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  color: var(--ink-dark);
   overflow: hidden;
 }
 
@@ -196,7 +190,7 @@ body {
   left: 0;
   height: 2.5px;
   width: 8.33%;
-  background: linear-gradient(90deg, var(--crimson-soft), var(--gold-bright));
+  background: linear-gradient(90deg, var(--crimson), var(--gold-bright));
   transition: width 360ms var(--ease-fluid);
 }
 
@@ -205,10 +199,10 @@ body {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--ink-light);
-  font-weight: 600;
+  color: var(--ink-dark);
+  font-weight: 700;
   font-size: 0.88rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   min-height: 36px;
   padding: 0 4px;
   transition: opacity var(--dur-micro) var(--ease-fluid);
@@ -216,15 +210,14 @@ body {
 
 .hud-brand:active {
   transform: scale(0.97);
-  opacity: 0.8;
+  opacity: 0.75;
 }
 
 .hud-brand-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--crimson-soft), var(--gold-bright));
-  box-shadow: 0 0 10px rgba(245, 165, 36, 0.55);
+  background: linear-gradient(135deg, var(--crimson), var(--gold-bright));
 }
 
 .hud-parts {
@@ -233,14 +226,14 @@ body {
   gap: 3px;
   padding: 3px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.045);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .hud-part-btn {
   background: transparent;
   border: none;
-  color: rgba(245, 245, 247, 0.68);
+  color: var(--ink-muted);
   font-family: var(--font-sans);
   font-size: 0.77rem;
   font-weight: 500;
@@ -251,12 +244,13 @@ body {
   white-space: nowrap;
   transition: transform var(--dur-micro) var(--ease-fluid),
               background-color var(--dur-micro) var(--ease-fluid),
-              color var(--dur-micro) var(--ease-fluid);
+              color var(--dur-micro) var(--ease-fluid),
+              box-shadow var(--dur-micro) var(--ease-fluid);
 }
 
 .hud-part-btn:hover {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.09);
+  color: var(--ink-dark);
+  background: rgba(255, 255, 255, 0.65);
 }
 
 .hud-part-btn:active {
@@ -264,10 +258,10 @@ body {
 }
 
 .hud-part-btn.is-active {
-  color: #09090B;
-  background: #F5F5F7;
+  color: var(--ink-dark);
+  background: #FFFFFF;
   font-weight: 600;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
 }
 
 .hud-right-meta {
@@ -280,19 +274,19 @@ body {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
-  color: rgba(245, 245, 247, 0.85);
+  color: var(--ink-dark);
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.055);
 }
 
 .hud-icon-btn {
   width: 36px;
   height: 36px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--ink-light);
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--ink-dark);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -302,14 +296,15 @@ body {
 }
 
 .hud-icon-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: #FFFFFF;
+  border-color: var(--border-light-strong);
 }
 
 .hud-icon-btn:active {
   transform: scale(0.93);
 }
 
-/* Right-side vertical slide dots with expanded invisible 36x36 hit targets */
+/* Right-side vertical slide dots (Light frosted glass) */
 .slide-dots {
   position: fixed;
   right: 16px;
@@ -321,11 +316,11 @@ body {
   gap: 8px;
   padding: 10px 7px;
   border-radius: 999px;
-  background: rgba(20, 20, 24, 0.65);
+  background: var(--surface-glass);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
 .slide-dot {
@@ -335,14 +330,13 @@ body {
   border-radius: 999px;
   border: none;
   padding: 0;
-  background: rgba(245, 245, 247, 0.36);
+  background: rgba(29, 29, 31, 0.24);
   cursor: pointer;
   transition: height 220ms var(--ease-fluid),
               background-color var(--dur-micro) var(--ease-fluid),
               transform var(--dur-micro) var(--ease-fluid);
 }
 
-/* Invisible expanded hit area */
 .slide-dot::after {
   content: '';
   position: absolute;
@@ -350,7 +344,7 @@ body {
 }
 
 .slide-dot:hover {
-  background: rgba(245, 245, 247, 0.85);
+  background: rgba(29, 29, 31, 0.65);
   transform: scale(1.25);
 }
 
@@ -360,8 +354,7 @@ body {
 
 .slide-dot.is-active {
   height: 22px;
-  background: #FFFFFF;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+  background: var(--ink-dark);
 }
 
 .slide-dot::before {
@@ -371,19 +364,18 @@ body {
   top: 50%;
   transform: translateY(-50%) scale(0.95) translateX(4px);
   transform-origin: right center;
-  background: rgba(20, 20, 24, 0.9);
-  backdrop-filter: blur(16px);
-  color: #F5F5F7;
+  background: #FFFFFF;
+  color: var(--ink-dark);
   font-family: var(--font-sans);
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 5px 10px;
   border-radius: 8px;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border-light-strong);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
   transition: opacity 150ms var(--ease-fluid), transform 180ms var(--ease-fluid);
 }
 
@@ -392,7 +384,7 @@ body {
   transform: translateY(-50%) scale(1) translateX(0);
 }
 
-/* Bottom-right Prev / Next Presenter Pill */
+/* Bottom-right Prev / Next Presenter Pill (Light frosted glass) */
 .hud-controls {
   position: fixed;
   right: 22px;
@@ -401,35 +393,36 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: rgba(20, 20, 24, 0.72);
+  background: var(--surface-glass-strong);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--border-light);
   padding: 5px 7px;
   border-radius: 999px;
-  color: var(--ink-light);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+  color: var(--ink-dark);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
 }
 
 .hud-nav-btn {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--ink-light);
+  border: 1px solid var(--border-light);
+  background: var(--bg-light);
+  color: var(--ink-dark);
   cursor: pointer;
   display: grid;
   place-items: center;
   font-size: 0.95rem;
+  font-weight: 600;
   transition: transform var(--dur-micro) var(--ease-fluid),
               background-color var(--dur-micro) var(--ease-fluid),
               color var(--dur-micro) var(--ease-fluid);
 }
 
 .hud-nav-btn:hover:not(:disabled) {
-  background: #F5F5F7;
-  color: #09090B;
+  background: var(--ink-dark);
+  color: #FFFFFF;
 }
 
 .hud-nav-btn:active:not(:disabled) {
@@ -444,12 +437,12 @@ body {
 .hud-kbd-hint {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: rgba(245, 245, 247, 0.62);
+  color: var(--ink-tertiary);
   padding: 0 6px;
 }
 
 /* ==========================================================================
-   TYPOGRAPHY & SLIDE HEADERS (3 Contrast Tiers, Tight Display Tracking)
+   TYPOGRAPHY & SLIDE HEADERS
    ========================================================================== */
 .eyebrow {
   display: inline-flex;
@@ -465,28 +458,23 @@ body {
   margin-bottom: 10px;
 }
 
-.slide--light .eyebrow {
+.slide--light .eyebrow,
+.slide--dark .eyebrow {
   background: rgba(0, 0, 0, 0.045);
   color: var(--ink-muted);
   border: 1px solid var(--border-light);
 }
 
-.slide--dark .eyebrow {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--gold-bright);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
 .eyebrow--emerald {
-  background: rgba(21, 128, 61, 0.09) !important;
+  background: rgba(21, 122, 59, 0.09) !important;
   color: var(--emerald) !important;
-  border-color: rgba(21, 128, 61, 0.18) !important;
+  border-color: rgba(21, 122, 59, 0.20) !important;
 }
 
 .eyebrow--crimson {
-  background: rgba(217, 45, 32, 0.09) !important;
+  background: rgba(201, 38, 28, 0.09) !important;
   color: var(--crimson) !important;
-  border-color: rgba(217, 45, 32, 0.18) !important;
+  border-color: rgba(201, 38, 28, 0.20) !important;
 }
 
 .slide-header {
@@ -500,17 +488,12 @@ body {
   line-height: 1.09;
   margin: 0 0 8px 0;
   letter-spacing: -0.032em;
+  color: var(--ink-dark);
 }
 
 .slide-title em {
   font-style: normal;
-  background: linear-gradient(120deg, var(--gold) 0%, #9E5900 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.slide--dark .slide-title em {
-  background: linear-gradient(120deg, #FFD166 0%, var(--gold-bright) 100%);
+  background: linear-gradient(120deg, var(--gold-bright) 0%, #8E4B00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -524,16 +507,13 @@ body {
   letter-spacing: -0.008em;
 }
 
-.slide--dark .slide-subtitle {
-  color: var(--ink-light-muted);
-}
-
 /* ==========================================================================
-   SLIDE 01 — HERO / COVER SLIDE (Frosted Spatial Depth)
+   SLIDE 01 — LUMINOUS APPLE KEYNOTE HERO (Bright Frosted Daylight Scrim)
    ========================================================================== */
 .slide--hero {
   padding: 80px 68px 88px;
   justify-content: flex-end;
+  background: var(--bg-pearl);
 }
 
 .hero-bg {
@@ -546,30 +526,31 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
-  filter: saturate(1.04) contrast(1.04);
+  object-position: 68% 45%;
+  filter: brightness(1.06) saturate(1.05);
 }
 
+/* Luminous white-pearl Apple gradient veil: crisp dark text left, vivid jar right */
 .hero-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    90deg,
-    rgba(9, 9, 11, 0.90) 0%,
-    rgba(9, 9, 11, 0.66) 46%,
-    rgba(9, 9, 11, 0.25) 78%,
-    rgba(9, 9, 11, 0.45) 100%
+    95deg,
+    rgba(251, 251, 253, 0.97) 0%,
+    rgba(251, 251, 253, 0.93) 44%,
+    rgba(248, 246, 242, 0.62) 66%,
+    rgba(248, 246, 242, 0.20) 100%
   ),
   linear-gradient(
     180deg,
-    rgba(9, 9, 11, 0.45) 0%,
-    rgba(9, 9, 11, 0.08) 38%,
-    rgba(9, 9, 11, 0.86) 100%
+    rgba(251, 251, 253, 0.72) 0%,
+    rgba(251, 251, 253, 0.08) 32%,
+    rgba(245, 245, 247, 0.90) 100%
   );
 }
 
 .hero-content {
-  max-width: 740px;
+  max-width: 720px;
   margin-bottom: 22px;
 }
 
@@ -579,22 +560,23 @@ body {
   font-weight: 700;
   line-height: 1.04;
   margin: 0 0 18px 0;
-  color: #FFFFFF;
+  color: var(--ink-dark);
   letter-spacing: -0.038em;
 }
 
 .hero-title em {
   font-style: normal;
-  background: linear-gradient(120deg, #FFE099 0%, var(--gold-bright) 100%);
+  background: linear-gradient(120deg, var(--gold-bright) 0%, #8A4A00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .key-question-card {
-  background: rgba(24, 24, 28, 0.66);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--crimson);
   border-radius: var(--radius-md);
   padding: 18px 22px;
   margin-bottom: 20px;
@@ -607,17 +589,17 @@ body {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--gold-bright);
+  color: var(--crimson);
   margin-bottom: 6px;
 }
 
 .key-question-text {
   font-family: var(--font-display);
   font-size: clamp(1.1rem, 1.75vw, 1.4rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.32;
   letter-spacing: -0.02em;
-  color: #FFFFFF;
+  color: var(--ink-dark);
   margin: 0;
 }
 
@@ -638,12 +620,13 @@ body {
 }
 
 .hero-kpi {
-  background: rgba(24, 24, 28, 0.62);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border-light);
   border-radius: 16px;
   padding: 13px 15px;
+  box-shadow: var(--shadow-card);
 }
 
 .hero-kpi strong {
@@ -652,13 +635,13 @@ body {
   font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: #FFFFFF;
+  color: var(--ink-dark);
   line-height: 1.1;
 }
 
 .hero-kpi span {
   font-size: 0.74rem;
-  color: var(--ink-light-muted);
+  color: var(--ink-muted);
 }
 
 .btn-primary {
@@ -666,32 +649,32 @@ body {
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  background: #F5F5F7;
-  color: #09090B;
+  background: var(--crimson);
+  color: #FFFFFF;
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.9rem;
   letter-spacing: -0.01em;
   padding: 11px 22px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 20px rgba(201, 38, 28, 0.28);
   transition: transform var(--dur-micro) var(--ease-fluid),
               background-color var(--dur-micro) var(--ease-fluid),
               box-shadow var(--dur-micro) var(--ease-fluid);
 }
 
 .btn-primary:hover {
-  background: #FFFFFF;
+  background: #B01E15;
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 10px 26px rgba(201, 38, 28, 0.36);
 }
 
 .btn-primary:active {
   transform: scale(0.96);
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 /* ==========================================================================
@@ -734,24 +717,17 @@ body {
               border-color 200ms var(--ease-fluid);
 }
 
-.slide--dark .card {
-  background: var(--surface-dark);
-  border-color: var(--border-dark);
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.24);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-}
-
 .card-title {
   font-family: var(--font-display);
   font-size: 1.12rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   margin: 0 0 8px 0;
+  color: var(--ink-dark);
 }
 
 /* ==========================================================================
-   SLIDE 02 — JAR ANATOMY & ROADMAP (Concentric R_inner = 22 - 10 = 12px)
+   SLIDE 02 — JAR ANATOMY & ROADMAP
    ========================================================================== */
 .jar-chart-wrap {
   display: grid;
@@ -888,10 +864,11 @@ body {
   display: grid;
   place-items: center;
   font-family: var(--font-mono);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.82rem;
-  background: var(--ink-dark);
-  color: #FFFFFF;
+  background: rgba(194, 120, 3, 0.13);
+  color: var(--gold);
+  border: 1px solid rgba(194, 120, 3, 0.25);
 }
 
 .roadmap-step h4 {
@@ -968,26 +945,30 @@ body {
   color: var(--ink-dark);
 }
 
+/* Bright Elevated Callout Strip (Projector-Safe) */
 .callout-strip {
   margin-top: 16px;
-  padding: 16px 20px;
+  padding: 16px 22px;
   border-radius: var(--radius-md);
-  background: var(--ink-dark);
-  color: var(--ink-light);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FDF8EE 100%);
+  color: var(--ink-dark);
+  border: 1px solid rgba(194, 120, 3, 0.25);
+  border-left: 4px solid var(--gold-bright);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-card);
 }
 
 .callout-strip p {
   margin: 0;
   font-size: 0.9rem;
+  color: var(--ink-muted);
 }
 
 .callout-strip strong {
-  color: var(--gold-bright);
+  color: var(--ink-dark);
 }
 
 /* ==========================================================================
@@ -1060,8 +1041,8 @@ body {
   font-weight: 600;
   padding: 6px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(217, 45, 32, 0.22);
-  background: rgba(217, 45, 32, 0.06);
+  border: 1px solid rgba(201, 38, 28, 0.25);
+  background: rgba(201, 38, 28, 0.07);
   color: var(--crimson);
   cursor: pointer;
   transition: transform var(--dur-micro) var(--ease-fluid),
@@ -1168,7 +1149,7 @@ body {
 
 .bar-track {
   height: 18px;
-  background: rgba(0, 0, 0, 0.045);
+  background: rgba(0, 0, 0, 0.055);
   border-radius: 6px;
   overflow: hidden;
   position: relative;
@@ -1275,7 +1256,7 @@ body {
 
 .csv-table td {
   padding: 6px 10px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.045);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .insight-panel {
@@ -1285,22 +1266,24 @@ body {
   gap: 14px;
 }
 
+/* Bright Tinted Feature Callout Card (Replaces Dark Box) */
 .ferrero-match-box {
-  background: linear-gradient(155deg, #16161A 0%, #232329 100%);
-  color: var(--ink-light);
+  background: linear-gradient(155deg, #FFFFFF 0%, #FDF7EB 100%);
+  color: var(--ink-dark);
   border-radius: var(--radius-md);
   padding: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(194, 120, 3, 0.26);
+  border-top: 3px solid var(--gold-bright);
+  box-shadow: var(--shadow-card);
 }
 
 .ferrero-match-box h4 {
   font-family: var(--font-sans);
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold-bright);
+  color: var(--gold);
   margin: 0 0 6px 0;
 }
 
@@ -1309,7 +1292,7 @@ body {
   font-size: 2.25rem;
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: #FFFFFF;
+  color: var(--crimson);
   line-height: 1.05;
   margin-bottom: 8px;
 }
@@ -1317,10 +1300,13 @@ body {
 .ferrero-match-box p {
   margin: 0;
   font-size: 0.84rem;
-  color: var(--ink-light-muted);
+  color: var(--ink-muted);
 }
 
-/* Concentric outer 22px with inner 12px */
+.ferrero-match-box strong {
+  color: var(--ink-dark);
+}
+
 .ferrero-map-frame {
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1389,9 +1375,10 @@ body {
   border-top: 1px solid var(--border-light);
 }
 
+/* Bright Elevated IDL Definition Banner */
 .idl-banner {
-  background: var(--ink-dark);
-  color: var(--ink-light);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FDF8EE 100%);
+  color: var(--ink-dark);
   border-radius: var(--radius-md);
   padding: 18px 22px;
   margin-bottom: 16px;
@@ -1399,22 +1386,23 @@ body {
   grid-template-columns: auto 1fr;
   gap: 16px;
   align-items: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+  border: 1px solid rgba(194, 120, 3, 0.25);
+  box-shadow: var(--shadow-card);
 }
 
 .idl-badge {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  font-weight: 600;
-  background: rgba(245, 165, 36, 0.16);
-  color: var(--gold-bright);
-  border: 1px solid rgba(245, 165, 36, 0.30);
+  font-weight: 700;
+  background: rgba(194, 120, 3, 0.14);
+  color: var(--gold);
+  border: 1px solid rgba(194, 120, 3, 0.28);
   padding: 8px 13px;
   border-radius: 12px;
 }
 
 /* ==========================================================================
-   SLIDE 08 — INTERACTIVE GLOBAL FLOWS & HUBS WORLD MAP
+   SLIDE 08 — INTERACTIVE GLOBAL FLOWS & HUBS (APPLE MAPS DAYLIGHT ATLAS)
    ========================================================================== */
 .map-grid {
   display: grid;
@@ -1425,13 +1413,12 @@ body {
 
 .map-container {
   position: relative;
-  background: rgba(22, 22, 26, 0.82);
-  backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid var(--border-dark);
+  background: linear-gradient(180deg, #E8F0F8 0%, #DFE9F3 100%);
+  border: 1px solid rgba(29, 29, 31, 0.10);
   border-radius: var(--radius-md);
   padding: 12px;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32);
+  box-shadow: var(--shadow-card);
 }
 
 .map-svg {
@@ -1441,28 +1428,28 @@ body {
 }
 
 .map-land {
-  fill: #242429;
-  stroke: rgba(255, 255, 255, 0.12);
-  stroke-width: 0.75;
+  fill: #FFFFFF;
+  stroke: rgba(29, 29, 31, 0.18);
+  stroke-width: 0.85;
 }
 
 .map-graticule {
-  stroke: rgba(255, 255, 255, 0.045);
-  stroke-width: 0.6;
+  stroke: rgba(29, 29, 31, 0.07);
+  stroke-width: 0.65;
   fill: none;
 }
 
 .map-arc {
   fill: none;
   stroke-linecap: round;
-  opacity: 0.86;
+  opacity: 0.92;
   stroke-dasharray: 6 6;
   animation: flowDash 18s linear infinite;
   transition: opacity 220ms var(--ease-fluid);
 }
 
 .map-arc.is-dim {
-  opacity: 0.09;
+  opacity: 0.12;
 }
 
 @keyframes flowDash {
@@ -1476,12 +1463,12 @@ body {
 }
 
 .map-node:hover circle.node-core {
-  stroke: #FFFFFF;
+  stroke: var(--ink-dark);
   stroke-width: 2.2;
 }
 
 .map-node.is-dim {
-  opacity: 0.15;
+  opacity: 0.18;
 }
 
 .map-node-pulse {
@@ -1504,25 +1491,28 @@ body {
 
 .map-filter-btn {
   min-height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(245, 245, 247, 0.8);
+  border: 1px solid var(--border-light);
+  background: #FFFFFF;
+  color: var(--ink-muted);
   font-family: var(--font-sans);
   font-size: 0.77rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 6px 14px;
   border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   transition: transform var(--dur-micro) var(--ease-fluid),
               background-color var(--dur-micro) var(--ease-fluid),
-              color var(--dur-micro) var(--ease-fluid);
+              color var(--dur-micro) var(--ease-fluid),
+              border-color var(--dur-micro) var(--ease-fluid);
 }
 
 .map-filter-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--border-light-strong);
+  color: var(--ink-dark);
 }
 
 .map-filter-btn:active {
@@ -1530,10 +1520,9 @@ body {
 }
 
 .map-filter-btn.is-active {
-  background: #F5F5F7;
-  color: #09090B;
-  font-weight: 600;
-  border-color: #F5F5F7;
+  background: var(--ink-dark);
+  color: #FFFFFF;
+  border-color: var(--ink-dark);
 }
 
 .map-dot-legend {
@@ -1548,13 +1537,14 @@ body {
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
+  background: #FFFFFF;
 }
 
 .inspector-role {
   display: inline-block;
   font-family: var(--font-sans);
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 4px 10px;
@@ -1571,9 +1561,9 @@ body {
 
 .inspector-chip {
   min-height: 36px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: var(--ink-light);
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  color: var(--ink-dark);
   padding: 7px 11px;
   border-radius: var(--radius-sm);
   font-size: 0.78rem;
@@ -1589,7 +1579,8 @@ body {
 }
 
 .inspector-chip:hover {
-  background: rgba(255, 255, 255, 0.11);
+  background: #FFFFFF;
+  border-color: var(--border-light-strong);
 }
 
 .inspector-chip:active {
@@ -1597,12 +1588,13 @@ body {
 }
 
 .inspector-chip.is-active {
-  border-color: rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--gold-bright);
+  background: #FDF7EB;
+  font-weight: 600;
 }
 
 /* ==========================================================================
-   SLIDE 09 — GEOGRAPHIC LOGIC OF EACH POLE (Concentric Port Spotlight)
+   SLIDE 09 — GEOGRAPHIC LOGIC OF EACH POLE (Bright Port Spotlight)
    ========================================================================== */
 .pole-card {
   display: flex;
@@ -1642,18 +1634,19 @@ body {
   color: var(--ink-dark);
 }
 
-/* Outer radius 24px, padding 12px -> Inner image radius 12px */
+/* Bright Elevated Concentric Spotlight Card */
 .port-spotlight {
   margin-top: 16px;
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: 20px;
   align-items: center;
-  padding: 12px 20px 12px 12px;
+  padding: 12px 22px 12px 12px;
   border-radius: 24px;
-  background: var(--ink-dark);
-  color: var(--ink-light);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  background: #FFFFFF;
+  color: var(--ink-dark);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
 }
 
 .port-spotlight img {
@@ -1679,6 +1672,7 @@ body {
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-light);
   background: var(--bg-light);
+  color: var(--ink-dark);
   cursor: pointer;
   text-align: left;
   transition: transform var(--dur-micro) var(--ease-fluid),
@@ -1696,17 +1690,22 @@ body {
 }
 
 .stage-btn.is-active {
-  background: var(--ink-dark);
-  color: #FFFFFF;
-  border-color: var(--ink-dark);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  background: #FDF7EB;
+  color: var(--ink-dark);
+  border-color: var(--gold-bright);
+  box-shadow: 0 2px 10px rgba(194, 120, 3, 0.14);
 }
 
 .stage-btn small {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.65rem;
-  opacity: 0.72;
+  color: var(--ink-tertiary);
+}
+
+.stage-btn.is-active small {
+  color: var(--gold);
+  font-weight: 700;
 }
 
 .stage-btn strong {
@@ -1729,13 +1728,13 @@ body {
 }
 
 .divide-box--south {
-  background: rgba(217, 45, 32, 0.055);
-  border: 1px solid rgba(217, 45, 32, 0.16);
+  background: rgba(201, 38, 28, 0.055);
+  border: 1px solid rgba(201, 38, 28, 0.18);
 }
 
 .divide-box--north {
-  background: rgba(21, 128, 61, 0.06);
-  border: 1px solid rgba(21, 128, 61, 0.16);
+  background: rgba(21, 122, 59, 0.06);
+  border: 1px solid rgba(21, 122, 59, 0.18);
 }
 
 /* ==========================================================================
@@ -1765,82 +1764,83 @@ body {
 }
 
 /* ==========================================================================
-   SLIDE 12 — CONCLUSION
+   SLIDE 12 — LUMINOUS CONCLUSION (Projector-Safe Pearl Finale)
    ========================================================================== */
 .conclusion-pillar {
-  background: var(--surface-dark);
-  backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid var(--border-dark);
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--gold-bright);
   border-radius: var(--radius-md);
   padding: 22px;
-  transition: transform 200ms var(--ease-fluid), border-color 200ms var(--ease-fluid);
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms var(--ease-fluid), box-shadow 200ms var(--ease-fluid);
 }
 
 .conclusion-pillar:hover {
   transform: translateY(-2px);
-  border-color: var(--border-dark-strong);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .conclusion-pillar .num {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--gold-bright);
+  font-weight: 700;
+  color: var(--gold);
   margin-bottom: 6px;
 }
 
 .conclusion-pillar h3 {
   font-family: var(--font-display);
   font-size: 1.18rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.02em;
   margin: 0 0 8px 0;
-  color: #FFFFFF;
+  color: var(--ink-dark);
 }
 
 .conclusion-pillar p {
   margin: 0;
   font-size: 0.86rem;
-  color: var(--ink-light-muted);
+  color: var(--ink-muted);
 }
 
 .opening-box {
   margin-top: 18px;
   padding: 18px 22px;
   border-radius: var(--radius-md);
-  background: rgba(245, 165, 36, 0.10);
-  border: 1px solid rgba(245, 165, 36, 0.25);
-  backdrop-filter: blur(18px);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FDF7EB 100%);
+  border: 1px solid rgba(194, 120, 3, 0.28);
+  box-shadow: var(--shadow-card);
 }
 
 .sources-footer {
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  border-top: 1px solid var(--border-light);
   display: flex;
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
   font-size: 0.74rem;
-  color: var(--ink-light-tertiary);
+  color: var(--ink-tertiary);
 }
 
 /* ==========================================================================
-   ORIGIN-AWARE FLOATING TOOLTIP (HIG Popover Vibrancy)
+   ORIGIN-AWARE FLOATING TOOLTIP (Light Frosted HIG Popover)
    ========================================================================== */
 .chart-tooltip {
   position: fixed;
   z-index: 300;
   pointer-events: none;
-  background: rgba(20, 20, 24, 0.88);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  color: #F5F5F7;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--ink-dark);
+  border: 1px solid var(--border-light-strong);
   border-radius: 14px;
   padding: 10px 14px;
   font-size: 0.78rem;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
   opacity: 0;
   transform: scale(0.95);
   transform-origin: left center;
@@ -1855,7 +1855,7 @@ body {
 
 .chart-tooltip strong {
   display: block;
-  color: var(--gold-bright);
+  color: var(--crimson);
   font-size: 0.84rem;
   margin-bottom: 3px;
 }
@@ -1929,7 +1929,6 @@ body {
   .hud-kbd-hint {
     display: none;
   }
-  /* Expanded mobile 44x44 targets */
   .hud-nav-btn,
   .hud-icon-btn,
   .pill-btn,
