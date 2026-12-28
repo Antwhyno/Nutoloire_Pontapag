@@ -1786,8 +1786,6 @@
     const fallback = document.getElementById('nutoloire3dFallback');
     const tabs = Array.from(document.querySelectorAll('#bonusJarTabs .bonus-jar-tab'));
     const captionEl = document.getElementById('bonusJarCaption');
-    const prevBtn = document.getElementById('bonusPrevJar');
-    const nextBtn = document.getElementById('bonusNextJar');
     if (!shell || !canvas || !window.THREE || !window.THREE.GLTFLoader) {
       if (fallback) fallback.hidden = false;
       return;
@@ -1805,65 +1803,37 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.96;
+    renderer.toneMappingExposure = 1.05;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(0, 0.55, 9.4);
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    camera.position.set(0, 0.2, 6.8);
     camera.lookAt(0, 0, 0);
 
-    // Balanced warm studio lighting so chocolate tones stay deep and rich
-    const ambient = new THREE.AmbientLight(0xfff6e8, 0.72);
+    // Studio lighting tailored for rich deep chocolate spread & crisp printed labels
+    const ambient = new THREE.AmbientLight(0xffffff, 0.78);
     scene.add(ambient);
 
-    const hemi = new THREE.HemisphereLight(0xfff9f0, 0xd96b27, 0.68);
+    const hemi = new THREE.HemisphereLight(0xfffdf8, 0x5c3622, 0.62);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
-    keyLight.position.set(4, 7, 7);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    keyLight.position.set(4, 6, 7);
     scene.add(keyLight);
 
-    const rimWarm = new THREE.DirectionalLight(0xffd27d, 0.85);
-    rimWarm.position.set(-6, 3, -4);
-    scene.add(rimWarm);
+    const rimLight = new THREE.DirectionalLight(0xffe6c2, 0.75);
+    rimLight.position.set(-5, 3, -4);
+    scene.add(rimLight);
 
-    const fillCool = new THREE.DirectionalLight(0xffe8d6, 0.42);
-    fillCool.position.set(-4, -2, 5);
-    scene.add(fillCool);
-
-    // Floating subtle golden sparkle particles orbiting in background
-    const particleGeo = new THREE.BufferGeometry();
-    const pCount = 55;
-    const pPos = new Float32Array(pCount * 3);
-    for (let i = 0; i < pCount; i++) {
-      pPos[i * 3] = (Math.random() - 0.5) * 11;
-      pPos[i * 3 + 1] = (Math.random() - 0.5) * 5.2;
-      pPos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1.5;
-    }
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const particleMat = new THREE.PointsMaterial({
-      color: 0xffe484,
-      size: 0.09,
-      transparent: true,
-      opacity: 0.78
-    });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
-
-    const carouselGroup = new THREE.Group();
-    scene.add(carouselGroup);
-
-    const orbitRadius = 2.12;
-    const jarSlots = BONUS_JARS.map((_, idx) => {
+    const jarSlots = BONUS_JARS.map(() => {
       const slot = new THREE.Group();
-      const angle = (idx * Math.PI * 2) / BONUS_JARS.length;
-      slot.position.set(Math.sin(angle) * orbitRadius, 0, Math.cos(angle) * orbitRadius);
-      carouselGroup.add(slot);
+      slot.position.set(0, 7.5, 0);
+      slot.visible = false;
+      scene.add(slot);
       return slot;
     });
 
     const loader = new THREE.GLTFLoader();
-    let loadedCount = 0;
     let failedCount = 0;
 
     BONUS_JARS.forEach((jar, idx) => {
@@ -1871,7 +1841,38 @@
         jar.file,
         (gltf) => {
           const root = gltf.scene;
-          // Normalize model bounding box so every jar is centered & consistently sized
+
+          // Fix PBR glass transmission washout so the chocolate spread reads rich deep brown!
+          root.traverse((obj) => {
+            if (!obj.isMesh || !obj.material) return;
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            mats.forEach((mat) => {
+              // Outer glass shell (subtle crystal sheen, zero milky wash over dark chocolate)
+              if (mat.transmission && mat.transmission > 0) {
+                mat.transmission = 0;
+                mat.transparent = true;
+                mat.opacity = 0.08;
+                mat.color = new THREE.Color(0xffffff);
+                mat.roughness = 0.04;
+                mat.metalness = 0.0;
+                mat.clearcoat = 1.0;
+                mat.clearcoatRoughness = 0.03;
+                mat.depthWrite = false;
+                mat.needsUpdate = true;
+              } else if (!mat.map && mat.color) {
+                // Inner chocolate spread material: convert true deep sRGB chocolate brown to linear!
+                const { r, g, b } = mat.color;
+                if (r > b * 1.4 && r < 0.35) {
+                  mat.color.setHex(0x36160a).convertSRGBToLinear();
+                  mat.roughness = 0.32;
+                  mat.metalness = 0.0;
+                  mat.clearcoat = 0.25;
+                  mat.needsUpdate = true;
+                }
+              }
+            });
+          });
+
           const box = new THREE.Box3().setFromObject(root);
           const size = new THREE.Vector3();
           const center = new THREE.Vector3();
@@ -1879,7 +1880,7 @@
           box.getCenter(center);
 
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          const targetHeight = 2.45;
+          const targetHeight = 2.85;
           const scaleFactor = targetHeight / maxDim;
 
           root.scale.setScalar(scaleFactor);
@@ -1889,7 +1890,6 @@
           wrapper.add(root);
           jarSlots[idx].add(wrapper);
           jarSlots[idx].userData.spinTarget = wrapper;
-          loadedCount++;
         },
         undefined,
         () => {
@@ -1901,9 +1901,13 @@
       );
     });
 
+    // Vertical top-to-bottom parade state: one jar at a time!
+    // Each jar descends smoothly from top (+Y) -> holds & spins in center (Y=0) -> exits down (-Y)
     let activeIdx = 0;
-    let currentOrbitAngle = 0;
-    let targetOrbitAngle = 0;
+    let exitingIdx = -1;
+    let enterProgress = 0; // 0 -> 1 (top to center)
+    let exitProgress = 1;  // 0 -> 1 (center to bottom)
+    let spinAngle = 0;
     let dragOffsetY = 0;
     let dragOffsetX = 0;
     let isDragging = false;
@@ -1911,15 +1915,27 @@
     let lastPointerY = 0;
     let autoTimer = null;
 
-    function selectJar(idx) {
+    function easeOutCubic(x) {
+      return 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+    }
+
+    function easeInCubic(x) {
+      const c = Math.min(1, Math.max(0, x));
+      return c * c * c;
+    }
+
+    function selectJar(idx, immediate) {
       const n = BONUS_JARS.length;
       const next = ((idx % n) + n) % n;
-      // Shortest angular step
-      let diff = next - activeIdx;
-      if (diff > n / 2) diff -= n;
-      if (diff < -n / 2) diff += n;
+      if (next === activeIdx && !immediate) return;
+
+      if (!immediate) {
+        exitingIdx = activeIdx;
+        exitProgress = 0;
+      }
       activeIdx = next;
-      targetOrbitAngle -= (diff * Math.PI * 2) / n;
+      enterProgress = immediate ? 1 : 0;
+      dragOffsetY = 0;
 
       tabs.forEach((t, i) => t.classList.toggle('is-active', i === activeIdx));
       if (captionEl) captionEl.innerHTML = BONUS_JARS[activeIdx].caption;
@@ -1928,32 +1944,18 @@
     function resetAutoAdvance() {
       if (autoTimer) clearInterval(autoTimer);
       autoTimer = setInterval(() => {
-        if (!isDragging) selectJar(activeIdx + 1);
+        if (!isDragging) selectJar(activeIdx + 1, false);
       }, 4800);
     }
 
     tabs.forEach((t) => {
       t.addEventListener('click', () => {
-        selectJar(parseInt(t.dataset.jarIdx, 10));
+        selectJar(parseInt(t.dataset.jarIdx, 10), false);
         resetAutoAdvance();
       });
     });
 
-    prevBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      selectJar(activeIdx - 1);
-      resetAutoAdvance();
-    });
-
-    nextBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      selectJar(activeIdx + 1);
-      resetAutoAdvance();
-    });
-
-    // Pointer drag-to-spin on 3D canvas
     shell.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
       isDragging = true;
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
@@ -1966,7 +1968,7 @@
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
       dragOffsetY += dx * 0.012;
-      dragOffsetX = Math.max(-0.45, Math.min(0.45, dragOffsetX + dy * 0.008));
+      dragOffsetX = Math.max(-0.4, Math.min(0.4, dragOffsetX + dy * 0.008));
     });
 
     window.addEventListener('pointerup', () => {
@@ -1976,7 +1978,7 @@
     function resize() {
       const rect = shell.getBoundingClientRect();
       const w = Math.max(300, rect.width);
-      const h = Math.max(260, rect.height);
+      const h = Math.max(320, rect.height);
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -1984,40 +1986,56 @@
 
     resize();
     window.addEventListener('resize', resize);
+    selectJar(0, true);
     resetAutoAdvance();
 
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.getElapsedTime();
 
-      // Smooth spring-like carousel gliding
-      currentOrbitAngle += (targetOrbitAngle - currentOrbitAngle) * 0.075;
-      carouselGroup.rotation.y = currentOrbitAngle;
-
-      // Gently return vertical tilt toward 0 when not dragging
-      if (!isDragging) {
-        dragOffsetX *= 0.94;
+      if (enterProgress < 1) enterProgress = Math.min(1, enterProgress + dt * 1.15);
+      if (exitingIdx !== -1 && exitProgress < 1) {
+        exitProgress = Math.min(1, exitProgress + dt * 1.25);
+        if (exitProgress >= 1) {
+          jarSlots[exitingIdx].visible = false;
+          exitingIdx = -1;
+        }
       }
 
-      // Continuous self-spinning + levitation + foreground scale emphasis
+      if (!isDragging) {
+        dragOffsetX *= 0.94;
+        spinAngle += dt * 0.72; // Smooth continuous turntable spin so label rotates naturally
+      }
+
+      const travelY = 6.2;
+
       jarSlots.forEach((slot, i) => {
-        const isFront = i === activeIdx;
-        const targetScale = isFront ? 1.18 : 0.78;
-        const nextScale = slot.scale.x + (targetScale - slot.scale.x) * 0.08;
-        slot.scale.setScalar(nextScale);
-
-        slot.position.y = Math.sin(t * 1.8 + i * 2.1) * 0.12 + (isFront ? 0.08 : -0.1);
-
         const spinObj = slot.userData.spinTarget;
-        if (spinObj) {
-          spinObj.rotation.y = t * (isFront ? 0.78 : 0.45) + (isFront ? dragOffsetY : 0);
-          spinObj.rotation.x = isFront ? dragOffsetX : 0;
+        if (i === activeIdx) {
+          slot.visible = true;
+          const e = easeOutCubic(enterProgress);
+          const bob = Math.sin(t * 2.0) * 0.08 * e;
+          slot.position.set(0, (1 - e) * travelY + bob, 0);
+          slot.scale.setScalar(0.86 + 0.14 * e);
+          if (spinObj) {
+            spinObj.rotation.y = spinAngle + dragOffsetY;
+            spinObj.rotation.x = dragOffsetX;
+          }
+        } else if (i === exitingIdx) {
+          slot.visible = true;
+          const e = easeInCubic(exitProgress);
+          slot.position.set(0, -e * travelY, 0);
+          slot.scale.setScalar(1 - 0.14 * e);
+          if (spinObj) {
+            spinObj.rotation.y = spinAngle + dt * 1.4;
+            spinObj.rotation.x = 0;
+          }
+        } else {
+          slot.visible = false;
         }
       });
-
-      particles.rotation.y = t * 0.08;
-      particles.position.y = Math.sin(t * 0.6) * 0.15;
 
       renderer.render(scene, camera);
     }
