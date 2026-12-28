@@ -966,11 +966,99 @@
          SLIDE 14 — BONUS FINALE: LOCAL FRENCH ALTERNATIVE (NUTÔLOIRE 3D)
          ==================================================================== -->
     <section class="slide slide--bonus" id="slide-15" data-part="bonus" data-title="14 · Bonus: Local Alternative (3D)">
-      <!-- Subtle animated Nutôloire brand background (meadow green, craft cream, warm hazelnut) -->
+      <!-- Subtle animated Nutôloire brand background + flowing Chocolate Loire river -->
       <div class="bonus-bg-mesh" aria-hidden="true"></div>
       <div class="bonus-orb bonus-orb--1" aria-hidden="true"></div>
       <div class="bonus-orb bonus-orb--2" aria-hidden="true"></div>
       <div class="bonus-orb bonus-orb--3" aria-hidden="true"></div>
+
+      <!-- Animated Chocolate Loire River ("La Loire en chocolat") -->
+      <svg class="bonus-loire-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="loireChocoBase" x1="0%" y1="35%" x2="100%" y2="55%">
+            <stop offset="0%" stop-color="#331409" />
+            <stop offset="28%" stop-color="#53220F" />
+            <stop offset="56%" stop-color="#3E180A" />
+            <stop offset="82%" stop-color="#5C2713" />
+            <stop offset="100%" stop-color="#341409" />
+          </linearGradient>
+          <linearGradient id="loireChocoMid" x1="0%" y1="20%" x2="100%" y2="75%">
+            <stop offset="0%" stop-color="#6B3017" />
+            <stop offset="45%" stop-color="#803D1E" />
+            <stop offset="75%" stop-color="#5D2611" />
+            <stop offset="100%" stop-color="#76361A" />
+          </linearGradient>
+          <linearGradient id="loireCaramelSwirl" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#D4955A" stop-opacity="0.72" />
+            <stop offset="50%" stop-color="#F2C894" stop-opacity="0.82" />
+            <stop offset="100%" stop-color="#C47E42" stop-opacity="0.7" />
+          </linearGradient>
+          <linearGradient id="loireGloss" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFF5E6" stop-opacity="0.1" />
+            <stop offset="50%" stop-color="#FFF2DC" stop-opacity="0.58" />
+            <stop offset="100%" stop-color="#FFE6C4" stop-opacity="0.12" />
+          </linearGradient>
+          <filter id="loireRiverShadow" x="-8%" y="-12%" width="116%" height="126%">
+            <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#2B1107" flood-opacity="0.28" />
+          </filter>
+          <!-- Centerline of the winding Chocolate Loire (sweeps beneath title, fills lower valley, rises behind 3D jar) -->
+          <path id="loireMainPath" d="M -120 465 C 160 405, 360 515, 595 660 C 810 790, 995 755, 1155 595 C 1295 455, 1370 300, 1575 235" />
+          <path id="loireSwirlUpper" d="M -120 432 C 168 375, 375 485, 610 628 C 815 755, 988 720, 1142 560 C 1280 422, 1358 268, 1575 204" />
+          <path id="loireSwirlLower" d="M -120 500 C 150 440, 345 550, 580 695 C 805 828, 1005 792, 1172 630 C 1312 490, 1385 332, 1575 270" />
+        </defs>
+
+        <!-- Soft Loire green meadow valley bank & warm hazelnut shoreline -->
+        <use href="#loireMainPath" class="loire-bank-outer" />
+        <use href="#loireMainPath" class="loire-bank-shore" />
+
+        <!-- Deep melted dark-chocolate river body -->
+        <g class="loire-river-group" filter="url(#loireRiverShadow)">
+          <use href="#loireMainPath" class="loire-body-dark" />
+          <use href="#loireMainPath" class="loire-body-milk" />
+
+          <!-- Animated flowing liquid chocolate & caramel-hazelnut currents -->
+          <use href="#loireSwirlUpper" class="loire-flow loire-flow--caramel" />
+          <use href="#loireMainPath" class="loire-flow loire-flow--cocoa" />
+          <use href="#loireSwirlLower" class="loire-flow loire-flow--caramel-slow" />
+          <use href="#loireSwirlUpper" class="loire-flow loire-flow--gloss" />
+          <use href="#loireMainPath" class="loire-flow loire-flow--gloss-fine" />
+          <use href="#loireSwirlLower" class="loire-flow loire-flow--ripple" />
+        </g>
+
+        <!-- Drifting glossy chocolate ripples & golden hazelnut glints following the current -->
+        <g class="loire-particles">
+          <ellipse rx="24" ry="5.5" fill="#FBE3C2" opacity="0.34">
+            <animateMotion dur="11s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#loireSwirlUpper" />
+            </animateMotion>
+          </ellipse>
+          <ellipse rx="30" ry="6.5" fill="#D99A5B" opacity="0.36">
+            <animateMotion dur="14s" begin="-4s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#loireMainPath" />
+            </animateMotion>
+          </ellipse>
+          <ellipse rx="20" ry="4.5" fill="#FFF3E0" opacity="0.38">
+            <animateMotion dur="9.5s" begin="-7s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#loireSwirlLower" />
+            </animateMotion>
+          </ellipse>
+          <ellipse rx="26" ry="5" fill="#E8B27A" opacity="0.32">
+            <animateMotion dur="13s" begin="-9s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#loireSwirlUpper" />
+            </animateMotion>
+          </ellipse>
+          <circle r="4.5" fill="#F6D5A8" opacity="0.52">
+            <animateMotion dur="10.5s" begin="-2.5s" repeatCount="indefinite">
+              <mpath href="#loireMainPath" />
+            </animateMotion>
+          </circle>
+          <circle r="3.5" fill="#FFF4E2" opacity="0.58">
+            <animateMotion dur="12.5s" begin="-6.2s" repeatCount="indefinite">
+              <mpath href="#loireSwirlLower" />
+            </animateMotion>
+          </circle>
+        </g>
+      </svg>
 
       <div class="slide-inner bonus-grid">
         <div class="bonus-copy">

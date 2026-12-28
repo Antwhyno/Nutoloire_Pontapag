@@ -1880,7 +1880,7 @@
           box.getCenter(center);
 
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          const targetHeight = 2.85;
+          const targetHeight = 2.58;
           const scaleFactor = targetHeight / maxDim;
 
           root.scale.setScalar(scaleFactor);
@@ -1902,12 +1902,13 @@
     });
 
     // Vertical top-to-bottom parade state: one jar at a time!
-    // Each jar descends smoothly from top (+Y) -> holds & spins in center (Y=0) -> exits down (-Y)
+    // Variable-speed turntable spin: slow showcase across the front label, brisk pirouette past the back!
     let activeIdx = 0;
     let exitingIdx = -1;
     let enterProgress = 0; // 0 -> 1 (top to center)
     let exitProgress = 1;  // 0 -> 1 (center to bottom)
-    let spinAngle = 0;
+    let spinAngle = -0.34; // Start label-first facing camera (+Z)
+    let exitingSpinAngle = 0;
     let dragOffsetY = 0;
     let dragOffsetX = 0;
     let isDragging = false;
@@ -1931,10 +1932,13 @@
 
       if (!immediate) {
         exitingIdx = activeIdx;
+        exitingSpinAngle = spinAngle + dragOffsetY;
         exitProgress = 0;
       }
       activeIdx = next;
       enterProgress = immediate ? 1 : 0;
+      // Each arriving jar enters with its printed label prominently facing the viewer
+      spinAngle = -0.36;
       dragOffsetY = 0;
 
       tabs.forEach((t, i) => t.classList.toggle('is-active', i === activeIdx));
@@ -1945,7 +1949,7 @@
       if (autoTimer) clearInterval(autoTimer);
       autoTimer = setInterval(() => {
         if (!isDragging) selectJar(activeIdx + 1, false);
-      }, 4800);
+      }, 5600);
     }
 
     tabs.forEach((t) => {
@@ -1998,6 +2002,7 @@
       if (enterProgress < 1) enterProgress = Math.min(1, enterProgress + dt * 1.15);
       if (exitingIdx !== -1 && exitProgress < 1) {
         exitProgress = Math.min(1, exitProgress + dt * 1.25);
+        exitingSpinAngle += dt * 1.3;
         if (exitProgress >= 1) {
           jarSlots[exitingIdx].visible = false;
           exitingIdx = -1;
@@ -2006,7 +2011,12 @@
 
       if (!isDragging) {
         dragOffsetX *= 0.94;
-        spinAngle += dt * 0.72; // Smooth continuous turntable spin so label rotates naturally
+        // Variable-speed 360° spin: slow & legible when label faces front (cos > 0),
+        // accelerates smoothly to zip rapidly past the back side (cos < 0).
+        const currentAngle = spinAngle + dragOffsetY;
+        const backFactor = (1 - Math.cos(currentAngle)) * 0.5; // 0 = dead front, 1 = dead back
+        const angularSpeed = 0.34 + Math.pow(backFactor, 2.0) * 6.8;
+        spinAngle += dt * angularSpeed;
       }
 
       const travelY = 6.2;
@@ -2029,7 +2039,7 @@
           slot.position.set(0, -e * travelY, 0);
           slot.scale.setScalar(1 - 0.14 * e);
           if (spinObj) {
-            spinObj.rotation.y = spinAngle + dt * 1.4;
+            spinObj.rotation.y = exitingSpinAngle;
             spinObj.rotation.x = 0;
           }
         } else {
